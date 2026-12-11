@@ -338,12 +338,20 @@
       card.hidden = false;
       var set = function (f, v) { var el = card.querySelector('[data-field="' + f + '"]'); if (el && v != null) el.textContent = v; };
       set('monthly', money(p.monthly));
-      set('setup', p.setup > 0 ? money(p.setup) + ' setup' : 'No setup fee');
-      if (p.about_calls) set('about_calls', 'About ' + Number(p.about_calls).toLocaleString('en-US') + ' calls a month');
+      // FAIR USE (Kirby, 10 Dec 2026): Booked is unlimited calls and minutes — the sheet sends calls_line, never "about N calls"
+      set('setup', p.setup > 0 ? money(p.setup) + (p.unlimited ? ' one-time setup' : ' setup') : 'No setup fee');
+      if (p.calls_line) set('about_calls', String(p.calls_line).replace(/\.$/, ''));
+      else if (p.about_calls) set('about_calls', 'About ' + Number(p.about_calls).toLocaleString('en-US') + ' calls a month');
       var name = card.querySelector('h3'); if (name && p.label) name.textContent = p.label;
     });
     // a plan the sheet switched off leaves the page
     sec.querySelectorAll('[data-plan]').forEach(function (card) { if (!j.plans.some(function (p) { return p.id === card.getAttribute('data-plan'); })) card.hidden = true; });
-    var over = sec.querySelector('[data-field="overage_line"]'); if (over && j.overage_line) over.textContent = j.overage_line;
+    // the line under the card; with the fair-use terms it ends on a link to them ("see our terms")
+    var over = sec.querySelector('[data-field="overage_line"]');
+    if (over && j.overage_line) {
+      var line = String(j.overage_line), at = j.terms_url ? line.lastIndexOf('terms') : -1;
+      over.textContent = at < 0 ? line : line.slice(0, at);
+      if (at >= 0) { var a = document.createElement('a'); a.href = String(j.terms_url) + '#fair-use'; a.textContent = 'terms'; over.appendChild(a); over.appendChild(document.createTextNode(line.slice(at + 5))); }
+    }
   }).catch(function () { /* the sheet's numbers in the HTML stand */ });
 })();
