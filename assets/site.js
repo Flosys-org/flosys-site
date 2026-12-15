@@ -338,12 +338,12 @@
       card.hidden = false;
       var set = function (f, v) { var el = card.querySelector('[data-field="' + f + '"]'); if (el && v != null) el.textContent = v; };
       set('monthly', money(p.monthly));
-      set('setup', p.setup > 0 ? money(p.setup) + ' setup' : 'No setup fee');
-      if (p.about_calls) set('about_calls', 'About ' + Number(p.about_calls).toLocaleString('en-US') + ' calls a month');
+      // A FLAT MONTHLY PRICE (Kirby, 15 Dec 2026): the price and the setup fee. The page never shows a count of calls or
+      // minutes, whatever the price list carries.
+      set('setup', p.setup > 0 ? money(p.setup) + ' one-time setup' : 'No setup fee');
       var name = card.querySelector('h3'); if (name && p.label) name.textContent = p.label;
     });
     // a plan the sheet switched off leaves the page
     sec.querySelectorAll('[data-plan]').forEach(function (card) { if (!j.plans.some(function (p) { return p.id === card.getAttribute('data-plan'); })) card.hidden = true; });
-    var over = sec.querySelector('[data-field="overage_line"]'); if (over && j.overage_line) over.textContent = j.overage_line;
   }).catch(function () { /* the sheet's numbers in the HTML stand */ });
 })();
