@@ -425,7 +425,7 @@ html{scroll-padding-top:96px}
 .db-status{font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff;margin:6px 0 10px}
 .db-readyline{font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff;margin:0 0 6px}
 .db-how{margin:0 0 8px;color:var(--ink)}
-.db-number{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2rem,8.5vw,2.9rem);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1;
+.db-number{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,7.2vw,2.9rem);white-space:nowrap;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1;
   padding:14px 16px;margin:0 0 12px;border-radius:18px;text-align:center;background:linear-gradient(135deg,rgba(139,92,246,.4),rgba(76,29,149,.35));border:1px solid rgba(196,181,253,.4)}
 .db-number:hover{border-color:#fff}
 .db-opts{display:grid;gap:10px;margin-bottom:12px}

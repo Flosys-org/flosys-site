@@ -3,7 +3,7 @@
 import { PLANS, plan, money, signupUrl } from './prices.mjs';
 
 export const SITE = 'https://flosys.org';
-export const ASSET_V = '2026-12-25-self-serve';
+export const ASSET_V = '2026-12-25-self-serve-2';
 export const PHONE = '346-590-6353';
 export const PHONE_TEL = '+13465906353';
 export const EMAIL = 'josh@flosys.org';
