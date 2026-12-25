@@ -1,0 +1,18 @@
+# tests/
+
+    node tests/site.test.mjs
+
+Needs node 20+ and Playwright with Chromium already installed (`require('playwright')` must resolve; nothing is installed by the test). It makes no network request: the repo is served from a local port the way GitHub Pages serves it (extensionless addresses, `404.html`), and HQ's public price list and demo endpoints are faked inside the test. Fonts and CDN scripts are answered empty.
+
+What it checks, at 390x844 and 1366x900:
+- `node build/build.mjs --check`: the committed pages match `build/`.
+- No page or script contains "683-4178", "Magnolia", "cal.com", "unlimited" or "sales call"; the only phone number is the work line and the only email is Josh's.
+- The SMS sections of `terms.html` and `privacy.html` are byte for byte the registered wording (`tests/fixtures/`, and `main` when it is there).
+- Titles, descriptions, canonicals, share tags, JSON-LD, sitemap and robots.txt.
+- Every page loads with no console error and no horizontal scroll; the three SMS footer links and the mailing address are on every page; tap targets are at least 44 px on the phone; the phone menu opens.
+- The demo box: consent starts unticked, the button is disabled until both fields are plausible and the box is ticked, then form → reading → ready → texting → finished, busy, an API error, resume after a reload, share, and the counting events.
+- Sign-up links get `?plan`, `&ref` and `&demo`; `/start` and `/signup` redirect keeping them.
+- A plan the price list omits leaves the page; prices, labels and free-trial lines are corrected from the list.
+- With JavaScript off, and with the scripts failing to load, nothing stays invisible.
+
+`policies.html` and `client-agreement.html` are written by the app repo; the test only notes what it finds in them.

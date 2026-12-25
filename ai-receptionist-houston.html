@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI receptionist for Houston small businesses | Flosys</title>
+<meta name="description" content="Flo answers, texts back and books for Houston small businesses, and allows for the drive across town. From a company based in Houston.">
+<link rel="canonical" href="https://flosys.org/ai-receptionist-houston">
+<meta property="og:site_name" content="Flosys">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI receptionist for Houston small businesses | Flosys">
+<meta property="og:description" content="Flo answers, texts back and books for Houston small businesses, and allows for the drive across town. From a company based in Houston.">
+<meta property="og:url" content="https://flosys.org/ai-receptionist-houston">
+<meta property="og:image" content="https://flosys.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI receptionist for Houston small businesses | Flosys">
+<meta name="twitter:description" content="Flo answers, texts back and books for Houston small businesses, and allows for the drive across town. From a company based in Houston.">
+<meta name="twitter:image" content="https://flosys.org/assets/og.png">
+<meta name="theme-color" content="#050308">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-25-self-serve">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"An AI receptionist for Houston small businesses","description":"Flo answers, texts back and books for Houston small businesses, and allows for the drive across town. From a company based in Houston.","dateModified":"2026-12-25","datePublished":"2026-12-25","mainEntityOfPage":"https://flosys.org/ai-receptionist-houston","author":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"},"publisher":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://flosys.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://flosys.org/guides"},{"@type":"ListItem","position":3,"name":"An AI receptionist for Houston small businesses","item":"https://flosys.org/ai-receptionist-houston"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Flosys have an office in Houston?","acceptedAnswer":{"@type":"Answer","text":"Flosys is a Houston company and its mailing address is in Houston. There is no storefront, and you do not need one: sign-up is online and your Flo is built from your own website and answers."}},{"@type":"Question","name":"Can Flo keep up when a storm sends everyone calling at once?","acceptedAnswer":{"@type":"Answer","text":"Flo answers the calls you cannot pick up while you are on a job or on another line. She works from the facts and instructions you gave her. She does not add hours to your day, so on a storm day you still decide which jobs you can take."}},{"@type":"Question","name":"Will Flo book a job on the far side of Houston?","acceptedAnswer":{"@type":"Answer","text":"Only if you serve it. On Booked you set your service area, and Flo allows for the drive between appointments when she offers a time. A caller outside your area is told so, and you still get the message."}},{"@type":"Question","name":"Do I need a new Houston phone number?","acceptedAnswer":{"@type":"Answer","text":"No. You keep the number your customers already call, whatever its area code, and forward it to Flo. She texts you the steps for your phone company and runs a test call."}}]}</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Primary">
+    <a class="brand" href="/" aria-label="FLOSYS home">
+      <svg class="mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="6" width="9" height="36" rx="4.5" fill="#fff"/><rect class="p1" x="22" y="6" width="19" height="9" rx="4.5" fill="#a78bfa"/><rect class="p2" x="22" y="19.5" width="12" height="9" rx="4.5" fill="#7c3aed"/></svg>
+      <span>FLOSYS</span>
+    </a>
+    <div class="nav-links">
+      <a href="/demo">Demo</a>
+      <span class="nav-plans" role="group" aria-label="Plans"><a href="/never-miss">Never-Miss</a><a href="/answer">Flo Answer</a><a href="/booked">Booked</a></span>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+    </div>
+    <a class="btn btn-primary nav-cta" href="#test-flo">Test Flo</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu glass" id="mobileMenu" hidden>
+    <a href="/demo">Demo</a>
+    <span class="menu-label">Plans</span>
+    <a href="/never-miss">Never-Miss</a>
+    <a href="/answer">Flo Answer</a>
+    <a href="/booked">Booked</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/about">About</a>
+    <a class="btn btn-primary" href="#test-flo">Test Flo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <article class="article">
+  <section class="page-head" id="hero">
+    <div class="wrap narrow">
+      <p class="crumbs reveal"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a></p>
+      <p class="eyebrow reveal">Houston, Texas</p>
+      <h1 class="reveal">An AI receptionist for Houston small businesses</h1>
+      <p class="lede reveal">Houston is big enough that the next business on the list is always one tap away. Flo answers your phone as your business, so the caller who reached you stays with you.</p>
+      <p class="reviewed reveal">Last reviewed <time datetime="2026-12-25">December 25, 2026</time></p>
+    </div>
+  </section>
+
+  <section class="art-demo">
+    <div class="wrap narrow">
+      <div class="demo-mount" id="test-flo" data-demo-box>
+  <noscript><div class="demo-box panel glass"><h2 class="db-title">Test Flo for your business</h2><p>The demo needs JavaScript. You can still hear Flo: call <a href="tel:+13465906353">346-590-6353</a>.</p></div></noscript>
+</div>
+    </div>
+  </section>
+
+  <section class="art-body">
+    <div class="wrap narrow prose">
+      <h2>Why a missed call costs more in a city this spread out</h2>
+      <p>Houston does not have one center. It has rings: Loop 610, then Beltway 8, then the Grand Parkway, with I-10, I-45, US-59/I-69 and US-290 running out through them like spokes. A business in the Heights can have customers in Clear Lake, Cypress and Pearland on the same day, and the owner spends a real share of that day behind the wheel.</p>
+      <p>That is when the phone rings. You are on the West Loop, or on a ladder, or with a customer, and you cannot pick up. The person calling is looking at a search page with a dozen businesses like yours on it. If you do not answer, most of them do not leave a message. They call the next listing.</p>
+      <p>We will not put a number on how often that happens to you. You can work it out for your own business with the sum on our <a href="/missed-call-cost">missed call cost</a> page.</p>
+
+      <h2>Storm days, freeze days and the first hot week</h2>
+      <p>Anyone who has run a business here knows the phone does not ring evenly through the year. Hurricane season runs from June 1 to November 30, and one storm can turn a quiet week into the busiest of the year. Hurricane Harvey in August 2017 and Hurricane Beryl in July 2024 did that, and so did the wind storm that crossed the city in May 2024. The freeze of February 2021 did the same thing in the other direction: burst pipes, no power, and every plumber, roofer, restoration company and insurance office in the area getting more calls than any person could answer.</p>
+      <p>The first week of real summer heat does a smaller version of this every year for anyone who works on air conditioning.</p>
+      <p>On those days Flo answers the calls you cannot get to, with the facts and instructions you gave her, while you work. She does not get you more hours in the day. She makes sure the caller was answered, and that you have a written record of who called and what they need.</p>
+
+      <h2>Booking that knows Houston is not small</h2>
+      <p>If you go to your customers, the calendar is only half the question. A two o'clock in Kingwood after a one o'clock in Sugar Land is not a booking, it is a problem.</p>
+      <p>On <a href="/booked">Booked</a>, Flo allows for the drive between appointments when she offers a time, and you set the area you serve. If you only work inside the Beltway, or only on the north side, you tell her once. A caller outside that area is told plainly, and you get the message in case you want the job anyway.</p>
+      <p>If customers come to you, a salon in Montrose or a tutoring center in Meyerland, none of that applies. Flo books the open time on your calendar and texts your customer the confirmation and a reminder.</p>
+
+      <h2>Your 713 number stays your 713 number</h2>
+      <p>Houston shares five area codes across the same ground: 713, 281, 832, 346 and, since January 2025, 621. Some owners have had the same 713 number on the truck for decades, and it means something to customers.</p>
+      <p>You keep it. Flo works by forwarding the number your customers already call. She texts you the forwarding steps for your phone company and runs a test call. Nothing is ported and nothing on your signs changes.</p>
+
+      <h2>We are a Houston company</h2>
+      <p>Flosys is based in Houston. Our mailing address is 12828 Willow Centre Dr, Ste D, Houston, TX 77066. We do not have a storefront for you to visit, and you do not need to meet anyone to sign up: it is done online. We say where we are because we built Flo knowing what a Houston work day looks like, traffic and weather included.</p>
+
+      <h2>Which plan fits which Houston business</h2>
+      <ul>
+        <li><strong><a href="/never-miss">Never-Miss</a>, <span data-pf="never_miss.monthly">$79</span> a month.</strong> For the owner who usually does answer and wants a safety net. A missed caller hears a short recorded line and gets a text within seconds, and Flo carries the text conversation. A good fit for a shop, a studio or a one-person trade.</li>
+        <li><strong><a href="/answer">Flo Answer</a>, <span data-pf="answer.monthly">$149</span> a month.</strong> Flo answers by voice, on every call or only the ones you miss, answers from your own facts and takes the message. A good fit for an office that needs every caller heard but sets its own appointments, such as a law office or an insurance agency.</li>
+        <li><strong><a href="/booked">Booked</a>, <span data-pf="book.monthly">$399</span> a month.</strong> Everything in Flo Answer, plus booking on the Google, Apple or Outlook calendar you already use. The fit for a business that lives by its calendar and drives to its customers.</li>
+      </ul>
+      <p>There is no setup fee when you sign up online, and it is month to month. Flo Answer and Booked start with a free trial. The details are on the <a href="/pricing">pricing page</a>, and you can <a href="/demo">test Flo as your own business</a> in about two minutes first.</p>
+    </div>
+  </section>
+
+  <section class="art-sample">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">A sample exchange</p><h2>How it reads on Booked.</h2></div>
+      <div class="transcript glass panel sample-voice">
+        <div class="tr-head">
+          <span class="tr-dot"></span>
+          <span>Phone call · Company ABC</span>
+          <span class="tr-time">Sample</span>
+        </div>
+        <div class="tr-body">
+          <div class="bubble flow"><b>Flo</b>Thanks for calling Company ABC, this is Flo. This call is recorded. How can I help?</div>
+          <div class="bubble caller"><b>Caller</b>A tree limb came down on my fence in the storm last night. Can someone come look at it?</div>
+          <div class="bubble flow"><b>Flo</b>I am sorry about that. Yes, we do fence repair. What is the address?</div>
+          <div class="bubble caller"><b>Caller</b>It is in the Heights, inside the Loop.</div>
+          <div class="bubble flow"><b>Flo</b>That is in our area. I have Thursday at 10 in the morning or Friday at 2. Which works better?</div>
+          <div class="bubble caller"><b>Caller</b>Thursday at 10.</div>
+          <div class="bubble flow"><b>Flo</b>You are booked for Thursday at 10. I am texting your confirmation to this number now.</div>
+          <div class="bubble sys">Booked on the owner's calendar · confirmation texted to the customer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="art-plan">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">The plan that fits</p><h2>Start with Booked.</h2></div>
+      <div class="price-grid single">
+        <article class="panel glass price-card plan-card featured" data-plan="book">
+          <div class="price-top">
+            <h3 data-pf="book.label">Booked</h3>
+            <span class="pill">Answers and books</span>
+          </div>
+          <div class="price"><span class="amt" data-pf="book.monthly">$399</span><span class="per">/month</span></div>
+          <p class="price-note"><span class="free-line" data-pf="book.free">Free trial: 7 days or 150 minutes of calls, whichever comes first.</span> <span data-pf="book.setup">No setup fee</span>.</p>
+          <p class="plan-line">Booked answers and books the job.</p>
+          <ul class="checks" data-pf="book.does">
+            <li>Everything in Flo Answer</li>
+            <li>Books appointments on the calendar you already use: Google, Apple or Outlook</li>
+            <li>Texts your customers their confirmations and reminders</li>
+            <li>Can transfer a caller to you</li>
+            <li>Text Flo like an assistant to change your hours or prices, or to move an appointment</li>
+          </ul>
+          <div class="plan-cta">
+            <a class="btn btn-primary" data-signup="book" href="https://portal.flosys.org/start?plan=book">Start with <span data-pf="book.label">Booked</span></a>
+            <a class="btn btn-glass" href="/booked">How it works</a>
+          </div>
+        </article>
+      </div>
+      <p class="plans-closed panel glass" data-plan-closed="book" hidden>Online sign-up for this plan is not open yet. You can test Flo on your business now, or email <a href="mailto:josh@flosys.org">josh@flosys.org</a>.</p>
+      <p class="fine plan-fine">Your usage allowance and extra-usage rate are shown before you sign up. <a href="/pricing">Compare the three plans</a>.</p>
+    </div>
+  </section>
+
+  <section class="art-faq">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">Questions</p><h2>Common questions.</h2></div>
+      <div class="faq">
+        <details class="panel glass faq-item"><summary>Does Flosys have an office in Houston?</summary><div class="faq-a"><p>Flosys is a Houston company and its mailing address is in Houston. There is no storefront, and you do not need one: sign-up is online and your Flo is built from your own website and answers.</p></div></details>
+        <details class="panel glass faq-item"><summary>Can Flo keep up when a storm sends everyone calling at once?</summary><div class="faq-a"><p>Flo answers the calls you cannot pick up while you are on a job or on another line. She works from the facts and instructions you gave her. She does not add hours to your day, so on a storm day you still decide which jobs you can take.</p></div></details>
+        <details class="panel glass faq-item"><summary>Will Flo book a job on the far side of Houston?</summary><div class="faq-a"><p>Only if you serve it. On Booked you set your service area, and Flo allows for the drive between appointments when she offers a time. A caller outside your area is told so, and you still get the message.</p></div></details>
+        <details class="panel glass faq-item"><summary>Do I need a new Houston phone number?</summary><div class="faq-a"><p>No. You keep the number your customers already call, whatever its area code, and forward it to Flo. She texts you the steps for your phone company and runs a test call.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="art-more">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">Keep reading</p><h2>Related guides.</h2></div>
+      <div class="link-grid">
+        <a class="panel glass link-card" href="/ai-receptionist-katy-tx"><strong>An AI receptionist for small businesses in Katy, TX</strong><span>For Katy businesses with customers along I-10 and the Grand Parkway: Flo answers the phone, texts back missed callers and books around the drive.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-sugar-land-tx"><strong>An AI receptionist for small businesses in Sugar Land, TX</strong><span>Sugar Land small businesses use Flo to text back missed callers, answer by voice or book appointments across Fort Bend County. Keep your number.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-the-woodlands-tx"><strong>An AI receptionist for small businesses in The Woodlands, TX</strong><span>Flo answers the phone for small businesses in The Woodlands, Spring and Conroe: every call or only missed ones, with a recap texted to you.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-auto-repair"><strong>An AI receptionist for auto repair shops</strong><span>Flo answers the shop phone while you are under a lift, takes the year, make, model and the problem, and texts you each message with the recording.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-electricians"><strong>An AI receptionist for electricians</strong><span>Flo answers your electrical calls while you are in a panel, tells the service call from the remodel quote, and texts you each message with the recording.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-garage-door-repair"><strong>An AI receptionist for garage door repair</strong><span>A car trapped behind a broken spring will not wait for a callback. Flo answers your garage door calls and books the repair visit while you work.</span></a>
+      </div>
+    </div>
+  </section>
+
+  </article>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="panel glass contact-card">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Questions? Ask Flo, or ask us.</h2>
+          <p class="muted">Call the line and Flo will answer. Or email Josh and a person will.</p>
+        </div>
+        <div class="contact-list">
+          <a class="contact-item" href="tel:+13465906353"><span class="label">Phone</span><span class="val">346-590-6353</span></a>
+          <a class="contact-item" href="mailto:josh@flosys.org"><span class="label">Email</span><span class="val">josh@flosys.org</span></a>
+          <div class="contact-item"><span class="label">Mailing address</span><span class="val addr">12828 Willow Centre Dr, Ste D, Houston, TX 77066</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand small"><svg class="mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="6" width="9" height="36" rx="4.5" fill="#fff"/><rect class="p1" x="22" y="6" width="19" height="9" rx="4.5" fill="#a78bfa"/><rect class="p2" x="22" y="19.5" width="12" height="9" rx="4.5" fill="#7c3aed"/></svg><span>FLOSYS</span></div>
+      <p class="muted">AI receptionist for any small business.</p>
+      <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>12828 Willow Centre Dr, Ste D<br>Houston, TX 77066</p>
+    </div>
+    <div>
+      <h4>Flo</h4>
+      <ul class="foot-list">
+        <li><a href="/demo">Test Flo for your business</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/never-miss">Never-Miss</a></li>
+        <li><a href="/answer">Flo Answer</a></li>
+        <li><a href="/booked">Booked</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/partners">Partners</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="foot-list">
+        <li><a href="tel:+13465906353">346-590-6353</a></li>
+        <li><a href="mailto:josh@flosys.org">josh@flosys.org</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul class="foot-list">
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/refund">Refund &amp; Cancellation Policy</a></li>
+        <li><a href="/client-agreement">Client Agreement</a></li>
+        <li><a href="/policies">Policies</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy Policy</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms &amp; Conditions</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">Opt in to FLOSYS text messages</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 FLOSYS. All rights reserved.</span>
+    <span class="foot-links">
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/refund">Refunds</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">SMS Opt-In</a>
+    </span>
+  </div>
+</footer>
+
+<div class="talk-modal" id="talk" role="dialog" aria-modal="true" aria-labelledby="talkTitle" hidden>
+  <div class="talk-backdrop" data-talk-close></div>
+  <button class="talk-close" data-talk-close aria-label="Close">×</button>
+  <div class="talk-stage" aria-hidden="true"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="talk-panel glass">
+    <h3 id="talkTitle">Say hi to Flo</h3>
+    <p class="muted" id="talkStatus">Flo will introduce herself, answer your questions, and show you how she would answer your business's phone.</p>
+    <div class="talk-actions">
+      <button class="btn btn-primary btn-lg" id="talkStart"><span class="pulse" aria-hidden="true"></span>Start talking</button>
+      <a class="btn btn-glass" href="tel:+13465906353">Prefer the phone? Call 346-590-6353</a>
+    </div>
+    <p class="fine">Your mic is only used while you're talking to Flo. Conversations are limited to a few minutes.</p>
+  </div>
+</div>
+
+<script src="/assets/site.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/demo.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/flow-orb.js?v=2026-12-25-self-serve" defer></script>
+</body>
+</html>
