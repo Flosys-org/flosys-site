@@ -3,17 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FLOSYS — Meet Flo</title>
-<meta name="description" content="FLOSYS builds Flo, the AI receptionist for any business. Flo answers every call 24/7, books the appointment, texts a full recap, and puts every call in your dashboard.">
-<meta property="og:title" content="FLOSYS — Meet Flo, the receptionist who never misses a call">
-<meta property="og:description" content="AI receptionist for any business. Booked: Flo answers your calls, books on your calendar and texts your customers. $399/month. Talk to Flo right now.">
+<title>Flosys | Test Flo, the AI receptionist, on your business</title>
+<meta name="description" content="Flo answers the calls you miss, by text or by voice, as your business. Test her on your own business in about two minutes, then sign up online.">
+<link rel="canonical" href="https://flosys.org/">
+<meta property="og:site_name" content="Flosys">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Flosys | Test Flo, the AI receptionist, on your business">
+<meta property="og:description" content="Flo answers the calls you miss, by text or by voice, as your business. Test her on your own business in about two minutes, then sign up online.">
 <meta property="og:url" content="https://flosys.org/">
+<meta property="og:image" content="https://flosys.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flosys | Test Flo, the AI receptionist, on your business">
+<meta name="twitter:description" content="Flo answers the calls you miss, by text or by voice, as your business. Test her on your own business in about two minutes, then sign up online.">
+<meta name="twitter:image" content="https://flosys.org/assets/og.png">
+<meta name="theme-color" content="#050308">
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2026-11-16-bars">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-25-self-serve">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FLOSYS","url":"https://flosys.org/","logo":"https://flosys.org/assets/logo.png","email":"josh@flosys.org","telephone":"+1-346-590-6353","address":{"@type":"PostalAddress","streetAddress":"12828 Willow Centre Dr, Ste D","addressLocality":"Houston","addressRegion":"TX","postalCode":"77066","addressCountry":"US"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FLOSYS","url":"https://flosys.org/"}</script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -26,47 +39,139 @@
       <span>FLOSYS</span>
     </a>
     <div class="nav-links">
-      <a href="#flow">Flo</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#services">Services</a>
-      <a href="/about.html">About</a>
-      <a href="#contact">Contact</a>
+      <a href="/demo">Demo</a>
+      <span class="nav-plans" role="group" aria-label="Plans"><a href="/never-miss">Never-Miss</a><a href="/answer">Flo Answer</a><a href="/booked">Booked</a></span>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
     </div>
-    <a class="btn btn-primary" href="#talk" data-talk>Talk to Flo</a>
+    <a class="btn btn-primary nav-cta" href="#test-flo">Test Flo</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span>
     </button>
   </nav>
   <div class="mobile-menu glass" id="mobileMenu" hidden>
-    <a href="#flow">Flo</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#services">Services</a>
-    <a href="/about.html">About</a>
-    <a href="#contact">Contact</a>
-    <a class="btn btn-primary" href="#talk" data-talk>Talk to Flo</a>
+    <a href="/demo">Demo</a>
+    <span class="menu-label">Plans</span>
+    <a href="/never-miss">Never-Miss</a>
+    <a href="/answer">Flo Answer</a>
+    <a href="/booked">Booked</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/about">About</a>
+    <a class="btn btn-primary" href="#test-flo">Test Flo</a>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="wrap hero-grid one">
+  <!-- HERO: the demo first -->
+  <section class="hero hero-demo" id="hero">
+    <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow reveal">AI receptionist for every business</p>
-        <h1 class="reveal">Meet <span class="flow-word">Flo</span>.<br>The receptionist who never misses a call.</h1>
-        <p class="lede reveal">Every call answered in a natural voice, 24/7. Flo qualifies the caller, books the appointment, texts you a full recap, and puts the recording in your dashboard. You run the business. Flo runs the front desk.</p>
-        <div class="cta-row reveal">
-          <a class="btn btn-primary btn-lg" href="#talk" data-talk>
-            <span class="pulse" aria-hidden="true"></span>Talk to Flo
-          </a>
-          <a class="btn btn-glass btn-lg" href="tel:+13465906353">Call 346-590-6353</a>
-        </div>
-        <p class="hero-note reveal">Talk to Flo right here in your browser. She'll introduce herself and answer your questions. No signup.</p>
+        <p class="eyebrow reveal">AI receptionist for any small business</p>
+        <h1 class="reveal">Test <span class="flow-word">Flo</span> for your business.</h1>
+        <p class="lede reveal">Flo answers the calls you miss — by text or by voice — as your business. Try her on your own business in about two minutes, then sign up online.</p>
+        <ul class="hero-points reveal">
+          <li>No rep and no appointment. No one from Flosys is involved.</li>
+          <li>Three plans. No setup fee.</li>
+          <li>Keep the number your customers already call.</li>
+        </ul>
       </div>
-      
+      <div class="hero-demo-box reveal">
+        <div class="demo-mount" id="test-flo" data-demo-box data-demo-title="off">
+  <noscript><div class="demo-box panel glass"><h2 class="db-title">Test Flo for your business</h2><p>The demo needs JavaScript. You can still hear Flo: call <a href="tel:+13465906353">346-590-6353</a>.</p></div></noscript>
+</div>
+      </div>
     </div>
-    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- THE THREE PLANS -->
+  <section class="pricing" id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Three plans</p>
+        <h2>Pick what Flo does with a call you miss.</h2>
+        <p class="muted">Sign up online in a few minutes. Change plans any time in your dashboard.</p>
+      </div>
+      <div class="price-grid plan-grid" data-plans>
+        <article class="panel glass price-card plan-card" data-plan="never_miss">
+          <div class="price-top">
+            <h3 data-pf="never_miss.label">Never-Miss</h3>
+            <span class="pill dim">Texts back</span>
+          </div>
+          <div class="price"><span class="amt" data-pf="never_miss.monthly">$79</span><span class="per">/month</span></div>
+          <p class="price-note"><span class="free-line" data-pf="never_miss.free" hidden></span> <span data-pf="never_miss.setup">No setup fee</span>.</p>
+          <p class="plan-line">Never Miss texts back every missed call.</p>
+          
+          <div class="plan-cta">
+            <a class="btn btn-primary" data-signup="never_miss" href="https://portal.flosys.org/start?plan=never_miss">Start with <span data-pf="never_miss.label">Never-Miss</span></a>
+            <a class="btn btn-glass" href="/never-miss">How it works</a>
+          </div>
+        </article>
+        <article class="panel glass price-card plan-card" data-plan="answer">
+          <div class="price-top">
+            <h3 data-pf="answer.label">Flo Answer</h3>
+            <span class="pill dim">Answers by voice</span>
+          </div>
+          <div class="price"><span class="amt" data-pf="answer.monthly">$149</span><span class="per">/month</span></div>
+          <p class="price-note"><span class="free-line" data-pf="answer.free">Free trial: 7 days or 60 minutes of calls, whichever comes first.</span> <span data-pf="answer.setup">No setup fee</span>.</p>
+          <p class="plan-line">Answer answers every missed call and takes the message.</p>
+          
+          <div class="plan-cta">
+            <a class="btn btn-primary" data-signup="answer" href="https://portal.flosys.org/start?plan=answer">Start with <span data-pf="answer.label">Flo Answer</span></a>
+            <a class="btn btn-glass" href="/answer">How it works</a>
+          </div>
+        </article>
+        <article class="panel glass price-card plan-card featured" data-plan="book">
+          <div class="price-top">
+            <h3 data-pf="book.label">Booked</h3>
+            <span class="pill">Answers and books</span>
+          </div>
+          <div class="price"><span class="amt" data-pf="book.monthly">$399</span><span class="per">/month</span></div>
+          <p class="price-note"><span class="free-line" data-pf="book.free">Free trial: 7 days or 150 minutes of calls, whichever comes first.</span> <span data-pf="book.setup">No setup fee</span>.</p>
+          <p class="plan-line">Booked answers and books the job.</p>
+          
+          <div class="plan-cta">
+            <a class="btn btn-primary" data-signup="book" href="https://portal.flosys.org/start?plan=book">Start with <span data-pf="book.label">Booked</span></a>
+            <a class="btn btn-glass" href="/booked">How it works</a>
+          </div>
+        </article>
+      </div>
+      <p class="plans-closed panel glass" data-plans-closed hidden>Online sign-up for these plans is not open yet. You can test Flo on your business now, or email <a href="mailto:josh@flosys.org">josh@flosys.org</a>.</p>
+      <p class="fine plan-fine">Your usage allowance and extra-usage rate are shown before you sign up. Month to month. Cancel any time online.</p>
+      <p class="plan-more"><a class="btn btn-glass" href="/pricing">Compare the three plans</a></p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From sign-up to live, the same day.</h2>
+      </div>
+      <ol class="steps steps-4">
+        <li class="panel glass">
+          <span class="num">1</span>
+          <h3>Pick a plan and tell us about your business</h3>
+          <p>It is all online and takes a few minutes. Your website is read for you, so most of it is already filled in: your hours, your services. You confirm it.</p>
+        </li>
+        <li class="panel glass">
+          <span class="num">2</span>
+          <h3>Sign and put a card on file</h3>
+          <p>Enter your business details on a secure form, sign the agreement online, and put a card on file. Never-Miss is charged when you sign up. Flo Answer and Booked start with a free trial, and the card is not charged until the trial ends.</p>
+        </li>
+        <li class="panel glass">
+          <span class="num">3</span>
+          <h3>Your Flo is built</h3>
+          <p>Your Flo is built the same day and texts you. On Booked, you connect the calendar you already use.</p>
+        </li>
+        <li class="panel glass">
+          <span class="num">4</span>
+          <h3>Forward your calls</h3>
+          <p>Flo texts you the steps for your phone company, runs a test call and tells you the result. When it passes, you are live. Cancel any time online in your dashboard.</p>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <!-- WHAT FLO DOES -->
@@ -74,17 +179,38 @@
     <div class="wrap">
       <div class="sec-head compact">
         <p class="eyebrow">Everything Flo does</p>
-        <h2>Every function, every tool. Tap one to see how it works.</h2>
+        <h2>Every function, and the plan it comes with. Tap one to see how it works.</h2>
       </div>
       <div class="cap-grid">
         <button class="cap glass" type="button" data-cap="answer" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Answers every call, 24/7</span><span class="cap-plus" aria-hidden="true">+</span>
+          <span class="cap-title">Answers your calls by voice</span><span class="cap-plus" aria-hidden="true">+</span>
+        </button>
+        <button class="cap glass" type="button" data-cap="textback" aria-expanded="false" aria-controls="capDetail">
+          <span class="cap-title">Texts back the calls you miss</span><span class="cap-plus" aria-hidden="true">+</span>
         </button>
         <button class="cap glass" type="button" data-cap="qualify" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Qualifies the caller</span><span class="cap-plus" aria-hidden="true">+</span>
+          <span class="cap-title">Asks what the caller needs</span><span class="cap-plus" aria-hidden="true">+</span>
+        </button>
+        <button class="cap glass" type="button" data-cap="message" aria-expanded="false" aria-controls="capDetail">
+          <span class="cap-title">Takes messages</span><span class="cap-plus" aria-hidden="true">+</span>
+        </button>
+        <button class="cap glass" type="button" data-cap="recap" aria-expanded="false" aria-controls="capDetail">
+          <span class="cap-title">Texts you a recap of every call</span><span class="cap-plus" aria-hidden="true">+</span>
+        </button>
+        <button class="cap glass" type="button" data-cap="record" aria-expanded="false" aria-controls="capDetail">
+          <span class="cap-title">Records and transcribes every call</span><span class="cap-plus" aria-hidden="true">+</span>
+        </button>
+        <button class="cap glass" type="button" data-cap="faq" aria-expanded="false" aria-controls="capDetail">
+          <span class="cap-title">Answers questions about your business</span><span class="cap-plus" aria-hidden="true">+</span>
+        </button>
+        <button class="cap glass" type="button" data-cap="quote" aria-expanded="false" aria-controls="capDetail">
+          <span class="cap-title">Shares your price ranges</span><span class="cap-plus" aria-hidden="true">+</span>
+        </button>
+        <button class="cap glass" type="button" data-cap="remember" aria-expanded="false" aria-controls="capDetail">
+          <span class="cap-title">Remembers your callers</span><span class="cap-plus" aria-hidden="true">+</span>
         </button>
         <button class="cap glass" type="button" data-cap="book" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Books into your calendar</span><span class="cap-plus" aria-hidden="true">+</span>
+          <span class="cap-title">Books on your calendar</span><span class="cap-plus" aria-hidden="true">+</span>
         </button>
         <button class="cap glass" type="button" data-cap="confirm" aria-expanded="false" aria-controls="capDetail">
           <span class="cap-title">Texts booking confirmations</span><span class="cap-plus" aria-hidden="true">+</span>
@@ -92,32 +218,11 @@
         <button class="cap glass" type="button" data-cap="remind" aria-expanded="false" aria-controls="capDetail">
           <span class="cap-title">Sends appointment reminders</span><span class="cap-plus" aria-hidden="true">+</span>
         </button>
-        <button class="cap glass" type="button" data-cap="recap" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Texts you a full recap</span><span class="cap-plus" aria-hidden="true">+</span>
-        </button>
-        <button class="cap glass" type="button" data-cap="record" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Records and transcribes every call</span><span class="cap-plus" aria-hidden="true">+</span>
-        </button>
-        <button class="cap glass" type="button" data-cap="message" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Takes messages</span><span class="cap-plus" aria-hidden="true">+</span>
-        </button>
-        <button class="cap glass" type="button" data-cap="faq" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Answers questions about your business</span><span class="cap-plus" aria-hidden="true">+</span>
-        </button>
-        <button class="cap glass" type="button" data-cap="quote" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Quotes your price ranges</span><span class="cap-plus" aria-hidden="true">+</span>
-        </button>
-        <button class="cap glass" type="button" data-cap="remember" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Remembers your callers</span><span class="cap-plus" aria-hidden="true">+</span>
-        </button>
-        <button class="cap glass" type="button" data-cap="followup" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Follows up by text</span><span class="cap-plus" aria-hidden="true">+</span>
-        </button>
-        <button class="cap glass" type="button" data-cap="review" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Sends you a weekly review</span><span class="cap-plus" aria-hidden="true">+</span>
+        <button class="cap glass" type="button" data-cap="transfer" aria-expanded="false" aria-controls="capDetail">
+          <span class="cap-title">Transfers a caller to you</span><span class="cap-plus" aria-hidden="true">+</span>
         </button>
         <button class="cap glass" type="button" data-cap="number" aria-expanded="false" aria-controls="capDetail">
-          <span class="cap-title">Works with your number or a new one</span><span class="cap-plus" aria-hidden="true">+</span>
+          <span class="cap-title">Works on the number you already have</span><span class="cap-plus" aria-hidden="true">+</span>
         </button>
         <button class="cap glass" type="button" data-cap="dashboard" aria-expanded="false" aria-controls="capDetail">
           <span class="cap-title">Everything in your dashboard</span><span class="cap-plus" aria-hidden="true">+</span>
@@ -129,101 +234,102 @@
       <div class="panel glass cap-detail" id="capDetail" hidden>
         <button class="cap-close" type="button" aria-label="Close" data-cap-close>×</button>
         <div class="cap-body" data-for="answer" hidden>
-          <span class="step-tag">Answers every call, 24/7</span>
-          <p>Flo picks up on the first ring, any hour, any day, in a warm natural voice with your company name. Your greeting plays all the way through before she listens, so callers never get cut off or hear a robot.</p>
-          <p class="cap-meta">Every call · Nights, weekends, holidays · No hold music</p>
+          <span class="step-tag">Answers your calls by voice</span>
+          <p>Flo picks up any hour, any day, in a warm natural voice with your business name. Your greeting plays all the way through before she listens, so callers are never cut off.</p>
+          <p class="cap-meta">Flo Answer and Booked · Every call, or only the ones you miss</p>
+        </div>
+        <div class="cap-body" data-for="textback" hidden>
+          <span class="step-tag">Texts back the calls you miss</span>
+          <p>A caller you miss hears a short recorded line and gets a text from your business within seconds. Flo carries the conversation by text from what she knows about your business, and sends you one summary.</p>
+          <p class="cap-meta">Never-Miss · No AI voice on the call</p>
         </div>
         <div class="cap-body" data-for="qualify" hidden>
-          <span class="step-tag">Qualifies the caller</span>
-          <p>She asks the questions you would: what do they need, where are they, how soon. By the end of the call you know whether it's a real opportunity and what it's worth.</p>
-          <p class="cap-meta">Service, location, timing · Custom questions for your business</p>
-        </div>
-        <div class="cap-body" data-for="book" hidden>
-          <span class="step-tag">Books into your calendar</span>
-          <p>Connected to your real availability. Flo offers open times, confirms with the caller, and the appointment lands on your calendar before the call ends.</p>
-          <p class="cap-meta">The calendar you already use · Real-time availability · No double-booking</p>
-        </div>
-        <div class="cap-body" data-for="confirm" hidden>
-          <span class="step-tag">Texts booking confirmations</span>
-          <p>Right after booking, the customer gets a text with the day, time and what to expect. Fewer no-shows, fewer "when was that again?" calls.</p>
-          <p class="cap-meta">Sent to the customer · Your business name on it</p>
-        </div>
-        <div class="cap-body" data-for="remind" hidden>
-          <span class="step-tag">Sends appointment reminders</span>
-          <p>Automatic reminders go out before the appointment so people actually show up. Customers can reply STOP at any time.</p>
-          <p class="cap-meta">Day-before and day-of · Opt-out built in</p>
-        </div>
-        <div class="cap-body" data-for="recap" hidden>
-          <span class="step-tag">Texts you a full recap</span>
-          <p>After every call you get a text with everything that was discussed, any message left, anything Flo wasn't sure about, and a link to the recording.</p>
-          <p class="cap-meta">Every topic · Any mistakes flagged · Link to the call</p>
-        </div>
-        <div class="cap-body" data-for="record" hidden>
-          <span class="step-tag">Records and transcribes every call</span>
-          <p>Every call, recording and word-for-word transcript live in your dashboard. Search them, replay them, share them with your team.</p>
-          <p class="cap-meta">Searchable · Replayable · Yours</p>
+          <span class="step-tag">Asks what the caller needs</span>
+          <p>She asks the questions you would: what do they need, where are they, how soon. By the end of the call you know what it was about.</p>
+          <p class="cap-meta">Flo Answer and Booked · Service, location, timing</p>
         </div>
         <div class="cap-body" data-for="message" hidden>
           <span class="step-tag">Takes messages</span>
-          <p>When someone needs you personally, Flo takes a proper message — who, what, how to reach them — and it's in your recap and dashboard immediately.</p>
-          <p class="cap-meta">Name, reason, callback number · Marked urgent when it is</p>
+          <p>When someone needs you personally, Flo takes a proper message: who, what, and how to reach them. It is in your recap and your dashboard straight away.</p>
+          <p class="cap-meta">Flo Answer and Booked · Name, reason, callback number</p>
+        </div>
+        <div class="cap-body" data-for="recap" hidden>
+          <span class="step-tag">Texts you a recap of every call</span>
+          <p>After every call you get a text with what was discussed, any message left, anything Flo was not sure about, and a link to the recording.</p>
+          <p class="cap-meta">Flo Answer and Booked · Link to the call</p>
+        </div>
+        <div class="cap-body" data-for="record" hidden>
+          <span class="step-tag">Records and transcribes every call</span>
+          <p>Every call, its recording and its word-for-word transcript are in your dashboard. Replay any of them.</p>
+          <p class="cap-meta">Flo Answer and Booked · Yours to replay</p>
         </div>
         <div class="cap-body" data-for="faq" hidden>
           <span class="step-tag">Answers questions about your business</span>
-          <p>Hours, services, service area, what to expect, how pricing works. Flo knows your business the way a great front-desk hire would after a month on the job.</p>
-          <p class="cap-meta">Trained on your details · Updated any time</p>
+          <p>Hours, services, service area, what to expect, how pricing works. Flo answers from your own business facts, and you can change them any time.</p>
+          <p class="cap-meta">Every plan · By voice on Flo Answer and Booked, by text on Never-Miss</p>
         </div>
         <div class="cap-body" data-for="quote" hidden>
-          <span class="step-tag">Quotes your price ranges</span>
-          <p>Give Flo your ranges and she'll share them the way you would — honest ballparks that set expectations without boxing you in.</p>
-          <p class="cap-meta">Your numbers · Your rules on what to share</p>
+          <span class="step-tag">Shares your price ranges</span>
+          <p>Give Flo your ranges and she shares them the way you would: honest ballparks that set expectations without boxing you in.</p>
+          <p class="cap-meta">Every plan · Your numbers, your rules on what to share</p>
         </div>
         <div class="cap-body" data-for="remember" hidden>
           <span class="step-tag">Remembers your callers</span>
-          <p>Flo keeps a contact book that grows the honest way: she asks who's calling and saves a name only when the caller gives one. She never guesses and never calls someone by the wrong name.</p>
-          <p class="cap-meta">Recognizes repeat callers · Never invents a name</p>
+          <p>Flo keeps a contact book that grows the honest way: she asks who is calling and saves a name only when the caller gives one. She never guesses a name.</p>
+          <p class="cap-meta">Flo Answer and Booked · Recognizes repeat callers</p>
         </div>
-        <div class="cap-body" data-for="followup" hidden>
-          <span class="step-tag">Follows up by text</span>
-          <p>Missed something, or the caller had to run? Flo can follow up with a text to keep the conversation going and get them booked.</p>
-          <p class="cap-meta">Customer-care updates · Only to people who opted in</p>
+        <div class="cap-body" data-for="book" hidden>
+          <span class="step-tag">Books on your calendar</span>
+          <p>Connected to the calendar you already use. Flo offers open times, confirms with the caller, and the appointment is on your calendar before the call ends.</p>
+          <p class="cap-meta">Booked · Google, Apple or Outlook · No double-booking</p>
         </div>
-        <div class="cap-body" data-for="review" hidden>
-          <span class="step-tag">Sends you a weekly review</span>
-          <p>Every week Flo sends a review of what came in: calls answered, appointments booked, messages, and anything that needs your attention.</p>
-          <p class="cap-meta">Calls · Bookings · Messages · What to fix</p>
+        <div class="cap-body" data-for="confirm" hidden>
+          <span class="step-tag">Texts booking confirmations</span>
+          <p>Right after booking, the customer gets a text with the day and time. Fewer no-shows, fewer "when was that again?" calls.</p>
+          <p class="cap-meta">Booked · Sent to the customer, with your business name</p>
+        </div>
+        <div class="cap-body" data-for="remind" hidden>
+          <span class="step-tag">Sends appointment reminders</span>
+          <p>A reminder goes out before the appointment so people show up. Customers can reply STOP at any time.</p>
+          <p class="cap-meta">Booked · Opt-out built in</p>
+        </div>
+        <div class="cap-body" data-for="transfer" hidden>
+          <span class="step-tag">Transfers a caller to you</span>
+          <p>When a call needs you right now, Flo can ring you and put the caller through. If you do not pick up, she comes back and takes the message.</p>
+          <p class="cap-meta">Booked · You decide which calls</p>
         </div>
         <div class="cap-body" data-for="number" hidden>
-          <span class="step-tag">Works with your number or a new one</span>
-          <p>Forward your existing line to Flo, or take a new local number. Either way, callers see your business, not ours.</p>
-          <p class="cap-meta">Keep your number · Local numbers available</p>
+          <span class="step-tag">Works on the number you already have</span>
+          <p>You keep the number your customers already call. You forward it to Flo, and she texts you the steps for your phone company.</p>
+          <p class="cap-meta">Every plan · Keep your number</p>
         </div>
         <div class="cap-body" data-for="dashboard" hidden>
           <span class="step-tag">Everything in your dashboard</span>
-          <p>One place for every call, recording, transcript, appointment and message, with Flo's activity in plain English.</p>
-          <p class="cap-meta">Web dashboard · Works on your phone</p>
+          <p>One place for your calls, recordings, transcripts, appointments and messages, and for your plan and billing.</p>
+          <p class="cap-meta">Every plan · Works on your phone</p>
         </div>
         <div class="cap-body" data-for="safe" hidden>
           <span class="step-tag">Text your Flo to change anything</span>
-          <p>Your Flo is also your own assistant by text, on the same number that answers your business line. Text her to change your hours, services, prices, greeting or who she transfers to. She confirms in one sentence and it applies to your calls right away. She can also add, move or cancel appointments, tell you about your day and your recent calls, and send one short brief on days there's something to do.</p>
-          <p class="cap-meta">Included in Booked · English or Spanish · You can also edit what Flo knows in your dashboard</p>
+          <p>Your Flo is also your own assistant by text, on the same number that answers your business line. Text her to change your hours, services or prices. She can also add, move or cancel appointments and tell you about your day.</p>
+          <p class="cap-meta">Booked · You can also edit what Flo knows in your dashboard</p>
         </div>
       </div>
+      <noscript><ul class="cap-list"><li><strong>Answers your calls by voice.</strong> Flo picks up any hour, any day, in a warm natural voice with your business name. Your greeting plays all the way through before she listens, so callers are never cut off. <em>Flo Answer and Booked · Every call, or only the ones you miss</em></li><li><strong>Texts back the calls you miss.</strong> A caller you miss hears a short recorded line and gets a text from your business within seconds. Flo carries the conversation by text from what she knows about your business, and sends you one summary. <em>Never-Miss · No AI voice on the call</em></li><li><strong>Asks what the caller needs.</strong> She asks the questions you would: what do they need, where are they, how soon. By the end of the call you know what it was about. <em>Flo Answer and Booked · Service, location, timing</em></li><li><strong>Takes messages.</strong> When someone needs you personally, Flo takes a proper message: who, what, and how to reach them. It is in your recap and your dashboard straight away. <em>Flo Answer and Booked · Name, reason, callback number</em></li><li><strong>Texts you a recap of every call.</strong> After every call you get a text with what was discussed, any message left, anything Flo was not sure about, and a link to the recording. <em>Flo Answer and Booked · Link to the call</em></li><li><strong>Records and transcribes every call.</strong> Every call, its recording and its word-for-word transcript are in your dashboard. Replay any of them. <em>Flo Answer and Booked · Yours to replay</em></li><li><strong>Answers questions about your business.</strong> Hours, services, service area, what to expect, how pricing works. Flo answers from your own business facts, and you can change them any time. <em>Every plan · By voice on Flo Answer and Booked, by text on Never-Miss</em></li><li><strong>Shares your price ranges.</strong> Give Flo your ranges and she shares them the way you would: honest ballparks that set expectations without boxing you in. <em>Every plan · Your numbers, your rules on what to share</em></li><li><strong>Remembers your callers.</strong> Flo keeps a contact book that grows the honest way: she asks who is calling and saves a name only when the caller gives one. She never guesses a name. <em>Flo Answer and Booked · Recognizes repeat callers</em></li><li><strong>Books on your calendar.</strong> Connected to the calendar you already use. Flo offers open times, confirms with the caller, and the appointment is on your calendar before the call ends. <em>Booked · Google, Apple or Outlook · No double-booking</em></li><li><strong>Texts booking confirmations.</strong> Right after booking, the customer gets a text with the day and time. Fewer no-shows, fewer "when was that again?" calls. <em>Booked · Sent to the customer, with your business name</em></li><li><strong>Sends appointment reminders.</strong> A reminder goes out before the appointment so people show up. Customers can reply STOP at any time. <em>Booked · Opt-out built in</em></li><li><strong>Transfers a caller to you.</strong> When a call needs you right now, Flo can ring you and put the caller through. If you do not pick up, she comes back and takes the message. <em>Booked · You decide which calls</em></li><li><strong>Works on the number you already have.</strong> You keep the number your customers already call. You forward it to Flo, and she texts you the steps for your phone company. <em>Every plan · Keep your number</em></li><li><strong>Everything in your dashboard.</strong> One place for your calls, recordings, transcripts, appointments and messages, and for your plan and billing. <em>Every plan · Works on your phone</em></li><li><strong>Text your Flo to change anything.</strong> Your Flo is also your own assistant by text, on the same number that answers your business line. Text her to change your hours, services or prices. She can also add, move or cancel appointments and tell you about your day. <em>Booked · You can also edit what Flo knows in your dashboard</em></li></ul></noscript>
     </div>
   </section>
 
-  <!-- TRANSCRIPT DEMO -->
-  <section class="demo" id="demo">
+  <!-- SAMPLE CALL -->
+  <section class="demo" id="sample">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">A real call, the way Flo handles it</p>
+        <p class="eyebrow">A sample call on Booked</p>
         <h2>Two minutes on the phone. One appointment on the calendar.</h2>
       </div>
-      <div class="transcript glass panel">
+      <div class="transcript glass panel sample-voice">
         <div class="tr-head">
           <span class="tr-dot"></span>
-          <span>Incoming call · 346-590-6353</span>
-          <span class="tr-time">Sat 7:42 PM</span>
+          <span>Incoming call · Company ABC</span>
+          <span class="tr-time">Sample</span>
         </div>
         <div class="tr-body">
           <div class="bubble flow"><b>Flo</b>Thanks for calling Company ABC, this is Flo. How can I help you today?</div>
@@ -232,101 +338,35 @@
           <div class="bubble caller"><b>Caller</b>North side, just past the county line.</div>
           <div class="bubble flow"><b>Flo</b>Perfect. I've got Tuesday at 9 or Thursday at 1 for a visit. Which works better?</div>
           <div class="bubble caller"><b>Caller</b>Thursday at 1.</div>
-          <div class="bubble flow"><b>Flo</b>You're set for Thursday at 1. What's the best number to text the confirmation to?</div>
-          <div class="bubble sys">Appointment booked · Recap + recording sent to owner · 1m 52s</div>
+          <div class="bubble flow"><b>Flo</b>You're set for Thursday at 1. I'll text your confirmation to the number you're calling from. Is that a good number, and okay to send it over?</div>
+          <div class="bubble sys">Appointment booked · Recap and recording sent to the owner</div>
         </div>
       </div>
+      <p class="plan-more"><a class="btn btn-primary" href="#test-flo">Hear her as your business</a></p>
     </div>
   </section>
 
-  <!-- PRICING -->
-  <section class="pricing" id="pricing" data-prices="https://hq.flosys.org/api/public/prices">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Pricing</p>
-        <h2>One plan. Everything Flo does.</h2>
-        <p class="muted">Booked is Flo, the whole package: she answers your phone, books the work on the calendar you already use, and keeps your customers in the loop by text. One list price, month to month.</p>
-      </div>
-      <div class="price-grid single">
-        <article class="panel glass price-card featured" data-plan="book">
-          <div class="price-top">
-            <h3>Booked</h3>
-            <span class="pill">Answers, books, confirms</span>
-          </div>
-          <div class="price"><span class="amt" data-field="monthly">$399</span><span class="per">/month</span></div>
-          <p class="price-note"><span data-field="setup">$299 one-time setup</span>.</p>
-          <ul class="checks">
-            <li>Connects to the calendar you already use, reads it, and books appointments around it over the phone</li>
-            <li>Answers every call, 24/7, or only the calls you miss. You choose.</li>
-            <li>Text Flo like a personal assistant to check, add, move or cancel anything on your calendar</li>
-            <li>Texts your customers their confirmations, reminders and any change to their appointment</li>
-            <li>A text recap of every call, with the recording, and everything in your dashboard</li>
-          </ul>
-          <a class="btn btn-primary btn-lg" href="#talk" data-talk>Talk to Flo about it</a>
-          <p class="fine">Month to month. Cancel anytime.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
+  <!-- MORE -->
   <section class="services" id="services">
     <div class="wrap">
       <div class="sec-head compact">
-        <p class="eyebrow">Services</p>
-        <h2>One product today. More on the way.</h2>
+        <p class="eyebrow">More from Flosys</p>
+        <h2>Flo today. More on the way.</h2>
       </div>
-      <div class="svc-grid">
-        <article class="panel glass svc-card featured">
-          <div class="svc-orb" aria-hidden="true"></div>
-          <span class="step-tag">Available now</span>
-          <h3>Flo · AI Receptionist</h3>
-          <p>Every call answered, every caller qualified, every appointment booked, every conversation recapped and recorded. Live on your number within 24 hours of intake.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#pricing">See pricing</a>
-            <a class="btn btn-glass" href="#talk" data-talk>Talk to Flo</a>
-          </div>
-        </article>
+      <div class="svc-grid two">
         <article class="panel glass svc-card">
           <span class="step-tag dim">In the lab</span>
           <h3>We're constantly building more.</h3>
-          <p>Flo is the front desk. What comes next takes the customer the rest of the way: quotes, signatures, deposits, reviews, rebooking. Everything we build gets tested on our own lines first and offered to existing customers before anyone else.</p>
-          <p class="cap-meta">Want early access? Tell Flo, or email <a href="mailto:josh@flosys.org">josh@flosys.org</a>.</p>
+          <p>Flo is the front desk. What comes next takes the customer the rest of the way. Everything we build is tested on our own lines first.</p>
+          <p class="cap-meta">Want early access? Email <a href="mailto:josh@flosys.org">josh@flosys.org</a>.</p>
         </article>
         <article class="panel glass svc-card">
-          <span class="step-tag dim">By consultation</span>
+          <span class="step-tag dim">By email</span>
           <h3>Custom solutions &amp; automations</h3>
-          <p>Need Flo to do something specific to your business, or want the repetitive work behind the phone handled too: follow-ups, intake, scheduling logic, hand-offs to the tools you already use? We build custom systems. It starts with a consulting call so we can scope it properly.</p>
-          <a class="btn btn-glass" href="https://cal.com/josh-guidry-lnej3m/30min" target="_blank" rel="noopener">Schedule a consulting call</a>
+          <p>Need Flo to do something specific to your business, or want the repetitive work behind the phone handled too? We build custom systems. Tell Josh what you need and he will scope it with you.</p>
+          <a class="btn btn-glass" href="mailto:josh@flosys.org?subject=Custom%20work%20with%20Flosys">Email Josh</a>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="how" id="how">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Live within 24 hours.</h2>
-      </div>
-      <ol class="steps">
-        <li class="panel glass">
-          <span class="num">1</span>
-          <h3>Tell us about your business</h3>
-          <p>One conversation with us: your hours, your services, what Flo should say about prices, the calls you get and what she should do with each one. Nothing technical, and nothing for you to fill in afterwards.</p>
-        </li>
-        <li class="panel glass">
-          <span class="num">2</span>
-          <h3>Build</h3>
-          <p>Same day, Flo is set up from what you told us on the sales call. Then you&rsquo;re set up by text: Flo texts you and walks you through the rest at your own pace. You can check what she knows in your dashboard and call her number to hear her before she takes a real call.</p>
-        </li>
-        <li class="panel glass">
-          <span class="num">3</span>
-          <h3>Go live</h3>
-          <p>Forward your line. Flo texts you the steps for your phone company, runs a test call and tells you the result. When it passes, you&rsquo;re live, often the same day we talked. You start reading recaps instead of voicemails.</p>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -337,7 +377,7 @@
         <p class="eyebrow">Who's behind Flo</p>
         <h2>Built in Texas by people who have answered the phones themselves.</h2>
         <p class="muted">FLOSYS was founded by Pete O'Neal and Kirby Guidry, with Josh Guidry as Head of Sales. We build the systems we wished we'd had.</p>
-        <a class="btn btn-glass" href="/about.html">Meet the team</a>
+        <a class="btn btn-glass" href="/about">Meet the team</a>
       </div>
       <div class="avatars" aria-hidden="true">
         <div class="avatar glass"><span>PO</span><small>CEO</small></div>
@@ -347,19 +387,31 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <section class="guides-block" id="guides">
+    <div class="wrap">
+      <div class="sec-head compact">
+        <p class="eyebrow">Guides</p>
+        <h2>For owners who miss calls.</h2>
+      </div>
+      <div class="link-grid">
+        <a class="panel glass link-card" href="/missed-call-cost"><strong>What a missed call costs a small business</strong><span>Work out what missed calls cost your business with your own numbers: calls missed, new customers among them, your win rate and your average job value.</span></a>
+      </div>
+      
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="panel glass contact-card">
         <div>
           <p class="eyebrow">Contact</p>
           <h2>Tell us what's slipping through the cracks.</h2>
-          <p class="muted">Call the line and Flo will answer. Or email us and a human will.</p>
+          <p class="muted">Call 346-590-6353 and Flo will answer. Or email Josh and a person will.</p>
         </div>
         <div class="contact-list">
           <a class="contact-item" href="tel:+13465906353"><span class="label">Phone</span><span class="val">346-590-6353</span></a>
           <a class="contact-item" href="mailto:josh@flosys.org"><span class="label">Email</span><span class="val">josh@flosys.org</span></a>
-          <div class="contact-item"><span class="label">Based in</span><span class="val">Magnolia, Texas</span></div>
+          <div class="contact-item"><span class="label">Mailing address</span><span class="val addr">12828 Willow Centre Dr, Ste D, Houston, TX 77066</span></div>
         </div>
       </div>
     </div>
@@ -371,29 +423,49 @@
   <div class="wrap foot-grid">
     <div>
       <div class="brand small"><svg class="mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="6" width="9" height="36" rx="4.5" fill="#fff"/><rect class="p1" x="22" y="6" width="19" height="9" rx="4.5" fill="#a78bfa"/><rect class="p2" x="22" y="19.5" width="12" height="9" rx="4.5" fill="#7c3aed"/></svg><span>FLOSYS</span></div>
-      <p class="muted">AI receptionist for any business.<br>Magnolia, Texas</p>
+      <p class="muted">AI receptionist for any small business.</p>
+      <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>12828 Willow Centre Dr, Ste D<br>Houston, TX 77066</p>
+    </div>
+    <div>
+      <h4>Flo</h4>
+      <ul class="foot-list">
+        <li><a href="/demo">Test Flo for your business</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/never-miss">Never-Miss</a></li>
+        <li><a href="/answer">Flo Answer</a></li>
+        <li><a href="/booked">Booked</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/partners">Partners</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
     </div>
     <div>
       <h4>Contact</h4>
-      <a href="tel:+13465906353">346-590-6353</a><br>
-      <a href="mailto:josh@flosys.org">josh@flosys.org</a>
+      <ul class="foot-list">
+        <li><a href="tel:+13465906353">346-590-6353</a></li>
+        <li><a href="mailto:josh@flosys.org">josh@flosys.org</a></li>
+      </ul>
     </div>
     <div>
       <h4>Legal</h4>
-      <a href="/terms.html">Terms of Service</a><br>
-      <a href="/privacy.html">Privacy Policy</a><br>
-      <a href="/refund.html">Refund &amp; Cancellation Policy</a><br>
-      <a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy Policy</a><br>
-      <a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms &amp; Conditions</a><br>
-      <a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">Opt in to FLOSYS text messages</a>
+      <ul class="foot-list">
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/refund">Refund &amp; Cancellation Policy</a></li>
+        <li><a href="/client-agreement">Client Agreement</a></li>
+        <li><a href="/policies">Policies</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy Policy</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms &amp; Conditions</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">Opt in to FLOSYS text messages</a></li>
+      </ul>
     </div>
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 FLOSYS. All rights reserved.</span>
     <span class="foot-links">
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/refund.html">Refunds</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/refund">Refunds</a>
       <a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy</a>
       <a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms</a>
       <a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">SMS Opt-In</a>
@@ -401,26 +473,23 @@
   </div>
 </footer>
 
-<!-- TALK TO FLO -->
 <div class="talk-modal" id="talk" role="dialog" aria-modal="true" aria-labelledby="talkTitle" hidden>
   <div class="talk-backdrop" data-talk-close></div>
   <button class="talk-close" data-talk-close aria-label="Close">×</button>
-  <div class="talk-stage" aria-hidden="true"></div>
+  <div class="talk-stage" aria-hidden="true"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="talk-panel glass">
     <h3 id="talkTitle">Say hi to Flo</h3>
-    <p class="muted" id="talkStatus">Flo will introduce herself, answer your questions — and show you how she'd answer your business's phone.</p>
+    <p class="muted" id="talkStatus">Flo will introduce herself, answer your questions, and show you how she would answer your business's phone.</p>
     <div class="talk-actions">
       <button class="btn btn-primary btn-lg" id="talkStart"><span class="pulse" aria-hidden="true"></span>Start talking</button>
-      <a class="btn btn-glass" href="tel:+13466834178">Want a live demo? Call Flo at 346-683-4178</a>
+      <a class="btn btn-glass" href="tel:+13465906353">Prefer the phone? Call 346-590-6353</a>
     </div>
-    <p class="fine">Your mic is only used while you're talking to Flo. Conversations are limited to a few minutes. Prefer the phone? Call Flo at 346-683-4178.</p>
+    <p class="fine">Your mic is only used while you're talking to Flo. Conversations are limited to a few minutes.</p>
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="/assets/site.js?v=2026-12-15-flat"></script>
-<script src="/assets/flow-orb.js?v=2026-11-16-bars"></script>
+<script src="/assets/site.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/demo.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/flow-orb.js?v=2026-12-25-self-serve" defer></script>
 </body>
 </html>

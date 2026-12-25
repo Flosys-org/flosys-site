@@ -6,7 +6,7 @@
  * session); the same glow and breath, stilled under prefers-reduced-motion.
  * Click → the talk panel: voice with SALES FLOW (HQ mints the web call; the
  * Retell key never leaves HQ) or "Type instead" (HQ's /api/public/website-flo/chat,
- * the same Sales Flo by text). */
+ * the same Sales Flo by text). The only phone number this site shows is the work line. */
 (function () {
   'use strict';
   var CHAT = 'https://hq.flosys.org/api/public/website-flo/chat';
@@ -56,8 +56,8 @@
     var wait = line('flow', '…'); input.disabled = true;
     fetch(CHAT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-16), page: location.pathname }) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
-      .then(function (d) { var reply = d && d.ok ? d.reply : ((d && d.error) || "Flo didn't answer — call her at 346-683-4178."); wait.textContent = reply; if (d && d.ok) history.push({ role: 'assistant', content: reply }); })
-      .catch(function () { wait.textContent = "Flo didn't answer — call her at 346-683-4178."; })
+      .then(function (d) { var reply = d && d.ok ? d.reply : ((d && d.error) || "Flo didn't answer — call 346-590-6353."); wait.textContent = reply; if (d && d.ok) history.push({ role: 'assistant', content: reply }); })
+      .catch(function () { wait.textContent = "Flo didn't answer — call 346-590-6353."; })
       .then(function () { input.disabled = false; input.focus(); });
   });
 })();

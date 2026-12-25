@@ -1,8 +1,12 @@
-/* FLOSYS site — 3D scene, scroll choreography, Talk-to-Flo widget. */
+/* FLOSYS site — nav, reveals, the 3D sound bars (desktop only, loaded after the page), Talk-to-Flo.
+ * No library is needed for the page to work: three.js is fetched late and only on a wide screen without
+ * reduced motion; reveals use IntersectionObserver. Hidden-initial styles are gated by the `js` class on <html>,
+ * and the classes that hide an element before it scrolls in are added HERE, so a failed script hides nothing. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile = window.matchMedia('(max-width: 860px)').matches;
+  var WORK_LINE = '346-590-6353';
 
   /* ---------- Config: where the site gets a Flo web-call token ---------- */
   var FLOW = {
@@ -80,6 +84,7 @@
 
     window.addEventListener('resize', onResize);
     ready = true;
+    document.documentElement.classList.add('has-scene');
     animate();
   }
 
@@ -140,59 +145,67 @@
     renderer.render(scene, camera);
   }
 
-  /* ---------- Scroll choreography ---------- */
+  /* ---------- the scene is fetched after the page, on wide screens only ---------- */
+  function loadScene() {
+    var canvas = document.getElementById('scene');
+    if (!canvas) return;
+    if (reduce || mobile) { canvas.style.display = 'none'; return; }
+    var go = function () {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.async = true;
+      s.onload = function () { try { initScene(); } catch (e) { canvas.style.display = 'none'; } };
+      s.onerror = function () { canvas.style.display = 'none'; };
+      document.head.appendChild(s);
+    };
+    var idle = function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 600); };
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+  }
+
+  /* ---------- scroll: Flo's drift + reveals ---------- */
   function initScroll() {
-    if (!window.gsap) return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Hero reveal
-    gsap.to('.hero .reveal', { opacity: 1, y: 0, duration: 1.1, stagger: 0.12, ease: 'power3.out', delay: 0.15 });
-
-    // Flo wanders: a slow, smooth, pseudo-random path driven by scroll progress.
-    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (self) { drift = self.progress; } });
-
-    // Capability tiles cascade in
-    gsap.fromTo('.cap', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'power2.out', scrollTrigger: { trigger: '.cap-grid', start: 'top 85%' } });
-
-    // Generic reveals
-    gsap.utils.toArray('.sec-head, .price-card, .svc-card, .steps li, .teaser-grid > *, .contact-card, .transcript').forEach(function (el) {
-      gsap.fromTo(el, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+    var onScroll = function () { var max = document.documentElement.scrollHeight - window.innerHeight; drift = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0; };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    var sel = '.sec-head, .price-card, .svc-card, .steps li, .teaser-grid > *, .contact-card, .transcript, .cap, .link-card, .faq-item, .person, .values .panel, .alt-card, .compare-wrap, .calc';
+    document.querySelectorAll(sel).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) return;          // already on screen: leave it alone
+      el.classList.add('rv'); io.observe(el);
     });
-
-    // Transcript bubbles
-    gsap.utils.toArray('.bubble').forEach(function (b, i) {
-      gsap.to(b, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: '.transcript', start: 'top 70%' }, delay: i * 0.22 });
+    document.querySelectorAll('.transcript').forEach(function (t) {
+      var r = t.getBoundingClientRect(); if (r.top < window.innerHeight * 0.7) return;
+      t.classList.add('tr-wait');
+      t.querySelectorAll('.bubble').forEach(function (b, i) { b.style.transitionDelay = (i * 0.18) + 's'; });
+      var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { t.classList.remove('tr-wait'); o.disconnect(); } }); }, { threshold: 0.25 });
+      o.observe(t);
     });
-
-    // Glass panels tilt slightly on scroll velocity (desktop only)
-    if (!mobile && !reduce) {
-      var skew = gsap.quickTo('.panel', 'skewY', { duration: 0.6, ease: 'power3' });
-      ScrollTrigger.create({ onUpdate: function (self) { skew(gsap.utils.clamp(-2.5, 2.5, self.getVelocity() / -500)); } });
-    }
   }
 
   /* ---------- Nav ---------- */
   var menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
-  if (menuBtn) {
+  if (menuBtn && menu) {
     menuBtn.addEventListener('click', function () {
       var open = menu.hidden; menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }); });
   }
 
-  /* ---------- Talk to Flo ---------- */
+  /* ---------- Talk to Flo (the browser voice demo) ---------- */
   var modal = document.getElementById('talk'), status = document.getElementById('talkStatus'), startBtn = document.getElementById('talkStart');
-  var retell = null, callTimer = null;
-  function openTalk(e) { if (e) e.preventDefault(); modal.hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('talk-open'); talkMode = true; startBtn.focus(); }
-  function closeTalk() { endCall(); modal.hidden = true; document.body.classList.remove('talk-open'); talkMode = false; document.body.style.overflow = ''; }
-  document.querySelectorAll('[data-talk]').forEach(function (a) { a.addEventListener('click', openTalk); });
-  document.querySelectorAll('[data-talk-close]').forEach(function (a) { a.addEventListener('click', closeTalk); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeTalk(); });
-  if (location.hash === '#talk') openTalk();
-
-  function setStatus(msg) { status.textContent = msg; }
-
-  var retellMod = null;
+  var retell = null, callTimer = null, retellMod = null;
+  function setStatus(msg) { if (status) status.textContent = msg; }
+  function openTalk(e) { if (e) e.preventDefault(); if (!modal) return; modal.hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('talk-open'); talkMode = true; if (startBtn) startBtn.focus(); }
+  function closeTalk() { if (!modal) return; endCall(); modal.hidden = true; document.body.classList.remove('talk-open'); talkMode = false; document.body.style.overflow = ''; }
+  function endCall() {
+    if (callTimer) { clearTimeout(callTimer); callTimer = null; }
+    if (retell) { try { retell.stopCall(); } catch (e) {} retell = null; }
+    talkLive = false; document.body.classList.remove('talk-live');
+    if (startBtn) { startBtn.innerHTML = '<span class="pulse" aria-hidden="true"></span>Start talking'; startBtn.disabled = false; }
+  }
   function loadRetell() {
     if (retellMod) return Promise.resolve(retellMod);
     // jsDelivr's +esm build bundles the SDK's dependencies. PINNED to an exact 3.x (31 Oct 2026):
@@ -200,45 +213,51 @@
     // (call id, access token, transport, ICE servers) only the 3.x SDK can start.
     return import('https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.3/+esm').then(function (m) { retellMod = m; return m; });
   }
+  if (modal && startBtn) {
+    // delegated: the demo box adds its own "talk to Flo" button after this script has run
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-talk]') : null; if (t) { openTalk(e); return; }
+      var c = e.target.closest ? e.target.closest('[data-talk-close]') : null; if (c) closeTalk();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeTalk(); });
+    if (location.hash === '#talk') openTalk();
 
-  function endCall() {
-    if (callTimer) { clearTimeout(callTimer); callTimer = null; }
-    if (retell) { try { retell.stopCall(); } catch (e) {} retell = null; }
-    talkLive = false; document.body.classList.remove('talk-live');
-    startBtn.innerHTML = '<span class="pulse" aria-hidden="true"></span>Start talking';
-    startBtn.disabled = false;
+    startBtn.addEventListener('click', function () {
+      if (retell) { endCall(); setStatus('Conversation ended. Start again anytime.'); return; }
+      startBtn.disabled = true;
+      setStatus('Connecting to Flo…');
+      fetch(FLOW.tokenEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ page: location.pathname }) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad response' }; }).then(function (d) { if (!r.ok || !d.ok) { var e = new Error(d.error || ('HTTP ' + r.status)); e.kind = r.status === 429 ? 'limit' : 'token'; throw e; } return d; }); })
+        .then(function (d) { return loadRetell().then(function () { return d; }); })
+        .then(function (d) {
+          var Client = retellMod && (retellMod.RetellWebClient || (retellMod.default && retellMod.default.RetellWebClient));
+          if (!Client) throw new Error('sdk');
+          retell = new Client();
+          retell.on('call_started', function () {
+            talkLive = true; document.body.classList.add('talk-live');
+            setStatus('Flo is listening. Ask her anything, or ask her to answer like your receptionist.');
+            startBtn.textContent = 'End conversation'; startBtn.disabled = false;
+            try { document.dispatchEvent(new CustomEvent('flo:voice-demo')); } catch (e) {}
+          });
+          retell.on('call_ended', function () { endCall(); setStatus('Thanks for talking with Flo. Want to see her as your own business? Close this and test Flo for your business.'); });
+          retell.on('error', function () { endCall(); setStatus("Couldn't hold the call. Try again, or call " + WORK_LINE + '.'); });
+          callTimer = setTimeout(function () { endCall(); setStatus("That's the time limit for a chat here. To see Flo as your own business, close this and test Flo for your business."); }, FLOW.maxSeconds * 1000);
+          // v3 connection details from HQ (/api/public/website-flo/webcall): all four go to startCall.
+          // The v3 gateway only sends call_started / call_ended / error — the handlers above are all we listen to.
+          var cfg = { callId: d.call_id, accessToken: d.access_token, sampleRate: 24000 };
+          if (d.transport) cfg.transport = d.transport;
+          if (d.ice_servers && d.ice_servers.length) cfg.iceServers = d.ice_servers;
+          return retell.startCall(cfg);
+        })
+        .catch(function (err) {
+          endCall();
+          if (err && err.kind === 'limit') setStatus("You've reached the limit for browser chats for now. Call " + WORK_LINE + '.');
+          else if (err && err.kind === 'token') setStatus("Flo's browser line isn't answering right now. Call " + WORK_LINE + " and she'll answer there.");
+          else setStatus("Couldn't start the call in this browser. Call " + WORK_LINE + '.');
+          try { console.warn('[flo]', err); } catch (e) {}
+        });
+    });
   }
-
-  startBtn.addEventListener('click', function () {
-    if (retell) { endCall(); setStatus('Conversation ended. Start again anytime.'); return; }
-    startBtn.disabled = true;
-    setStatus('Connecting to Flo…');
-    fetch(FLOW.tokenEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ page: location.pathname }) })
-      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'bad response' }; }).then(function (d) { if (!r.ok || !d.ok) { var e = new Error(d.error || ('HTTP ' + r.status)); e.kind = r.status === 429 ? 'limit' : 'token'; throw e; } return d; }); })
-      .then(function (d) { return loadRetell().then(function () { return d; }); })
-      .then(function (d) {
-        var Client = retellMod && (retellMod.RetellWebClient || (retellMod.default && retellMod.default.RetellWebClient));
-        if (!Client) throw new Error('sdk');
-        retell = new Client();
-        retell.on('call_started', function () { talkLive = true; document.body.classList.add('talk-live'); setStatus('Flo is listening. Ask her anything — or ask her to answer like your receptionist.'); startBtn.textContent = 'End conversation'; startBtn.disabled = false; });
-        retell.on('call_ended', function () { endCall(); setStatus('Thanks for talking with Flo. Want a live demo? Call Flo at 346-683-4178.'); });
-        retell.on('error', function () { endCall(); setStatus("Couldn't hold the call. Try again, or call 346-683-4178."); });
-        callTimer = setTimeout(function () { endCall(); setStatus('That\'s the time limit for a chat here. For a full demo, call Flo at 346-683-4178.'); }, FLOW.maxSeconds * 1000);
-        // v3 connection details from HQ (/api/public/website-flo/webcall): all four go to startCall.
-        // The v3 gateway only sends call_started / call_ended / error — the handlers above are all we listen to.
-        var cfg = { callId: d.call_id, accessToken: d.access_token, sampleRate: 24000 };
-        if (d.transport) cfg.transport = d.transport;
-        if (d.ice_servers && d.ice_servers.length) cfg.iceServers = d.ice_servers;
-        return retell.startCall(cfg);
-      })
-      .catch(function (err) {
-        endCall();
-        if (err && err.kind === 'limit') setStatus('You\'ve reached the limit for browser chats for now. Call Flo at 346-683-4178.');
-        else if (err && err.kind === 'token') setStatus('Flo\'s browser line isn\'t answering right now. Call 346-683-4178 and she\'ll answer there.');
-        else setStatus('Couldn\'t start the call in this browser (' + ((err && err.message) || 'unknown') + '). Call Flo at 346-683-4178.');
-        try { console.error('[flo]', err); } catch (e) {}
-      });
-  });
 
   /* ---------- capability grid ---------- */
   (function () {
@@ -249,23 +268,23 @@
       c.addEventListener('click', function () {
         var open = c.getAttribute('aria-expanded') === 'true';
         closeAll(); if (open) return;
-        c.setAttribute('aria-expanded', 'true'); detail.hidden = false;
-        detail.querySelector('[data-for="' + c.dataset.cap + '"]').hidden = false;
-        if (window.gsap) gsap.fromTo(detail, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' });
-        var r = detail.getBoundingClientRect(); if (r.bottom > innerHeight) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        if (window.ScrollTrigger) ScrollTrigger.refresh();
+        var body = detail.querySelector('[data-for="' + c.dataset.cap + '"]'); if (!body) return;
+        c.setAttribute('aria-expanded', 'true'); detail.hidden = false; body.hidden = false;
+        detail.classList.remove('pop'); void detail.offsetWidth; detail.classList.add('pop');
+        var r = detail.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) detail.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
       });
     });
-    detail.querySelector('[data-cap-close]').addEventListener('click', function () { closeAll(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+    var x = detail.querySelector('[data-cap-close]'); if (x) x.addEventListener('click', closeAll);
   })();
 
   /* ---------- hover & cursor ---------- */
   function initHover() {
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!fine || reduce) return;
     // shine layer + 3D tilt on glass panels
     document.querySelectorAll('.panel').forEach(function (p) {
+      if (p.closest('.demo-mount') || p.classList.contains('calc')) return;      // forms stay still
       var sh = document.createElement('i'); sh.className = 'shine'; p.appendChild(sh);
-      if (!fine || reduce) return;
       p.addEventListener('pointermove', function (e) {
         var r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         p.style.setProperty('--mx', (x * 100) + '%'); p.style.setProperty('--my', (y * 100) + '%');
@@ -273,9 +292,9 @@
       });
       p.addEventListener('pointerleave', function () { p.style.transform = ''; });
     });
-    if (!fine || reduce) return;
     // magnetic buttons
     document.querySelectorAll('.btn').forEach(function (b) {
+      if (b.closest('.demo-mount')) return;
       b.addEventListener('pointermove', function (e) {
         var r = b.getBoundingClientRect();
         b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.18) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.28 - 2) + 'px)';
@@ -290,7 +309,7 @@
     window.addEventListener('pointermove', function (e) { cx = e.clientX; cy = e.clientY; dot.style.transform = 'translate(' + (cx - 5.5) + 'px,' + (cy - 5.5) + 'px)'; }, { passive: true });
     (function loop() { rx += (cx - rx) * 0.18; ry += (cy - ry) * 0.18; ring.style.transform = 'translate(' + (rx - ring.offsetWidth / 2) + 'px,' + (ry - ring.offsetHeight / 2) + 'px)'; requestAnimationFrame(loop); })();
     document.addEventListener('pointerover', function (e) {
-      var t = e.target.closest('a, button, .panel, .avatar, .contact-item');
+      var t = e.target.closest('a, button, .panel, .avatar, .contact-item, summary, label');
       document.body.classList.toggle('cur-hover', !!t);
     });
     document.addEventListener('pointerdown', function () { document.body.classList.add('cur-down'); });
@@ -299,51 +318,8 @@
     document.addEventListener('mouseenter', function () { dot.style.opacity = 1; ring.style.opacity = 1; });
   }
 
-  /* ---------- animated logo wave (every .mark on the page) ---------- */
-  function initMark() {
-    var paths = document.querySelectorAll('.mark path');
-    if (!paths.length || reduce) return;
-    paths.forEach(function (p) { p.classList.add('wave'); });
-    var t0 = performance.now();
-    (function tick(now) {
-      var t = (now - t0) / 1000, d = 'M10 24';
-      for (var i = 1; i <= 14; i++) {
-        var x = 10 + i * 2, k = (x - 24) / 14, env = Math.exp(-k * k * 2.2);
-        var y = 24 + env * (Math.sin(k * 7 - t * 4.2) * 7 + Math.sin(k * 15 + t * 6.1) * 2.5);
-        d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
-      }
-      paths.forEach(function (p) { p.setAttribute('d', d); });
-      requestAnimationFrame(tick);
-    })(t0);
-  }
-
   /* ---------- boot ---------- */
-  if (!reduce) initScene(); else { var c = document.getElementById('scene'); if (c) c.style.display = 'none'; }
+  loadScene();
   initScroll();
   initHover();
-  initMark();
-})();
-// THE PRICE SHEET IS THE ONLY PLACE A PRICE LIVES (10 Nov 2026): the pricing cards are filled from HQ's public price
-// list (hq.flosys.org/api/public/prices) so the site never disagrees with the Sale Card or an invoice. The numbers in
-// the HTML are the sheet's as of the deploy — the page reads right with no script, and this only corrects it.
-(function () {
-  var sec = document.querySelector('[data-prices]');
-  if (!sec || !window.fetch) return;
-  var money = function (n) { return '$' + Number(n).toLocaleString('en-US'); };
-  fetch(sec.getAttribute('data-prices'), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    if (!j || !j.ok || !Array.isArray(j.plans)) return;
-    j.plans.forEach(function (p) {
-      var card = sec.querySelector('[data-plan="' + p.id + '"]');
-      if (!card) return;
-      card.hidden = false;
-      var set = function (f, v) { var el = card.querySelector('[data-field="' + f + '"]'); if (el && v != null) el.textContent = v; };
-      set('monthly', money(p.monthly));
-      // A FLAT MONTHLY PRICE (Kirby, 15 Dec 2026): the price and the setup fee. The page never shows a count of calls or
-      // minutes, whatever the price list carries.
-      set('setup', p.setup > 0 ? money(p.setup) + ' one-time setup' : 'No setup fee');
-      var name = card.querySelector('h3'); if (name && p.label) name.textContent = p.label;
-    });
-    // a plan the sheet switched off leaves the page
-    sec.querySelectorAll('[data-plan]').forEach(function (card) { if (!j.plans.some(function (p) { return p.id === card.getAttribute('data-plan'); })) card.hidden = true; });
-  }).catch(function () { /* the sheet's numbers in the HTML stand */ });
 })();

@@ -3,13 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About FLOSYS — The team behind Flo</title>
-<meta name="description" content="FLOSYS is a Texas AI company building Flo, the AI receptionist for any business. Meet the founders and the team.">
+<title>About Flosys | The team behind Flo</title>
+<meta name="description" content="FLOSYS is a Texas AI company building Flo, the AI receptionist for any small business. Meet the founders and the team.">
+<link rel="canonical" href="https://flosys.org/about">
+<meta property="og:site_name" content="Flosys">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Flosys | The team behind Flo">
+<meta property="og:description" content="FLOSYS is a Texas AI company building Flo, the AI receptionist for any small business. Meet the founders and the team.">
+<meta property="og:url" content="https://flosys.org/about">
+<meta property="og:image" content="https://flosys.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Flosys | The team behind Flo">
+<meta name="twitter:description" content="FLOSYS is a Texas AI company building Flo, the AI receptionist for any small business. Meet the founders and the team.">
+<meta name="twitter:image" content="https://flosys.org/assets/og.png">
+<meta name="theme-color" content="#050308">
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2026-11-16-bars">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-25-self-serve">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FLOSYS","url":"https://flosys.org/","logo":"https://flosys.org/assets/logo.png","email":"josh@flosys.org","telephone":"+1-346-590-6353","address":{"@type":"PostalAddress","streetAddress":"12828 Willow Centre Dr, Ste D","addressLocality":"Houston","addressRegion":"TX","postalCode":"77066","addressCountry":"US"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://flosys.org/"},{"@type":"ListItem","position":2,"name":"About","item":"https://flosys.org/about"}]}</script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -22,31 +39,39 @@
       <span>FLOSYS</span>
     </a>
     <div class="nav-links">
-      <a href="/#flow">Flo</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/#services">Services</a>
-      <a href="/about.html">About</a>
-      <a href="/#contact">Contact</a>
+      <a href="/demo">Demo</a>
+      <span class="nav-plans" role="group" aria-label="Plans"><a href="/never-miss">Never-Miss</a><a href="/answer">Flo Answer</a><a href="/booked">Booked</a></span>
+      <a href="/pricing">Pricing</a>
+      <a href="/about" aria-current="page">About</a>
     </div>
-    <a class="btn btn-primary" href="/#talk">Talk to Flo</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    <a class="btn btn-primary nav-cta" href="/demo">Test Flo</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
   </nav>
   <div class="mobile-menu glass" id="mobileMenu" hidden>
-    <a href="/#flow">Flo</a>
-    <a href="/#pricing">Pricing</a>
-    <a href="/#services">Services</a>
-    <a href="/about.html">About</a>
-    <a href="/#contact">Contact</a>
-    <a class="btn btn-primary" href="/#talk">Talk to Flo</a>
+    <a href="/demo">Demo</a>
+    <span class="menu-label">Plans</span>
+    <a href="/never-miss">Never-Miss</a>
+    <a href="/answer">Flo Answer</a>
+    <a href="/booked">Booked</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/about" aria-current="page">About</a>
+    <a class="btn btn-primary" href="/demo">Test Flo</a>
   </div>
 </header>
 
-<main>
+<main id="top">
+
   <section class="page-head" id="hero">
     <div class="wrap">
       <p class="eyebrow reveal">About FLOSYS</p>
       <h1 class="reveal">We build the front desk every business wishes it could afford.</h1>
-      <p class="lede reveal">FLOSYS is a Texas AI company. Our product is Flo, an AI receptionist that answers every call for your business, books the appointment, and reports back. We started it because we watched good businesses lose customers to missed calls and slow follow-up, and we knew the technology to fix it had arrived.</p>
+      <p class="lede reveal">FLOSYS is a Texas AI company. Our product is Flo, an AI receptionist for any small business. She texts back the calls you miss, answers by voice, takes the message, and books the job, depending on the plan you pick. We started it because we watched good businesses lose customers to missed calls and slow follow-up, and we knew the technology to fix it had arrived.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary btn-lg" href="/demo">Test Flo for your business</a>
+        <a class="btn btn-glass btn-lg" href="/pricing">See pricing</a>
+      </div>
     </div>
   </section>
 
@@ -61,19 +86,19 @@
           <div class="avatar glass"><span>PO</span></div>
           <span class="role">Co-founder &amp; CEO</span>
           <h3>Pete O'Neal</h3>
-          <p>Pete sets the direction of the company and owns how FLOSYS shows up for customers: the offer, the pricing, and the promise that Flo pays for herself in booked appointments. He's the voice in the room asking whether a feature makes a business owner's week easier, and if it doesn't, it doesn't ship.</p>
+          <p>Pete sets the direction of the company and owns how FLOSYS shows up for customers: the plans, the pricing, and the promise that Flo earns her keep. He's the voice in the room asking whether a feature makes a business owner's week easier, and if it doesn't, it doesn't ship.</p>
         </article>
         <article class="panel glass person">
           <div class="avatar glass"><span>KG</span></div>
           <span class="role">Co-founder &amp; CTO</span>
           <h3>Kirby Guidry</h3>
-          <p>Kirby builds Flo and everything behind her: the voice agent, the booking and text-recap systems, the client dashboard, and the platform that keeps it all running around the clock. When something breaks at 2 AM, he's the one who fixes it, and he designs the systems so that it rarely does.</p>
+          <p>Kirby builds Flo and everything behind her: the voice agent, the booking and text-recap systems, the client dashboard, online sign-up, and the platform that keeps it all running around the clock. When something breaks at 2 AM, he's the one who fixes it, and he designs the systems so that it rarely does.</p>
         </article>
         <article class="panel glass person">
           <div class="avatar glass"><span>JG</span></div>
           <span class="role">Head of Sales</span>
           <h3>Josh Guidry</h3>
-          <p>Josh builds and leads the Flosys sales team: he hires, trains and manages our reps and keeps them productive. Once your business signs up, Josh is your point of contact for as long as you're a client: questions, changes, anything you need. Email him at <a href="mailto:josh@flosys.org">josh@flosys.org</a>.</p>
+          <p>Josh leads sales at Flosys. You sign up for Flo online, on your own, and from then on Josh is your point of contact for as long as you're a client: questions, changes, anything you need. Email him at <a href="mailto:josh@flosys.org">josh@flosys.org</a>.</p>
         </article>
       </div>
     </div>
@@ -89,7 +114,7 @@
         <div class="panel glass"><h3>Never guess a name.</h3><p>Flo only calls someone by name if they told her. She'd rather ask than get it wrong in front of your customer.</p></div>
         <div class="panel glass"><h3>Nothing untested touches a client.</h3><p>Every new feature runs on our own test lines first. Your customers never hear an experiment.</p></div>
         <div class="panel glass"><h3>You see everything.</h3><p>Every call, recording, and transcript is in your dashboard. If Flo makes a mistake, the recap says so.</p></div>
-        <div class="panel glass"><h3>Straight pricing.</h3><p>One plan, Booked, at list price. If a month runs over, Flo keeps answering and we text you first.</p></div>
+        <div class="panel glass"><h3>Straight pricing.</h3><p>Three plans at list price, with no setup fee. You see your usage allowance and your extra-usage rate before you sign up, and Flo never stops answering.</p></div>
       </div>
     </div>
   </section>
@@ -100,45 +125,66 @@
         <div>
           <p class="eyebrow">Contact</p>
           <h2>Talk to Flo, or talk to us.</h2>
-          <p class="muted">Based in Magnolia, Texas. Serving businesses everywhere.</p>
+          <p class="muted">A Texas company, serving small businesses everywhere.</p>
         </div>
         <div class="contact-list">
           <a class="contact-item" href="tel:+13465906353"><span class="label">Phone</span><span class="val">346-590-6353</span></a>
           <a class="contact-item" href="mailto:josh@flosys.org"><span class="label">Email</span><span class="val">josh@flosys.org</span></a>
-          <div class="contact-item"><span class="label">Based in</span><span class="val">Magnolia, Texas</span></div>
+          <div class="contact-item"><span class="label">Mailing address</span><span class="val addr">12828 Willow Centre Dr, Ste D, Houston, TX 77066</span></div>
         </div>
       </div>
     </div>
   </section>
+
 </main>
 
 <footer class="footer">
   <div class="wrap foot-grid">
     <div>
       <div class="brand small"><svg class="mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="6" width="9" height="36" rx="4.5" fill="#fff"/><rect class="p1" x="22" y="6" width="19" height="9" rx="4.5" fill="#a78bfa"/><rect class="p2" x="22" y="19.5" width="12" height="9" rx="4.5" fill="#7c3aed"/></svg><span>FLOSYS</span></div>
-      <p class="muted">AI receptionist for any business.<br>Magnolia, Texas</p>
+      <p class="muted">AI receptionist for any small business.</p>
+      <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>12828 Willow Centre Dr, Ste D<br>Houston, TX 77066</p>
+    </div>
+    <div>
+      <h4>Flo</h4>
+      <ul class="foot-list">
+        <li><a href="/demo">Test Flo for your business</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/never-miss">Never-Miss</a></li>
+        <li><a href="/answer">Flo Answer</a></li>
+        <li><a href="/booked">Booked</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/partners">Partners</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
     </div>
     <div>
       <h4>Contact</h4>
-      <a href="tel:+13465906353">346-590-6353</a><br>
-      <a href="mailto:josh@flosys.org">josh@flosys.org</a>
+      <ul class="foot-list">
+        <li><a href="tel:+13465906353">346-590-6353</a></li>
+        <li><a href="mailto:josh@flosys.org">josh@flosys.org</a></li>
+      </ul>
     </div>
     <div>
       <h4>Legal</h4>
-      <a href="/terms.html">Terms of Service</a><br>
-      <a href="/privacy.html">Privacy Policy</a><br>
-      <a href="/refund.html">Refund &amp; Cancellation Policy</a><br>
-      <a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy Policy</a><br>
-      <a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms &amp; Conditions</a><br>
-      <a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">Opt in to FLOSYS text messages</a>
+      <ul class="foot-list">
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/refund">Refund &amp; Cancellation Policy</a></li>
+        <li><a href="/client-agreement">Client Agreement</a></li>
+        <li><a href="/policies">Policies</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy Policy</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms &amp; Conditions</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">Opt in to FLOSYS text messages</a></li>
+      </ul>
     </div>
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 FLOSYS. All rights reserved.</span>
     <span class="foot-links">
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/refund.html">Refunds</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/refund">Refunds</a>
       <a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy</a>
       <a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms</a>
       <a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">SMS Opt-In</a>
@@ -146,10 +192,23 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="/assets/site.js?v=2026-12-15-flat"></script>
-<script src="/assets/flow-orb.js?v=2026-11-16-bars"></script>
+<div class="talk-modal" id="talk" role="dialog" aria-modal="true" aria-labelledby="talkTitle" hidden>
+  <div class="talk-backdrop" data-talk-close></div>
+  <button class="talk-close" data-talk-close aria-label="Close">×</button>
+  <div class="talk-stage" aria-hidden="true"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="talk-panel glass">
+    <h3 id="talkTitle">Say hi to Flo</h3>
+    <p class="muted" id="talkStatus">Flo will introduce herself, answer your questions, and show you how she would answer your business's phone.</p>
+    <div class="talk-actions">
+      <button class="btn btn-primary btn-lg" id="talkStart"><span class="pulse" aria-hidden="true"></span>Start talking</button>
+      <a class="btn btn-glass" href="tel:+13465906353">Prefer the phone? Call 346-590-6353</a>
+    </div>
+    <p class="fine">Your mic is only used while you're talking to Flo. Conversations are limited to a few minutes.</p>
+  </div>
+</div>
+
+<script src="/assets/site.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/demo.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/flow-orb.js?v=2026-12-25-self-serve" defer></script>
 </body>
 </html>
