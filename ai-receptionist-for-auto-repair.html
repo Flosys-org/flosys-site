@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI receptionist for auto repair shops | Flosys</title>
+<meta name="description" content="Flo answers the shop phone while you are under a lift, takes the year, make, model and the problem, and texts you each message with the recording.">
+<link rel="canonical" href="https://flosys.org/ai-receptionist-for-auto-repair">
+<meta property="og:site_name" content="Flosys">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI receptionist for auto repair shops | Flosys">
+<meta property="og:description" content="Flo answers the shop phone while you are under a lift, takes the year, make, model and the problem, and texts you each message with the recording.">
+<meta property="og:url" content="https://flosys.org/ai-receptionist-for-auto-repair">
+<meta property="og:image" content="https://flosys.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI receptionist for auto repair shops | Flosys">
+<meta name="twitter:description" content="Flo answers the shop phone while you are under a lift, takes the year, make, model and the problem, and texts you each message with the recording.">
+<meta name="twitter:image" content="https://flosys.org/assets/og.png">
+<meta name="theme-color" content="#050308">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-25-self-serve">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"An AI receptionist for auto repair shops","description":"Flo answers the shop phone while you are under a lift, takes the year, make, model and the problem, and texts you each message with the recording.","dateModified":"2026-12-25","datePublished":"2026-12-25","mainEntityOfPage":"https://flosys.org/ai-receptionist-for-auto-repair","author":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"},"publisher":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://flosys.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://flosys.org/guides"},{"@type":"ListItem","position":3,"name":"An AI receptionist for auto repair shops","item":"https://flosys.org/ai-receptionist-for-auto-repair"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Flo tell a customer whether their car is ready?","acceptedAnswer":{"@type":"Answer","text":"No. She does not see your work orders. She takes the customer's name and vehicle and lets you know they asked, so you can reply when you are at a stopping point."}},{"@type":"Question","name":"Does Flo connect to my shop management software?","acceptedAnswer":{"@type":"Answer","text":"No. On Booked she books on a Google, Apple or Outlook calendar. If your shop schedule lives in other software, Flo Answer is the better fit: she takes the message and you put the car on the schedule."}},{"@type":"Question","name":"Will she quote repair prices?","acceptedAnswer":{"@type":"Answer","text":"Only the ranges you gave her, for jobs like an oil change or a brake service, and she says the final price depends on the vehicle. She does not estimate a repair from a description."}},{"@type":"Question","name":"Can the counter phone ring first, with Flo as backup?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can have her answer only the calls nobody picks up, or every call. Many shops start with missed calls only."}},{"@type":"Question","name":"What does she do when someone is broken down on the road?","acceptedAnswer":{"@type":"Answer","text":"She says what you told her to say about towing and takes the location and vehicle. The message goes to you marked urgent. She does not arrange a tow herself."}}]}</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Primary">
+    <a class="brand" href="/" aria-label="FLOSYS home">
+      <svg class="mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="6" width="9" height="36" rx="4.5" fill="#fff"/><rect class="p1" x="22" y="6" width="19" height="9" rx="4.5" fill="#a78bfa"/><rect class="p2" x="22" y="19.5" width="12" height="9" rx="4.5" fill="#7c3aed"/></svg>
+      <span>FLOSYS</span>
+    </a>
+    <div class="nav-links">
+      <a href="/demo">Demo</a>
+      <span class="nav-plans" role="group" aria-label="Plans"><a href="/never-miss">Never-Miss</a><a href="/answer">Flo Answer</a><a href="/booked">Booked</a></span>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+    </div>
+    <a class="btn btn-primary nav-cta" href="#test-flo">Test Flo</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu glass" id="mobileMenu" hidden>
+    <a href="/demo">Demo</a>
+    <span class="menu-label">Plans</span>
+    <a href="/never-miss">Never-Miss</a>
+    <a href="/answer">Flo Answer</a>
+    <a href="/booked">Booked</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/about">About</a>
+    <a class="btn btn-primary" href="#test-flo">Test Flo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <article class="article">
+  <section class="page-head" id="hero">
+    <div class="wrap narrow">
+      <p class="crumbs reveal"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a></p>
+      <p class="eyebrow reveal">For auto repair shops</p>
+      <h1 class="reveal">An AI receptionist for auto repair shops</h1>
+      <p class="lede reveal">The shop phone rings on the counter while everyone who could answer it is under a car. Flo picks up, gets the vehicle and the complaint, and leaves you a message you can price from.</p>
+      <p class="reviewed reveal">Last reviewed <time datetime="2026-12-25">December 25, 2026</time></p>
+    </div>
+  </section>
+
+  <section class="art-demo">
+    <div class="wrap narrow">
+      <div class="demo-mount" id="test-flo" data-demo-box>
+  <noscript><div class="demo-box panel glass"><h2 class="db-title">Test Flo for your business</h2><p>The demo needs JavaScript. You can still hear Flo: call <a href="tel:+13465906353">346-590-6353</a>.</p></div></noscript>
+</div>
+    </div>
+  </section>
+
+  <section class="art-body">
+    <div class="wrap narrow prose">
+      <h2>Under a lift with oil on your hands</h2>
+      <p>In a small shop the person who answers the phone is also the person doing the brake job. When it rings you have a choice between wiping your hands, walking to the counter and losing your place, or letting it go. Do the first one a dozen times a day and nothing gets finished. Do the second and you never learn who called.</p>
+      <p>Shop owners will recognize the peaks. Monday morning, when every problem from the weekend arrives at once. The first hour of any day, with drop-offs at the counter and the phone going. Late afternoon, when customers call to ask whether the car is ready. The week before a holiday, when people want it checked before a long drive. The first cold morning, when batteries give up.</p>
+      <p>A driver whose car is making a noise calls two or three shops. The one that takes their details gets the car.</p>
+
+      <h2>What comes through a shop phone in a day</h2>
+      <ul>
+        <li><strong>"My car is making a grinding noise."</strong> Flo asks the year, make and model, what the car is doing and when it started, and how to reach the caller. You get a message you can call back on with a rough idea already in mind.</li>
+        <li><strong>"How much for front brakes?"</strong> If you gave her a range for common jobs, she gives it and says the final price depends on the vehicle and what you find. Otherwise she takes the vehicle details so you can quote it properly.</li>
+        <li><strong>"Is my car ready?"</strong> She does not have your work orders, so she does not guess. She takes the name and vehicle and tells the caller you will let them know. That alone saves you a walk to the counter.</li>
+        <li><strong>"Can I bring it in tomorrow?"</strong> On <a href="/answer">Flo Answer</a> she takes the request and you confirm the time. On <a href="/booked">Booked</a> she books a drop-off on your calendar and texts the customer a confirmation.</li>
+        <li><strong>An oil change, an inspection, tires.</strong> She tells callers which of these you do, your hours and whether you take walk-ins, from the facts you gave her.</li>
+        <li><strong>A breakdown or a tow.</strong> She tells the caller what you told her to say, such as whether you tow or who to call, and sends you the message as urgent.</li>
+        <li><strong>A parts supplier or a warranty company.</strong> She writes down the part, the price they quoted and the callback number, so you are not phoning around to find out who rang.</li>
+      </ul>
+
+      <h2>One car is worth more than one repair order</h2>
+      <p>Shops live on repeat customers. Someone who brings you a brake job and is treated fairly brings the same car back for years, then the next car, then their kid's car. So the value of a first-time caller is not this repair order. It is every repair order after it.</p>
+      <p>Work it out for your own shop. Look at your average repair order. Then look at how many times a regular customer visits in a year, and how many years they stay. Multiply those and you have what a new customer is worth, which is the number to hold against each unknown caller you missed last Monday.</p>
+      <p>There is a calculator on the <a href="/missed-call-cost">missed call cost page</a>. For the average job, try it once with a single repair order and once with a year of visits, and compare.</p>
+
+      <h2>Which plan fits a repair shop</h2>
+      <p>Most shops already keep their schedule in a shop management system or on a whiteboard, and bay time depends on parts and on what the last job turned into. For that reason we suggest <strong>Flo Answer</strong> for a typical shop. She answers every call or only the ones the counter misses, answers the routine questions, takes the message with the vehicle details, and texts you a recap with the recording. You keep control of the bays. She does not book or transfer on this plan.</p>
+      <p><strong>Booked</strong> fits a shop that takes appointments on a Google, Apple or Outlook calendar, for example fixed drop-off slots or oil change times. She books them, texts the customer a confirmation and a reminder, and can transfer a caller to you. She books on that calendar only. She does not write into shop management software.</p>
+      <p><strong><a href="/never-miss">Never-Miss</a></strong> covers the phone with a text: anyone you miss gets a message from the shop within seconds, and Flo answers by text.</p>
+      <p>The <a href="/pricing">pricing page</a> has the details.</p>
+
+      <h2>What Flo cannot tell a driver</h2>
+      <p>Flo does not diagnose a car from a description, and she does not tell anyone whether it is safe to drive. She does not look up repair status, parts availability or warranty coverage. She does not approve work on your behalf or take a card over the phone.</p>
+      <p>She gives prices only as the ranges you set. A question she cannot answer from your facts is written down and sent to you, with the recording, and the caller is told someone from the shop will follow up.</p>
+
+      <h2>Putting her on the shop line</h2>
+      <p>You sign up online and forward the shop number, either all calls or just the ones nobody picks up. Tell Flo your hours, the makes you work on and the ones you do not, whether you offer loaners or a shuttle, and what to say about towing. Callers are told the call is recorded.</p>
+      <p>Use the <a href="/demo">demo</a> to call her as your shop before you decide. Auto repair is one kind of business Flo answers for; Flosys is open to any small business.</p>
+    </div>
+  </section>
+
+  <section class="art-sample">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">A sample exchange</p><h2>How it reads on Flo Answer.</h2></div>
+      <div class="transcript glass panel sample-voice">
+        <div class="tr-head">
+          <span class="tr-dot"></span>
+          <span>Phone call · Company ABC</span>
+          <span class="tr-time">Sample</span>
+        </div>
+        <div class="tr-body">
+          <div class="bubble flow"><b>Flo</b>Thanks for calling Company ABC, this is Flo. How can I help you today?</div>
+          <div class="bubble caller"><b>Caller</b>My brakes are squealing and the pedal feels soft. Can you look at it this week?</div>
+          <div class="bubble flow"><b>Flo</b>We do brake work. I will take the details so the shop can call you with a time. What is the year, make and model?</div>
+          <div class="bubble caller"><b>Caller</b>A 2016 Honda Accord.</div>
+          <div class="bubble flow"><b>Flo</b>Thanks. How long has it been doing that, and what is your name?</div>
+          <div class="bubble caller"><b>Caller</b>About a week. It is Priya.</div>
+          <div class="bubble flow"><b>Flo</b>Thank you, Priya. Is this the best number to reach you, and is there a day that suits you?</div>
+          <div class="bubble caller"><b>Caller</b>This number. Wednesday or Thursday.</div>
+          <div class="bubble sys">Recap texted to the owner, with the recording: Priya, 2016 Honda Accord, brakes squealing and soft pedal for about a week. Wants to bring it in Wednesday or Thursday.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="art-plan">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">The plan that fits</p><h2>Start with Flo Answer.</h2></div>
+      <div class="price-grid single">
+        <article class="panel glass price-card plan-card featured" data-plan="answer">
+          <div class="price-top">
+            <h3 data-pf="answer.label">Flo Answer</h3>
+            <span class="pill">Answers by voice</span>
+          </div>
+          <div class="price"><span class="amt" data-pf="answer.monthly">$149</span><span class="per">/month</span></div>
+          <p class="price-note"><span class="free-line" data-pf="answer.free">Free trial: 7 days or 60 minutes of calls, whichever comes first.</span> <span data-pf="answer.setup">No setup fee</span>.</p>
+          <p class="plan-line">Answer answers every missed call and takes the message.</p>
+          <ul class="checks" data-pf="answer.does">
+            <li>Flo answers by voice, every call or only the ones you miss. You choose.</li>
+            <li>Answers questions from your own business facts: hours, services, prices, service area</li>
+            <li>Takes the message: who called, what they need, how to reach them</li>
+            <li>Texts you a recap of every call, with the recording</li>
+          </ul>
+          <div class="plan-cta">
+            <a class="btn btn-primary" data-signup="answer" href="https://portal.flosys.org/start?plan=answer">Start with <span data-pf="answer.label">Flo Answer</span></a>
+            <a class="btn btn-glass" href="/answer">How it works</a>
+          </div>
+        </article>
+      </div>
+      <p class="plans-closed panel glass" data-plan-closed="answer" hidden>Online sign-up for this plan is not open yet. You can test Flo on your business now, or email <a href="mailto:josh@flosys.org">josh@flosys.org</a>.</p>
+      <p class="fine plan-fine">Your usage allowance and extra-usage rate are shown before you sign up. <a href="/pricing">Compare the three plans</a>.</p>
+    </div>
+  </section>
+
+  <section class="art-faq">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">Questions</p><h2>Common questions.</h2></div>
+      <div class="faq">
+        <details class="panel glass faq-item"><summary>Can Flo tell a customer whether their car is ready?</summary><div class="faq-a"><p>No. She does not see your work orders. She takes the customer's name and vehicle and lets you know they asked, so you can reply when you are at a stopping point.</p></div></details>
+        <details class="panel glass faq-item"><summary>Does Flo connect to my shop management software?</summary><div class="faq-a"><p>No. On Booked she books on a Google, Apple or Outlook calendar. If your shop schedule lives in other software, Flo Answer is the better fit: she takes the message and you put the car on the schedule.</p></div></details>
+        <details class="panel glass faq-item"><summary>Will she quote repair prices?</summary><div class="faq-a"><p>Only the ranges you gave her, for jobs like an oil change or a brake service, and she says the final price depends on the vehicle. She does not estimate a repair from a description.</p></div></details>
+        <details class="panel glass faq-item"><summary>Can the counter phone ring first, with Flo as backup?</summary><div class="faq-a"><p>Yes. You can have her answer only the calls nobody picks up, or every call. Many shops start with missed calls only.</p></div></details>
+        <details class="panel glass faq-item"><summary>What does she do when someone is broken down on the road?</summary><div class="faq-a"><p>She says what you told her to say about towing and takes the location and vehicle. The message goes to you marked urgent. She does not arrange a tow herself.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="art-more">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">Keep reading</p><h2>Related guides.</h2></div>
+      <div class="link-grid">
+        <a class="panel glass link-card" href="/ai-receptionist-for-electricians"><strong>An AI receptionist for electricians</strong><span>Flo answers your electrical calls while you are in a panel, tells the service call from the remodel quote, and texts you each message with the recording.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-garage-door-repair"><strong>An AI receptionist for garage door repair</strong><span>A car trapped behind a broken spring will not wait for a callback. Flo answers your garage door calls and books the repair visit while you work.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-hvac"><strong>An AI receptionist for HVAC companies</strong><span>When the first heat wave fills your line, Flo answers every HVAC call, sorts no-cool from tune-up, and books service visits on your calendar.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-landscapers"><strong>An AI receptionist for landscapers and lawn care</strong><span>You cannot hear a phone over a mower. Flo texts back every caller you miss as your landscaping business and sends you one summary of what they want.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-plumbers"><strong>An AI receptionist for plumbers</strong><span>Flo answers your plumbing calls while you are under a sink, takes the details of a leak or a clog, and can book the visit on your calendar.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-roofers"><strong>An AI receptionist for roofing companies</strong><span>After a hail or wind storm every roofer misses calls. Flo answers them, takes the address and the damage, and texts you a list worth working.</span></a>
+      </div>
+    </div>
+  </section>
+
+  </article>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="panel glass contact-card">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Questions? Ask Flo, or ask us.</h2>
+          <p class="muted">Call the line and Flo will answer. Or email Josh and a person will.</p>
+        </div>
+        <div class="contact-list">
+          <a class="contact-item" href="tel:+13465906353"><span class="label">Phone</span><span class="val">346-590-6353</span></a>
+          <a class="contact-item" href="mailto:josh@flosys.org"><span class="label">Email</span><span class="val">josh@flosys.org</span></a>
+          <div class="contact-item"><span class="label">Mailing address</span><span class="val addr">12828 Willow Centre Dr, Ste D, Houston, TX 77066</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand small"><svg class="mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="6" width="9" height="36" rx="4.5" fill="#fff"/><rect class="p1" x="22" y="6" width="19" height="9" rx="4.5" fill="#a78bfa"/><rect class="p2" x="22" y="19.5" width="12" height="9" rx="4.5" fill="#7c3aed"/></svg><span>FLOSYS</span></div>
+      <p class="muted">AI receptionist for any small business.</p>
+      <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>12828 Willow Centre Dr, Ste D<br>Houston, TX 77066</p>
+    </div>
+    <div>
+      <h4>Flo</h4>
+      <ul class="foot-list">
+        <li><a href="/demo">Test Flo for your business</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/never-miss">Never-Miss</a></li>
+        <li><a href="/answer">Flo Answer</a></li>
+        <li><a href="/booked">Booked</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/partners">Partners</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="foot-list">
+        <li><a href="tel:+13465906353">346-590-6353</a></li>
+        <li><a href="mailto:josh@flosys.org">josh@flosys.org</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul class="foot-list">
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/refund">Refund &amp; Cancellation Policy</a></li>
+        <li><a href="/client-agreement">Client Agreement</a></li>
+        <li><a href="/policies">Policies</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy Policy</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms &amp; Conditions</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">Opt in to FLOSYS text messages</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 FLOSYS. All rights reserved.</span>
+    <span class="foot-links">
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/refund">Refunds</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">SMS Opt-In</a>
+    </span>
+  </div>
+</footer>
+
+<div class="talk-modal" id="talk" role="dialog" aria-modal="true" aria-labelledby="talkTitle" hidden>
+  <div class="talk-backdrop" data-talk-close></div>
+  <button class="talk-close" data-talk-close aria-label="Close">×</button>
+  <div class="talk-stage" aria-hidden="true"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="talk-panel glass">
+    <h3 id="talkTitle">Say hi to Flo</h3>
+    <p class="muted" id="talkStatus">Flo will introduce herself, answer your questions, and show you how she would answer your business's phone.</p>
+    <div class="talk-actions">
+      <button class="btn btn-primary btn-lg" id="talkStart"><span class="pulse" aria-hidden="true"></span>Start talking</button>
+      <a class="btn btn-glass" href="tel:+13465906353">Prefer the phone? Call 346-590-6353</a>
+    </div>
+    <p class="fine">Your mic is only used while you're talking to Flo. Conversations are limited to a few minutes.</p>
+  </div>
+</div>
+
+<script src="/assets/site.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/demo.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/flow-orb.js?v=2026-12-25-self-serve" defer></script>
+</body>
+</html>

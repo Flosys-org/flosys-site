@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI receptionist for salons and barbershops | Flosys</title>
+<meta name="description" content="Flo answers the salon phone while your hands are in a client's hair, tells callers your hours and services, and texts you who wants an appointment.">
+<link rel="canonical" href="https://flosys.org/ai-receptionist-for-salons">
+<meta property="og:site_name" content="Flosys">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI receptionist for salons and barbershops | Flosys">
+<meta property="og:description" content="Flo answers the salon phone while your hands are in a client's hair, tells callers your hours and services, and texts you who wants an appointment.">
+<meta property="og:url" content="https://flosys.org/ai-receptionist-for-salons">
+<meta property="og:image" content="https://flosys.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI receptionist for salons and barbershops | Flosys">
+<meta name="twitter:description" content="Flo answers the salon phone while your hands are in a client's hair, tells callers your hours and services, and texts you who wants an appointment.">
+<meta name="twitter:image" content="https://flosys.org/assets/og.png">
+<meta name="theme-color" content="#050308">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-25-self-serve">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"An AI receptionist for salons and barbershops","description":"Flo answers the salon phone while your hands are in a client's hair, tells callers your hours and services, and texts you who wants an appointment.","dateModified":"2026-12-25","datePublished":"2026-12-25","mainEntityOfPage":"https://flosys.org/ai-receptionist-for-salons","author":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"},"publisher":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://flosys.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://flosys.org/guides"},{"@type":"ListItem","position":3,"name":"An AI receptionist for salons and barbershops","item":"https://flosys.org/ai-receptionist-for-salons"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Flo book into my salon booking software?","acceptedAnswer":{"@type":"Answer","text":"No. On Booked she books on a Google, Apple or Outlook calendar. If your appointments live in a salon booking app, use Flo Answer or Never-Miss: she takes the request and you place it in your own book."}},{"@type":"Question","name":"Can she book with a specific stylist or barber?","acceptedAnswer":{"@type":"Answer","text":"She asks who the client wants and puts it in the message. Booking each person's own column is something you do in your system. A solo stylist with one calendar can have Flo book directly on Booked."}},{"@type":"Question","name":"How does Flo handle price questions for color?","acceptedAnswer":{"@type":"Answer","text":"She reads from the price list you gave her and gives ranges where you gave ranges. If the price depends on length or a consultation, she says that and takes the client's details."}},{"@type":"Question","name":"What happens when a client calls to cancel?","acceptedAnswer":{"@type":"Answer","text":"She takes their name and appointment time and you get the message straight away, so you can offer the slot to someone else. She does not remove appointments from a booking app."}},{"@type":"Question","name":"Will she answer when the shop is closed?","acceptedAnswer":{"@type":"Answer","text":"Yes. On Flo Answer she picks up outside your hours, tells callers when you are open and takes appointment requests, so Monday starts with a list instead of a voicemail box."}}]}</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Primary">
+    <a class="brand" href="/" aria-label="FLOSYS home">
+      <svg class="mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="6" width="9" height="36" rx="4.5" fill="#fff"/><rect class="p1" x="22" y="6" width="19" height="9" rx="4.5" fill="#a78bfa"/><rect class="p2" x="22" y="19.5" width="12" height="9" rx="4.5" fill="#7c3aed"/></svg>
+      <span>FLOSYS</span>
+    </a>
+    <div class="nav-links">
+      <a href="/demo">Demo</a>
+      <span class="nav-plans" role="group" aria-label="Plans"><a href="/never-miss">Never-Miss</a><a href="/answer">Flo Answer</a><a href="/booked">Booked</a></span>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+    </div>
+    <a class="btn btn-primary nav-cta" href="#test-flo">Test Flo</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu glass" id="mobileMenu" hidden>
+    <a href="/demo">Demo</a>
+    <span class="menu-label">Plans</span>
+    <a href="/never-miss">Never-Miss</a>
+    <a href="/answer">Flo Answer</a>
+    <a href="/booked">Booked</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/about">About</a>
+    <a class="btn btn-primary" href="#test-flo">Test Flo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <article class="article">
+  <section class="page-head" id="hero">
+    <div class="wrap narrow">
+      <p class="crumbs reveal"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a></p>
+      <p class="eyebrow reveal">For salons and barbershops</p>
+      <h1 class="reveal">An AI receptionist for salons and barbershops</h1>
+      <p class="lede reveal">You cannot put down the scissors in the middle of a cut, and the client in your chair should not have to listen to you take a booking. Flo answers the phone so you can stay with the person in front of you.</p>
+      <p class="reviewed reveal">Last reviewed <time datetime="2026-12-25">December 25, 2026</time></p>
+    </div>
+  </section>
+
+  <section class="art-demo">
+    <div class="wrap narrow">
+      <div class="demo-mount" id="test-flo" data-demo-box>
+  <noscript><div class="demo-box panel glass"><h2 class="db-title">Test Flo for your business</h2><p>The demo needs JavaScript. You can still hear Flo: call <a href="tel:+13465906353">346-590-6353</a>.</p></div></noscript>
+</div>
+    </div>
+  </section>
+
+  <section class="art-body">
+    <div class="wrap narrow prose">
+      <h2>Hands in a client's hair, phone ringing at the front</h2>
+      <p>A salon or a barbershop is a room full of people whose hands are busy. Color is processing on a timer, a fade is half done, someone is at the shampoo bowl. When the phone rings at the front desk, answering it means leaving a client mid-service with foils in, and every stylist in the room waits to see who gives in.</p>
+      <p>The ringing is worst when the chairs are fullest. Saturday mornings. The lunch hour. Late afternoon as people leave work and remember they need a cut before the weekend. The weeks before proms, weddings, the winter holidays and the start of school.</p>
+      <p>Someone calling for an appointment has usually already decided to book today. If nobody answers, they open a booking app or call the shop down the street.</p>
+
+      <h2>New clients, regulars, walk-ins and running late</h2>
+      <ul>
+        <li><strong>A new client asking for an appointment.</strong> Flo asks what service they want, who they would like to see if they have a preference, and the days that suit them. On <a href="/answer">Flo Answer</a> she takes that as a message and you confirm the time from your book.</li>
+        <li><strong>A regular rebooking.</strong> Same handling, with their usual stylist or barber noted, so the right person calls or texts them back.</li>
+        <li><strong>"Do you take walk-ins?"</strong> She answers from what you told her: yes, no, or only on certain days.</li>
+        <li><strong>"How much is a cut and color?"</strong> She gives the prices or ranges on your list. For anything that depends on hair length or a consultation, she says so and takes their details.</li>
+        <li><strong>"I am running ten minutes late" or "I need to cancel."</strong> She takes the name and the appointment time and you get the message right away, which is the difference between an empty chair and one you can fill.</li>
+        <li><strong>Hours, parking, which services you offer.</strong> Answered on the spot. These are the calls that pull you from the chair for nothing.</li>
+        <li><strong>A product rep or the landlord.</strong> Message taken.</li>
+      </ul>
+
+      <h2>A standing appointment every six weeks</h2>
+      <p>The value of a new salon client is not the first visit. A client who likes their cut comes back on a rhythm, every few weeks for a barber, every six or eight for color, and often for years. They buy product. They send their friends and book their wedding party with you.</p>
+      <p>Do the multiplication for your own chair. Say your average ticket is $X and a regular comes eight times a year: eight times your ticket is one year of that client, before tips, retail or referrals. Then ask how many of last Saturday's unanswered calls were people who had never been in.</p>
+      <p>If you would like the weekly and yearly totals, the calculator in our <a href="/missed-call-cost">missed call guide</a> uses whatever figures you give it. Put a year of visits in as the job value, not a single cut.</p>
+
+      <h2>Flo and the booking app you already use</h2>
+      <p>This is the part to read carefully. Flo books on the calendar you connect, which means a Google, Apple or Outlook calendar. She does not book into salon booking apps. If your shop runs on its own booking system, with a column for each stylist, do not expect Flo to write appointments into it.</p>
+      <p>For that reason <strong>Flo Answer</strong> is our suggestion for most salons and barbershops. She answers every call or only the missed ones, deals with the questions that do not need you, and takes appointment requests as messages. You get a text recap with the recording and place the client in your own book between services.</p>
+      <p><strong><a href="/never-miss">Never-Miss</a></strong> may fit even better if your clients prefer texting. A missed caller gets a text from your shop within seconds, Flo answers by text from your prices and hours, and you get one summary. There is no voice on the call.</p>
+      <p><strong><a href="/booked">Booked</a></strong> is a real option for a solo stylist or a one-chair barber who keeps appointments on a single Google, Apple or Outlook calendar. Then she books the client, texts the confirmation and sends a reminder before the appointment.</p>
+      <p>All three are on the <a href="/pricing">pricing page</a>.</p>
+
+      <h2>What Flo leaves to the stylist</h2>
+      <p>Flo does not recommend a color, judge what a correction will take, or give advice about hair or skin. She does not quote beyond your price list. She does not take deposits, sell gift cards or handle card details.</p>
+      <p>She does not know your clients' history or which stylist is free unless that is on the calendar she books from. When she is not sure, she takes the message. Calls are recorded and callers are told.</p>
+
+      <h2>Starting on a quiet Tuesday</h2>
+      <p>Sign up online and forward the shop number to Flo. Give her your hours, your service list with prices, your walk-in policy, your cancellation policy and the names of the people who work there. Clients keep calling the number on your window.</p>
+      <p>You can hear her answer as your shop with the <a href="/demo">demo</a> on this page. Flosys is not only for salons. It serves any small business that would rather not let the phone ring out.</p>
+    </div>
+  </section>
+
+  <section class="art-sample">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">A sample exchange</p><h2>How it reads on Flo Answer.</h2></div>
+      <div class="transcript glass panel sample-voice">
+        <div class="tr-head">
+          <span class="tr-dot"></span>
+          <span>Phone call · Company ABC</span>
+          <span class="tr-time">Sample</span>
+        </div>
+        <div class="tr-body">
+          <div class="bubble flow"><b>Flo</b>Thanks for calling Company ABC, this is Flo. How can I help you today?</div>
+          <div class="bubble caller"><b>Caller</b>Hi, I would like to book a cut and highlights. Do you have anything Friday?</div>
+          <div class="bubble flow"><b>Flo</b>I can take your request and the salon will confirm a time with you. Is there a stylist you would like to see?</div>
+          <div class="bubble caller"><b>Caller</b>I have not been in before, so anyone.</div>
+          <div class="bubble flow"><b>Flo</b>Welcome. The price for highlights depends on your hair, so the stylist will confirm it with you. What time on Friday suits you, and may I have your name?</div>
+          <div class="bubble caller"><b>Caller</b>After 2. It is Elena.</div>
+          <div class="bubble flow"><b>Flo</b>Thank you, Elena. Is this the best number to confirm your appointment?</div>
+          <div class="bubble caller"><b>Caller</b>Yes.</div>
+          <div class="bubble sys">Recap texted to the owner, with the recording: Elena, new client, wants a cut and highlights Friday after 2, no stylist preference. Confirm at this number.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="art-plan">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">The plan that fits</p><h2>Start with Flo Answer.</h2></div>
+      <div class="price-grid single">
+        <article class="panel glass price-card plan-card featured" data-plan="answer">
+          <div class="price-top">
+            <h3 data-pf="answer.label">Flo Answer</h3>
+            <span class="pill">Answers by voice</span>
+          </div>
+          <div class="price"><span class="amt" data-pf="answer.monthly">$149</span><span class="per">/month</span></div>
+          <p class="price-note"><span class="free-line" data-pf="answer.free">Free trial: 7 days or 60 minutes of calls, whichever comes first.</span> <span data-pf="answer.setup">No setup fee</span>.</p>
+          <p class="plan-line">Answer answers every missed call and takes the message.</p>
+          <ul class="checks" data-pf="answer.does">
+            <li>Flo answers by voice, every call or only the ones you miss. You choose.</li>
+            <li>Answers questions from your own business facts: hours, services, prices, service area</li>
+            <li>Takes the message: who called, what they need, how to reach them</li>
+            <li>Texts you a recap of every call, with the recording</li>
+          </ul>
+          <div class="plan-cta">
+            <a class="btn btn-primary" data-signup="answer" href="https://portal.flosys.org/start?plan=answer">Start with <span data-pf="answer.label">Flo Answer</span></a>
+            <a class="btn btn-glass" href="/answer">How it works</a>
+          </div>
+        </article>
+      </div>
+      <p class="plans-closed panel glass" data-plan-closed="answer" hidden>Online sign-up for this plan is not open yet. You can test Flo on your business now, or email <a href="mailto:josh@flosys.org">josh@flosys.org</a>.</p>
+      <p class="fine plan-fine">Your usage allowance and extra-usage rate are shown before you sign up. <a href="/pricing">Compare the three plans</a>.</p>
+    </div>
+  </section>
+
+  <section class="art-faq">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">Questions</p><h2>Common questions.</h2></div>
+      <div class="faq">
+        <details class="panel glass faq-item"><summary>Does Flo book into my salon booking software?</summary><div class="faq-a"><p>No. On Booked she books on a Google, Apple or Outlook calendar. If your appointments live in a salon booking app, use Flo Answer or Never-Miss: she takes the request and you place it in your own book.</p></div></details>
+        <details class="panel glass faq-item"><summary>Can she book with a specific stylist or barber?</summary><div class="faq-a"><p>She asks who the client wants and puts it in the message. Booking each person's own column is something you do in your system. A solo stylist with one calendar can have Flo book directly on Booked.</p></div></details>
+        <details class="panel glass faq-item"><summary>How does Flo handle price questions for color?</summary><div class="faq-a"><p>She reads from the price list you gave her and gives ranges where you gave ranges. If the price depends on length or a consultation, she says that and takes the client's details.</p></div></details>
+        <details class="panel glass faq-item"><summary>What happens when a client calls to cancel?</summary><div class="faq-a"><p>She takes their name and appointment time and you get the message straight away, so you can offer the slot to someone else. She does not remove appointments from a booking app.</p></div></details>
+        <details class="panel glass faq-item"><summary>Will she answer when the shop is closed?</summary><div class="faq-a"><p>Yes. On Flo Answer she picks up outside your hours, tells callers when you are open and takes appointment requests, so Monday starts with a list instead of a voicemail box.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="art-more">
+    <div class="wrap narrow">
+      <div class="sec-head compact"><p class="eyebrow">Keep reading</p><h2>Related guides.</h2></div>
+      <div class="link-grid">
+        <a class="panel glass link-card" href="/ai-receptionist-for-auto-repair"><strong>An AI receptionist for auto repair shops</strong><span>Flo answers the shop phone while you are under a lift, takes the year, make, model and the problem, and texts you each message with the recording.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-electricians"><strong>An AI receptionist for electricians</strong><span>Flo answers your electrical calls while you are in a panel, tells the service call from the remodel quote, and texts you each message with the recording.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-garage-door-repair"><strong>An AI receptionist for garage door repair</strong><span>A car trapped behind a broken spring will not wait for a callback. Flo answers your garage door calls and books the repair visit while you work.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-hvac"><strong>An AI receptionist for HVAC companies</strong><span>When the first heat wave fills your line, Flo answers every HVAC call, sorts no-cool from tune-up, and books service visits on your calendar.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-landscapers"><strong>An AI receptionist for landscapers and lawn care</strong><span>You cannot hear a phone over a mower. Flo texts back every caller you miss as your landscaping business and sends you one summary of what they want.</span></a>
+        <a class="panel glass link-card" href="/ai-receptionist-for-plumbers"><strong>An AI receptionist for plumbers</strong><span>Flo answers your plumbing calls while you are under a sink, takes the details of a leak or a clog, and can book the visit on your calendar.</span></a>
+      </div>
+    </div>
+  </section>
+
+  </article>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="panel glass contact-card">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Questions? Ask Flo, or ask us.</h2>
+          <p class="muted">Call the line and Flo will answer. Or email Josh and a person will.</p>
+        </div>
+        <div class="contact-list">
+          <a class="contact-item" href="tel:+13465906353"><span class="label">Phone</span><span class="val">346-590-6353</span></a>
+          <a class="contact-item" href="mailto:josh@flosys.org"><span class="label">Email</span><span class="val">josh@flosys.org</span></a>
+          <div class="contact-item"><span class="label">Mailing address</span><span class="val addr">12828 Willow Centre Dr, Ste D, Houston, TX 77066</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand small"><svg class="mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="9" y="6" width="9" height="36" rx="4.5" fill="#fff"/><rect class="p1" x="22" y="6" width="19" height="9" rx="4.5" fill="#a78bfa"/><rect class="p2" x="22" y="19.5" width="12" height="9" rx="4.5" fill="#7c3aed"/></svg><span>FLOSYS</span></div>
+      <p class="muted">AI receptionist for any small business.</p>
+      <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>12828 Willow Centre Dr, Ste D<br>Houston, TX 77066</p>
+    </div>
+    <div>
+      <h4>Flo</h4>
+      <ul class="foot-list">
+        <li><a href="/demo">Test Flo for your business</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/never-miss">Never-Miss</a></li>
+        <li><a href="/answer">Flo Answer</a></li>
+        <li><a href="/booked">Booked</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/partners">Partners</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="foot-list">
+        <li><a href="tel:+13465906353">346-590-6353</a></li>
+        <li><a href="mailto:josh@flosys.org">josh@flosys.org</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul class="foot-list">
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/refund">Refund &amp; Cancellation Policy</a></li>
+        <li><a href="/client-agreement">Client Agreement</a></li>
+        <li><a href="/policies">Policies</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy Policy</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms &amp; Conditions</a></li>
+        <li><a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">Opt in to FLOSYS text messages</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 FLOSYS. All rights reserved.</span>
+    <span class="foot-links">
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/refund">Refunds</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-privacy/">SMS Privacy</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-terms/">SMS Terms</a>
+      <a href="https://flosys-org.github.io/a2p-legal/sms-opt-in/">SMS Opt-In</a>
+    </span>
+  </div>
+</footer>
+
+<div class="talk-modal" id="talk" role="dialog" aria-modal="true" aria-labelledby="talkTitle" hidden>
+  <div class="talk-backdrop" data-talk-close></div>
+  <button class="talk-close" data-talk-close aria-label="Close">×</button>
+  <div class="talk-stage" aria-hidden="true"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="talk-panel glass">
+    <h3 id="talkTitle">Say hi to Flo</h3>
+    <p class="muted" id="talkStatus">Flo will introduce herself, answer your questions, and show you how she would answer your business's phone.</p>
+    <div class="talk-actions">
+      <button class="btn btn-primary btn-lg" id="talkStart"><span class="pulse" aria-hidden="true"></span>Start talking</button>
+      <a class="btn btn-glass" href="tel:+13465906353">Prefer the phone? Call 346-590-6353</a>
+    </div>
+    <p class="fine">Your mic is only used while you're talking to Flo. Conversations are limited to a few minutes.</p>
+  </div>
+</div>
+
+<script src="/assets/site.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/demo.js?v=2026-12-25-self-serve" defer></script>
+<script src="/assets/flow-orb.js?v=2026-12-25-self-serve" defer></script>
+</body>
+</html>
