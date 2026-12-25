@@ -3,6 +3,10 @@ const amt = (id) => `<span data-pf="${id}.monthly">${money(plan(id).monthly)}</s
 const price = (id) => `${amt(id)} a month`;
 const src = (url, text) => `<a href="${url}" rel="nofollow noopener">${text}</a>`;
 const ASOF = 'As of December 25, 2026';
+const G_TEAMSHIFT = 'https://teamshift.io/compare/podium-pricing';
+const G_EESEL = 'https://www.eesel.ai/blog/podium-pricing';
+const G_PABAU = 'https://pabau.com/blog/podium-pricing/';
+const P_PRICING = 'https://www.podium.com/pricing';
 
 export default {
   slug: 'flosys-vs-podium',
@@ -13,13 +17,13 @@ export default {
   description: 'Podium is a broad customer-messaging platform. Flosys does one thing: your phone. What each does, how each is priced, and when to choose Podium.',
   eyebrow: 'Comparison',
   h1: 'Flosys vs Podium',
-  lede: `These are different kinds of product, and for many businesses the right answer is Podium. ${ASOF}, here is what each one does, from each company's own published pages.`,
+  lede: `These are different kinds of product, and for many businesses the right answer is Podium. ${ASOF}, here is what each one does. What we say about Podium's products comes from Podium's own pages. What we say about its prices comes from independent pricing guides, because we could not open Podium's pricing page ourselves.`,
   sections: [
     {
       h2: 'The short version',
       html: `<p><strong>Podium</strong> is a platform for talking to customers across many channels, with reviews, payments and marketing built in. <strong>Flosys</strong> is only the phone: Flo answers it, texts back the callers you miss and, on one plan, books the appointment.</p>
-      <p>If you want one system for reviews, website chat, text marketing and payments, Flosys is not that, and you should look at Podium. If your problem is simply that calls go unanswered, and you want to fix that today at a price you can read on a web page, that is what Flosys is for.</p>
-      <p class="fine">${ASOF}. Everything said about Podium on this page comes from Podium's own public pages, linked where used. Products change, so check Podium's site for the current details. Podium and Jobber are trademarks of their owners. Flosys is not affiliated with either.</p>`,
+      <p>If you want one system for reviews, website chat, text marketing and payments, Flosys is not that, and you should look at Podium. If your problem is simply that calls go unanswered, and you want to fix that today, that is what Flosys is for.</p>
+      <p class="fine">${ASOF}. What this page says about Podium's products comes from Podium's own public pages, linked where used, as read through search results. Its prices are reported figures from independent guides, named where used. Products change, so check Podium's site for the current details. Podium and Jobber are trademarks of their owners. Flosys is not affiliated with either.</p>`,
     },
     {
       h2: 'What Podium does that Flosys does not',
@@ -47,8 +51,8 @@ export default {
     {
       h2: 'How each is priced and bought',
       html: `<p><strong>Flosys.</strong> The prices above are public, on our <a href="/pricing">pricing page</a>. Each plan has a usage allowance, shown before you sign up.</p>
-      <p><strong>Podium.</strong> ${ASOF}, we could not find a published monthly price on Podium's pricing pages. Its ${src('https://www.podium.com/getpricing/home_services', 'pricing page')} asks you to request pricing, and its ${src('https://homeservices.podium.com/plans', 'home services plans page')} says the quote is based on how many technicians you run. So to learn what Podium would cost your business, you ask Podium.</p>
-      <p>Neither approach is wrong. A platform with many products and business sizes is hard to price on one page. But it does mean the two are bought differently: one with a card in a few minutes, the other through a conversation.</p>`,
+      <p><strong>Podium.</strong> Several independent pricing guides published between October and December 2026 report that ${src(P_PRICING, "Podium's pricing page")} lists its Core plan at $399 a month and its Pro plan at $599 a month, with its Signature plan and the AI Employee add-on priced by quote. The guides we relied on are ${src(G_TEAMSHIFT, 'Teamshift')}, which says it rechecked Podium's page on December 6, 2026, ${src(G_EESEL, 'eesel AI')} and ${src(G_PABAU, 'Pabau')}. We could not open Podium's pricing page ourselves on December 25, 2026, so these are reported figures, not ones we read on Podium's site. The same guides report annual contracts and extra fees that vary. Ask Podium for your own total.</p>
+      <p>These are prices for different things. A Podium plan covers reviews, an inbox, payments and more. A Flosys plan covers the phone.</p>`,
     },
     {
       h2: 'Side by side',
@@ -63,12 +67,11 @@ export default {
             <tr><th scope="row">Website chat</th><td>No</td><td>Yes <sup>3</sup></td></tr>
             <tr><th scope="row">Customer payments</th><td>No</td><td>Yes <sup>1</sup></td></tr>
             <tr><th scope="row">Bulk text marketing</th><td>No</td><td>Yes <sup>1</sup></td></tr>
-            <tr><th scope="row">Published price</th><td>${amt('never_miss')}, ${amt('answer')} or ${amt('book')} a month</td><td>Not published on the pages we checked; quote on request <sup>4</sup></td></tr>
-            <tr><th scope="row">How you buy</th><td>Online, no call</td><td>Request pricing <sup>4</sup></td></tr>
+            <tr><th scope="row">Published price</th><td>${amt('never_miss')}, ${amt('answer')} or ${amt('book')} a month</td><td>Reported: Core $399 and Pro $599 a month; Signature and the AI Employee add-on by quote <sup>4</sup></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="fine">Sources for the Podium column, all read ${ASOF.replace('As of ', 'on ')}: <sup>1</sup> ${src('https://legal.podium.com/', 'legal.podium.com')} (product list in Podium's terms) and ${src('https://www.podium.com/product/inbox', 'podium.com/product/inbox')}. <sup>2</sup> ${src('https://www.podium.com/product/ai-employee', 'podium.com/product/ai-employee')}. <sup>3</sup> ${src('https://www.podium.com/product/webchat', 'podium.com/product/webchat')}. <sup>4</sup> ${src('https://www.podium.com/getpricing/home_services', 'podium.com/getpricing/home_services')} and ${src('https://homeservices.podium.com/plans', 'homeservices.podium.com/plans')}.</p>`,
+      <p class="fine">Sources for the Podium column, all read ${ASOF.replace('As of ', 'on ')}: <sup>1</sup> ${src('https://legal.podium.com/', 'legal.podium.com')} (product list in Podium's terms) and ${src('https://www.podium.com/product/inbox', 'podium.com/product/inbox')}. <sup>2</sup> ${src('https://www.podium.com/product/ai-employee', 'podium.com/product/ai-employee')}. <sup>3</sup> ${src('https://www.podium.com/product/webchat', 'podium.com/product/webchat')}. <sup>4</sup> Reported prices, not read on Podium's own site: ${src(G_TEAMSHIFT, 'teamshift.io')} (rechecked December 6, 2026), ${src(G_EESEL, 'eesel.ai')} and ${src(G_PABAU, 'pabau.com')}, each describing ${src(P_PRICING, 'podium.com/pricing')}; found by search on December 25, 2026.</p>`,
     },
     {
       h2: 'If you only need…',
@@ -101,9 +104,9 @@ export default {
     ],
   },
   faq: [
-    { q: 'Is Flosys cheaper than Podium?', a: 'We cannot say, because as of December 25, 2026 Podium did not publish a monthly price on the pricing pages we checked. You request a quote from Podium. Flosys prices are public on our pricing page, so you can compare once you have Podium\'s quote.' },
+    { q: 'Is Flosys cheaper than Podium?', a: 'They are priced for different things. Independent pricing guides published between October and December 2026 report that Podium\'s pricing page lists Core at $399 a month and Pro at $599 a month, with Signature and the AI Employee add-on by quote. We could not open Podium\'s page ourselves, so treat those as reported figures. Flosys prices are on our pricing page. Podium covers much more than the phone, so compare what each plan includes, not only the number.' },
     { q: 'Does Flosys ask customers for reviews?', a: 'No. Flosys has no reviews product. Flo answers calls, texts back missed callers and, on Booked, books appointments and sends confirmation and reminder texts.' },
     { q: 'Does Flosys integrate with Podium?', a: 'No. There is no integration. Flo works by forwarding your phone number, so she does not need to connect to Podium, but you should have only one product answering the same phone line.' },
-    { q: 'Which should a very small business pick?', a: 'Start from the problem. If the problem is unanswered calls, Flosys is the narrower and simpler fix. If you also want reviews, website chat, payments and marketing texts in one place, ask Podium for a quote.' },
+    { q: 'Which should a very small business pick?', a: 'Start from the problem. If the problem is unanswered calls, Flosys is the narrower and simpler fix. If you also want reviews, website chat, payments and marketing texts in one place, look at Podium.' },
   ],
 };
