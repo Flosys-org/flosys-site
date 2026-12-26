@@ -10,7 +10,7 @@ Then commit `build/` and the output together.
 | File | What it is |
 | --- | --- |
 | `prices.mjs` | The ONE place fallback prices, plan names, one-liners and free-trial lines live. Prices appear in the HTML fallback and in JSON-LD: rebuild when the price sheet changes. |
-| `lib.mjs` | Shared partials: head (title, description, canonical, Open Graph, Twitter, JSON-LD), nav, footer, the demo box mount, plan cards, sample exchange, FAQ, Talk-to-Flo panel, scripts. |
+| `lib.mjs` | `legalPage()`: the shell for the two app-written legal pages (`policies`, `client-agreement`). Shared partials: head (title, description, canonical, Open Graph, Twitter, JSON-LD), nav, footer, the demo box mount, plan cards, sample exchange, FAQ, Talk-to-Flo panel, scripts. |
 | `content/*.mjs` | The core pages. Each default-exports a page `{ slug, title, description, updated, hasDemo, jsonld, body() }` or a list of them. |
 | `article.mjs` | The template for guide pages, the `/guides` hub and the Guides block on the home page. |
 | `pages/*.mjs` | One guide page per file (format below). Picked up automatically. |

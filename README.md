@@ -6,7 +6,7 @@ Edit `build/`, run `node build/build.mjs`, commit both the source and the output
 
 - **Generated** (never edit the `.html` by hand): `index`, `pricing`, `never-miss`, `answer`, `booked`, `demo`, `partners`, `about`, `guides`, `404`, `start`, `signup`, every guide in `build/pages/`, `sitemap.xml`, `robots.txt`.
 - **Hand-kept legal pages**: `terms.html`, `privacy.html`, `refund.html`. The build only stamps the shared footer between the `build:footer` markers. Their "Text messaging (SMS)" sections are the wording the carrier registration (10DLC) was approved against: do not change them. `tests/site.test.mjs` compares them byte for byte.
-- **Written by the app repo** (`hq-app/scripts/site-legal-pages.mjs` in Flosys-org/flosys): `policies.html`, `client-agreement.html`. Never edit them here.
+- **Written by the app repo** (`hq-app/scripts/site-legal-pages.mjs <this checkout>` in Flosys-org/flosys): `policies.html`, `client-agreement.html`. Their legal text (between the `legal:body` markers) comes from that repo's `docs/legal` and is never edited here. Their look is this site's: the script wraps the text in `legalPage()` from `build/lib.mjs`, and `node build/build.mjs` re-stamps the same head, header, footer and scripts around the untouched text, so a change to the nav or footer reaches them without the app repo.
 - The footer links "SMS Privacy Policy", "SMS Terms & Conditions" and "Opt in to FLOSYS text messages" must stay on every page exactly as they are.
 
 ## Prices

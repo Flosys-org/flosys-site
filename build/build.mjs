@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
-import { shell, footer, urlOf, SITE } from './lib.mjs';
+import { shell, footer, urlOf, SITE, legalPage, legalBodyOf } from './lib.mjs';
 import { articlePage, guidesHub, guidesBlock, validateArticle } from './article.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -17,7 +17,8 @@ const CHECK = process.argv.includes('--check');
 // carrier-registered wording and are never touched by this script.
 const LEGAL = ['terms.html', 'privacy.html', 'refund.html'];
 const F_OPEN = '<!-- build:footer -->', F_CLOSE = '<!-- /build:footer -->';
-// Written by the app repo (hq-app/scripts/site-legal-pages.mjs). Never generated or edited here.
+// Written by the app repo (hq-app/scripts/site-legal-pages.mjs): their legal text is never written or edited here.
+// Only this site's shell (head, header, footer, scripts) is re-stamped around that text, so they follow the site's look.
 const FOREIGN = ['policies.html', 'client-agreement.html'];
 
 const load = async (dir) => {
@@ -58,6 +59,12 @@ for (const f of LEGAL) {
   const a = src.indexOf(F_OPEN), b = src.indexOf(F_CLOSE);
   if (a < 0 || b < a) throw new Error(`${f}: footer markers not found`);
   out.set(f, src.slice(0, a + F_OPEN.length) + '\n' + footer() + '\n' + src.slice(b));
+}
+
+for (const f of FOREIGN) {
+  const body = legalBodyOf(readFileSync(join(ROOT, f), 'utf8'));
+  if (body == null) throw new Error(`${f}: legal:body markers not found. Write it again from the app repo: node hq-app/scripts/site-legal-pages.mjs <this checkout>`);
+  out.set(f, legalPage(f.replace(/\.html$/, ''), body));
 }
 
 const inMap = pages.filter((p) => p.index !== false && p.sitemap !== false).sort((a, b) => (a.slug === 'index' ? -1 : b.slug === 'index' ? 1 : a.slug.localeCompare(b.slug)));

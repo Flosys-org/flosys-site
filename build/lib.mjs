@@ -3,7 +3,7 @@
 import { PLANS, plan, money, signupUrl } from './prices.mjs';
 
 export const SITE = 'https://flosys.org';
-export const ASSET_V = '2026-12-25-self-serve-2';
+export const ASSET_V = '2026-12-26-legal';
 export const PHONE = '346-590-6353';
 export const PHONE_TEL = '+13465906353';
 export const EMAIL = 'josh@flosys.org';
@@ -315,6 +315,25 @@ ${scripts(page)}
 </body>
 </html>
 `;
+}
+
+/* ---------- the two legal pages the app repo writes (policies, client-agreement) ----------
+   Their TEXT comes from the flosys repository's docs/legal (hq-app/scripts/site-legal-pages.mjs) and is never
+   written or edited here. Their look is this site's: that script calls legalPage() for the shell, and
+   build/build.mjs re-stamps the same shell around the untouched text whenever the header or footer changes. */
+export const LEGAL_BODY = ['<!-- legal:body -->', '<!-- /legal:body -->'];
+export const LEGAL_PAGES = {
+  policies: { title: 'Policies — FLOSYS', description: 'The Flosys policies that go with the Client Agreement: Fair Use, Service Credits, Support, and Cancellation and Data.' },
+  'client-agreement': { title: 'Client Agreement — FLOSYS', description: 'The Flosys Client Agreement a new order signs before paying, with the policies it points to.' },
+};
+export function legalPage(slug, body) {
+  const meta = LEGAL_PAGES[slug];
+  if (!meta) throw new Error(`"${slug}" is not one of the app-written legal pages`);
+  return shell({ slug, ...meta }, `<div class="wrap legal">\n${LEGAL_BODY[0]}\n${body}\n${LEGAL_BODY[1]}\n</div>`);
+}
+export function legalBodyOf(html) {
+  const a = html.indexOf(LEGAL_BODY[0]), b = html.indexOf(LEGAL_BODY[1]);
+  return a < 0 || b < a ? null : html.slice(a + LEGAL_BODY[0].length + 1, b - 1);
 }
 
 export { PLANS, plan, money, signupUrl };

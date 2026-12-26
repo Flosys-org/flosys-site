@@ -15,4 +15,4 @@ What it checks, at 390x844 and 1366x900:
 - A plan the price list omits leaves the page; prices, labels and free-trial lines are corrected from the list.
 - With JavaScript off, and with the scripts failing to load, nothing stays invisible.
 
-`policies.html` and `client-agreement.html` are written by the app repo; the test only notes what it finds in them.
+`policies.html` and `client-agreement.html` take their legal text from the app repo, so the word, phone and email checks only note what they find in them. They wear this site's shell, so `build --check`, the page-load, horizontal-scroll and footer checks cover them like any other page.
