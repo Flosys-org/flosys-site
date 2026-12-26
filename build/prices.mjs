@@ -9,7 +9,7 @@ export const PLANS = [
   {
     id: 'never_miss', slug: 'never-miss', label: 'Never-Miss', monthly: 79, setup: 0,
     free_days: 0, free_minutes: 0, free_line: null,
-    one_line: 'Never Miss texts back every missed call.',
+    one_line: 'Never-Miss texts back every missed call.',
     pill: 'Texts back',
     does: [
       'A caller you miss hears a short recorded line and gets a text from your business within seconds',
@@ -22,7 +22,7 @@ export const PLANS = [
     id: 'answer', slug: 'answer', label: 'Flo Answer', monthly: 149, setup: 0,
     free_days: 7, free_minutes: 60,
     free_line: 'Free trial: 7 days or 60 minutes of calls, whichever comes first.',
-    one_line: 'Answer answers every missed call and takes the message.',
+    one_line: 'Flo Answer answers every missed call and takes the message.',
     pill: 'Answers by voice',
     does: [
       'Flo answers by voice, every call or only the ones you miss. You choose.',
