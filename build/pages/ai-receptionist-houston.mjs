@@ -46,7 +46,7 @@ export default {
         <li><strong><a href="/answer">Flo Answer</a>, ${price('answer')}.</strong> Flo answers by voice, on every call or only the ones you miss, answers from your own facts and takes the message. A good fit for an office that needs every caller heard but sets its own appointments, such as a law office or an insurance agency.</li>
         <li><strong><a href="/booked">Booked</a>, ${price('book')}.</strong> Everything in Flo Answer, plus booking on the Google, Apple or Outlook calendar you already use. The fit for a business that lives by its calendar and drives to its customers.</li>
       </ul>
-      <p>There is no setup fee when you sign up online, and it is month to month. Flo Answer and Booked start with a free trial. The details are on the <a href="/pricing">pricing page</a>, and you can <a href="/demo">test Flo as your own business</a> in about two minutes first.</p>`,
+      <p>There is no setup fee, and it is month to month. Flo Answer and Booked start with a free trial. The details are on the <a href="/pricing">pricing page</a>, and you can <a href="/demo">test Flo as your own business</a> in about two minutes first.</p>`,
     },
   ],
   sample: {

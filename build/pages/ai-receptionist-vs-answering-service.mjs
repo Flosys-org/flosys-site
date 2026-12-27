@@ -61,7 +61,7 @@ export default {
         <li>Can it book on my calendar, or only take a message?</li>
         <li>Can I try it on my own business before I pay?</li>
       </ul>
-      <p>Our answers: a greeting in your business's name. A published monthly price. No setup fee online, month to month, cancel in your dashboard. From your own facts, which you can change. She takes a message. Yes, you keep your number. Yes, recorded, and the caller is told. Booking is on the Booked plan. Yes: the <a href="/demo">demo</a> takes about two minutes.</p>`,
+      <p>Our answers: a greeting in your business's name. A published monthly price. No setup fee, month to month, cancel in your dashboard. From your own facts, which you can change. She takes a message. Yes, you keep your number. Yes, recorded, and the caller is told. Booking is on the Booked plan. Yes: the <a href="/demo">demo</a> takes about two minutes.</p>`,
     },
     {
       h2: 'Where each Flosys plan sits',

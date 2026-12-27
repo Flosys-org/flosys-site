@@ -71,7 +71,7 @@ const PAGES = {
     faq: [
       { q: 'Does Flo answer every call or only the ones I miss?', a: 'Your choice. You can forward every call to Flo, or only the calls you do not answer.' },
       { q: 'Can Flo book appointments on Flo Answer?', a: 'No. On Flo Answer she answers questions and takes the message. Booking on your calendar is part of Booked.' },
-      { q: 'How does the free trial work on Flo Answer?', a: 'You put a card on file when you sign up and it is not charged until the trial ends. The trial ends after its days or its minutes of calls, whichever comes first. The length is shown in the price above.' },
+      { q: 'How does the free trial work on Flo Answer?', a: 'You put a card on file when you sign up, and the trial starts the moment the card is saved. Before you save it, we show you the exact date and amount of the first charge. Cancel before that date and you won\'t be charged. The trial ends after its days or its minutes of calls, whichever comes first. The length is shown in the price above. If call forwarding is never set up by the end of the trial, we close the sign-up and charge nothing.' },
     ],
   },
   book: {
@@ -109,7 +109,7 @@ const PAGES = {
     faq: [
       { q: 'Which calendars does Booked work with?', a: 'The calendar you already use: Google Calendar, Apple iCloud Calendar or Outlook. You connect it after you sign up, and Flo books around what is already on it.' },
       { q: 'Does my customer get a confirmation?', a: 'Yes. Flo texts the customer the confirmation when the appointment is booked, and a reminder before it.' },
-      { q: 'How does the free trial work on Booked?', a: 'You put a card on file when you sign up and it is not charged until the trial ends. The trial ends after its days or its minutes of calls, whichever comes first. The length is shown in the price above.' },
+      { q: 'How does the free trial work on Booked?', a: 'You put a card on file when you sign up, and the trial starts the moment the card is saved. Before you save it, we show you the exact date and amount of the first charge. Cancel before that date and you won\'t be charged. The trial ends after its days or its minutes of calls, whichever comes first. The length is shown in the price above. If call forwarding is never set up by the end of the trial, we close the sign-up and charge nothing.' },
     ],
   },
 };

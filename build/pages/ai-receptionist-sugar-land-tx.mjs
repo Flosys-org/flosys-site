@@ -7,7 +7,7 @@ export default {
   plan: 'never_miss',
   updated: '2026-12-25',
   title: 'AI receptionist in Sugar Land, TX | Flosys',
-  description: 'Sugar Land small businesses use Flo to text back missed callers, answer by voice or book appointments across Fort Bend County. Keep your number.',
+  description: 'For a Sugar Land small business, Flo can text back missed callers, answer by voice or book appointments across Fort Bend County. Keep your number.',
   eyebrow: 'Sugar Land, Texas',
   h1: 'An AI receptionist for small businesses in Sugar Land, TX',
   lede: 'Start small if you like. Flo can simply text back the callers you miss, and do more when you want her to.',
@@ -22,7 +22,7 @@ export default {
       h2: 'A text back is often enough',
       html: `<p>Not every business needs its phone answered by voice. If most of your callers want to know whether you are open, whether you have a table or a slot, or how much something costs, a fast text does the job and many people prefer it.</p>
       <p>That is <a href="/never-miss">Never-Miss</a>. When you miss a call, the caller hears a short recorded line and gets a text from your business within seconds. Flo carries the conversation by text from what she knows about you, and you get one summary when it is over. There is no AI voice on the call and no calendar to connect.</p>
-      <p>It costs ${price('never_miss')}, month to month, with no setup fee when you sign up online. It is the plan we would suggest to a Sugar Land shop owner who is not sure yet.</p>`,
+      <p>It costs ${price('never_miss')}, month to month, with no setup fee. It is the plan we would suggest to a Sugar Land shop owner who is not sure yet.</p>`,
     },
     {
       h2: 'Highway 6, the Southwest Freeway and the jobs between',
