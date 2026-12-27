@@ -1,5 +1,5 @@
 # flosys-site
-FLOSYS marketing site — flosys.org. Static pages served by GitHub Pages from Flosys-org/flosys-site. There is no CI build: the committed `.html` files are what is served.
+FLOSYS marketing site — flosys.org. Static pages served by GitHub Pages from Flosys-org/flosys-site. The committed `.html` files are what is served. `.github/workflows/prices.yml` checks every push and pull request (the pages match `build/`, the tests pass) and keeps the prices on the price sheet.
 
 ## Changing a page
 Edit `build/`, run `node build/build.mjs`, commit both the source and the output. `node build/build.mjs --check` fails when the committed output is stale. Details and the content-file format for guide pages: `build/README.md`.
@@ -10,7 +10,14 @@ Edit `build/`, run `node build/build.mjs`, commit both the source and the output
 - The footer links "SMS Privacy Policy", "SMS Terms & Conditions" and "Opt in to FLOSYS text messages" must stay on every page exactly as they are.
 
 ## Prices
-The live source is HQ's public price list (`GET https://hq.flosys.org/api/public/prices`, field `self_serve`). `assets/demo.js` corrects every page from it and takes a plan that is not open off the page. The numbers in the HTML and the JSON-LD are the no-script fallback and live in ONE file, `build/prices.mjs`: rebuild when the price sheet changes. Usage allowances and extra-usage rates are never on the site.
+The source of every number is HQ's price sheet, through its public price list (`GET https://hq.flosys.org/api/public/prices`, field `self_serve`). Nobody types a price here.
+- **When a page opens**, `assets/demo.js` corrects it from the list and takes a plan that is not open off the page.
+- **Every hour**, `.github/workflows/prices.yml` runs `node build/sync-prices.mjs` (copies the list's numbers into `build/prices.json`), `node build/build.mjs`, the tests, and commits if a number moved. HQ also starts that job the moment a price is saved. So the page with no script and the JSON-LD follow the sheet within the hour.
+- `build/prices.mjs` holds the plans' WORDS only. Usage allowances and extra-usage rates are never on the site.
+- GitHub switches a scheduled job off after 60 days with no commit to the repo; HQ's Systems › Changes says so if the numbers fall behind.
+
+## The Systems map
+`build/map-pages.json` lists every page and the part of the Flosys Systems map it belongs to; the test fails when a page is missing from it. See `CLAUDE.md`.
 
 ## Scripts
 - `assets/demo.js` — on every page: keeps `?ref=` and `?s=`, writes every sign-up link (`a[data-signup]`), applies the price list, runs the "Test Flo for your business" demo box (`<div data-demo-box>`, HQ `/api/public/demo`), first-party counting.

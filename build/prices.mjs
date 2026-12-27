@@ -1,14 +1,19 @@
-// THE ONE FILE WHERE THE SITE'S FALLBACK PRICES LIVE.
-// The live source is HQ's public price list (GET https://hq.flosys.org/api/public/prices, field `self_serve`);
-// assets/demo.js corrects every page from it. These values are what a page shows with no script, and what the
-// JSON-LD carries. When the price sheet changes: edit here, run `node build/build.mjs`, commit both.
-// Never put a usage allowance or an extra-usage rate here: they are shown at sign-up, not on the site.
-export const SHEET_DATE = '2026-12-25';
+// THE SITE'S PLANS: THE WORDS LIVE HERE, THE NUMBERS COME FROM THE PRICE SHEET.
+// The source of every number is HQ's price sheet, through its public price list
+// (GET https://hq.flosys.org/api/public/prices, field `self_serve`). Two things keep the site on it:
+//   1. assets/demo.js corrects every page from that list the moment it opens;
+//   2. build/sync-prices.mjs copies the list's numbers into build/prices.json every hour
+//      (.github/workflows/prices.yml), rebuilds the pages and commits, so the page with no script, and the JSON-LD
+//      search engines read, follow too.
+// NEVER type a price, a setup fee or a free-trial length in this file or in a page: they are laid over the plans
+// below from build/prices.json. Never put a usage allowance or an extra-usage rate here: they are shown at sign-up.
+import { readFileSync } from 'node:fs';
+const SHEET = JSON.parse(readFileSync(new URL('./prices.json', import.meta.url), 'utf8'));
+export const SHEET_DATE = String(SHEET.synced_at).slice(0, 10);
 
-export const PLANS = [
+const WORDS = [
   {
-    id: 'never_miss', slug: 'never-miss', label: 'Never-Miss', monthly: 79, setup: 0,
-    free_days: 0, free_minutes: 0, free_line: null,
+    id: 'never_miss', slug: 'never-miss', label: 'Never-Miss',
     one_line: 'Never-Miss texts back every missed call.',
     pill: 'Texts back',
     does: [
@@ -19,9 +24,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'answer', slug: 'answer', label: 'Flo Answer', monthly: 149, setup: 0,
-    free_days: 7, free_minutes: 60,
-    free_line: 'Free trial: 7 days or 60 minutes of calls, whichever comes first.',
+    id: 'answer', slug: 'answer', label: 'Flo Answer',
     one_line: 'Flo Answer answers every missed call and takes the message.',
     pill: 'Answers by voice',
     does: [
@@ -32,9 +35,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'book', slug: 'booked', label: 'Booked', monthly: 399, setup: 0,
-    free_days: 7, free_minutes: 150,
-    free_line: 'Free trial: 7 days or 150 minutes of calls, whichever comes first.',
+    id: 'book', slug: 'booked', label: 'Booked',
     one_line: 'Booked answers and books the job.',
     pill: 'Answers and books',
     does: [
@@ -46,6 +47,12 @@ export const PLANS = [
     ],
   },
 ];
+
+export const PLANS = WORDS.map((p) => {
+  const n = SHEET.plans[p.id];
+  if (!n || !(Number(n.monthly) > 0)) throw new Error(`build/prices.json has no price for ${p.id}: run node build/sync-prices.mjs`);
+  return { ...p, monthly: n.monthly, setup: n.setup ?? 0, free_days: n.free_days ?? 0, free_minutes: n.free_minutes ?? 0, free_line: n.free_line ?? null };
+});
 
 export const plan = (id) => PLANS.find((p) => p.id === id);
 export const money = (n) => '$' + Number(n).toLocaleString('en-US');

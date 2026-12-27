@@ -1,0 +1,9 @@
+{
+  "source": "https://hq.flosys.org/api/public/prices",
+  "synced_at": "2026-12-27T00:00:00.000Z",
+  "plans": {
+    "never_miss": { "monthly": 79, "setup": 0, "free_days": 0, "free_minutes": 0, "free_line": null },
+    "answer": { "monthly": 149, "setup": 0, "free_days": 7, "free_minutes": 60, "free_line": "Free trial: 7 days or 60 minutes of calls, whichever comes first." },
+    "book": { "monthly": 399, "setup": 0, "free_days": 7, "free_minutes": 150, "free_line": "Free trial: 7 days or 150 minutes of calls, whichever comes first." }
+  }
+}

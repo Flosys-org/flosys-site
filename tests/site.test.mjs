@@ -33,6 +33,40 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}`;
 
+/* ---------- the numbers come from the price sheet, and every page is on the Systems map ---------- */
+const BUILT = JSON.parse(readFileSync(join(ROOT, 'build/prices.json'), 'utf8'));
+{
+  section('prices follow the price sheet');
+  const { merge } = await import('../build/sync-prices.mjs');
+  const src = (f) => readFileSync(join(ROOT, f), 'utf8');
+  const code = (f) => src(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  ok(!/monthly:\s*\d|setup:\s*\d|free_days:\s*\d|free_minutes:\s*\d/.test(code('build/prices.mjs')), 'no price, setup fee or free-trial length is typed in build/prices.mjs');
+  for (const f of readdirSync(join(ROOT, 'build/content')).map((x) => 'build/content/' + x).concat(['build/lib.mjs', 'build/build.mjs']))
+    ok(!Object.values(BUILT.plans).some((p) => new RegExp('\\$' + p.monthly + '\\b').test(code(f))), `no plan price is typed in ${f}`);
+  const list = (m) => ({ ok: true, self_serve: [{ id: 'book', label: 'Booked', monthly: m, setup: 0, free_days: 10, free_minutes: 150, free_line: 'Free trial: 10 days or 150 minutes of calls, whichever comes first.' }, { id: 'brand_new', monthly: 5 }] });
+  const up = merge(BUILT, list(449));
+  ok(up.plans.book.monthly === 449 && up.plans.book.free_days === 10 && /10 days/.test(up.plans.book.free_line) && up.moved.length >= 2, 'a price that moved on the sheet is copied into the numbers file', up.moved.join('; '));
+  ok(up.plans.answer.monthly === BUILT.plans.answer.monthly && !up.plans.brand_new, 'a plan that is closed keeps its last numbers, and a plan with no page is ignored');
+  ok(merge(BUILT, { ok: true, self_serve: Object.entries(BUILT.plans).map(([id, p]) => ({ id, ...p })) }).moved.length === 0, 'an unchanged sheet changes nothing (no commit every hour)');
+  for (const bad of [null, { ok: false }, { ok: true }, list(0), list('abc'), list(-5)]) { let threw = false; try { merge(BUILT, bad); } catch { threw = true; } ok(threw, 'a price list that cannot be trusted changes nothing', JSON.stringify(bad)?.slice(0, 60)); }
+  // the built pages carry the file's numbers, in the page and in what search engines read
+  for (const [id, slug] of [['never_miss', 'never-miss'], ['answer', 'answer'], ['book', 'booked']]) {
+    const html = src(slug + '.html'), m = BUILT.plans[id].monthly;
+    ok(html.includes('$' + m) && new RegExp('"price":\\s*"?' + m).test(html), `${slug}.html shows $${m} and its JSON-LD says ${m}`);
+  }
+  const wf = existsSync(join(ROOT, '.github/workflows/prices.yml')) ? src('.github/workflows/prices.yml') : '';
+  ok(/schedule:/.test(wf) && /workflow_dispatch/.test(wf) && /sync-prices\.mjs/.test(wf) && /build\.mjs/.test(wf) && /site\.test\.mjs/.test(wf), 'the hourly job syncs the numbers, rebuilds and tests before it commits');
+
+  section('every page is on the Systems map');
+  const MAP = JSON.parse(src('build/map-pages.json'));
+  const html = readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
+  const missing = html.filter((f) => !MAP.pages[f]), gone = Object.keys(MAP.pages).filter((f) => !html.includes(f)), odd = Object.entries(MAP.pages).filter(([, part]) => !MAP.parts[part]).map(([f]) => f);
+  ok(missing.length === 0, 'every page has a line in build/map-pages.json (add the page there, under its part of the Systems map)', missing.join(', '));
+  ok(gone.length === 0, 'no line in build/map-pages.json points at a page that is gone', gone.join(', '));
+  ok(odd.length === 0, 'every page names a part that exists on the map', odd.join(', '));
+  ok(existsSync(join(ROOT, 'CLAUDE.md')) && /Systems map/.test(src('CLAUDE.md')), 'the standing rule is in CLAUDE.md');
+}
+
 /* ---------- the fake HQ ---------- */
 const SHEET = [
   { id: 'never_miss', label: 'Never-Miss', monthly: 79, setup: 0, free_days: 0, free_minutes: 0, free_line: null, one_line: 'Never Miss texts back every missed call.', does: ['Texts back'], signup_url: 'https://portal.flosys.org/start?plan=never_miss' },
@@ -365,7 +399,7 @@ section('Without scripts');
   await page.goto(BASE + '/', { waitUntil: 'load' });
   ok((await page.evaluate(visible)) === 0, 'JavaScript off: nothing stays invisible');
   ok(/tel:\+13465906353/.test(await page.locator('[data-demo-box]').innerHTML()), 'JavaScript off: the demo box tells them to call the work line');
-  ok(await page.locator('.plan-card[data-plan="book"] .amt').innerText() === '$399', 'JavaScript off: the price sheet numbers are in the page');
+  ok(await page.locator('.plan-card[data-plan="book"] .amt').innerText() === '$' + BUILT.plans.book.monthly.toLocaleString('en-US'), 'JavaScript off: the price sheet numbers (build/prices.json) are in the page');
   await off.ctx.close();
 
   const broken = await newContext(browser, SIZES[1], { block: ['/assets/site.js', '/assets/demo.js', '/assets/flow-orb.js'] });
