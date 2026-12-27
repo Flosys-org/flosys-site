@@ -44,7 +44,7 @@ export default {
         <li><strong><a href="/booked">Booked</a>, ${price('book')}.</strong> For a business whose appointments live on a Google, Apple or Outlook calendar. Flo books the time, texts your customer the confirmation and a reminder, and can transfer a caller to you.</li>
         <li><strong><a href="/never-miss">Never-Miss</a>, ${price('never_miss')}.</strong> For a solo owner who answers most calls and wants missed callers to get a text within seconds.</li>
       </ul>
-      <p>All three are month to month with no setup fee online, and Flo Answer and Booked begin with a free trial. See <a href="/pricing">pricing</a>.</p>
+      <p>All three are month to month with no setup fee, and Flo Answer and Booked begin with a free trial. See <a href="/pricing">pricing</a>.</p>
       <p>Flosys is a Houston company. Our mailing address is in Houston, not in The Woodlands, and sign-up is entirely online. You can <a href="/demo">try Flo on your own business</a> before you decide.</p>`,
     },
   ],

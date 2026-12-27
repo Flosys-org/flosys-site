@@ -72,7 +72,7 @@ export default {
         <li><strong><a href="/answer">Flo Answer</a>, ${price('answer')}.</strong> Replaces the beep with an answer. Flo picks up by voice, on every call or only the ones you miss, answers from your business facts, takes the message and texts you a recap with the recording.</li>
         <li><strong><a href="/booked">Booked</a>, ${price('book')}.</strong> Replaces the beep with an appointment. Everything in Flo Answer, plus booking on your Google, Apple or Outlook calendar, with confirmation and reminder texts to the customer.</li>
       </ul>
-      <p>All three work on the number you already have, by call forwarding. There is no setup fee when you sign up online, it is month to month, and Flo Answer and Booked start with a free trial: see <a href="/pricing">pricing</a>. If you are not sure the problem is real for you, do the voicemail check above first. If you want to see the difference, the <a href="/demo">demo</a> lets you call Flo as your own business and hang up to get the text.</p>`,
+      <p>All three work on the number you already have, by call forwarding. There is no setup fee, it is month to month, and Flo Answer and Booked start with a free trial: see <a href="/pricing">pricing</a>. If you are not sure the problem is real for you, do the voicemail check above first. If you want to see the difference, the <a href="/demo">demo</a> lets you call Flo as your own business and hang up to get the text.</p>`,
     },
   ],
   sample: {
