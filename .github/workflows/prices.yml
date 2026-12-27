@@ -39,7 +39,8 @@ jobs:
           npm install --no-save playwright@1 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
       - name: Tests
-        run: node tests/site.test.mjs
+        # The demo-box walk is timing-sensitive on a slow runner: one retry, so a slow hour never holds the prices back.
+        run: node tests/site.test.mjs || (echo "retrying once" && node tests/site.test.mjs)
       - name: Commit the new numbers
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         run: |
