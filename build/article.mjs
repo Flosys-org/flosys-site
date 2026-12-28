@@ -35,7 +35,7 @@ export function articlePage(a, all) {
     slug: a.slug, title: a.title, description: a.description, updated: a.updated, hasDemo: true, ogType: 'article',
     scripts: a.scripts || [], jsonld,
     body: () => `
-  <article class="article">
+  <article class="article kind-${a.kind}">
   <section class="page-head" id="hero">
     <div class="wrap narrow">
       <p class="crumbs reveal"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a></p>
