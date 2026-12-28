@@ -39,7 +39,7 @@ export default {
   <section class="pricing" id="plans">
     <div class="wrap">
       <div class="price-grid plan-grid" data-plans>
-        ${PLANS.map((p) => planCard(p, { does: true, featured: p.id === 'book' })).join('\n        ')}
+        ${PLANS.map((p) => planCard(p, { does: true, featured: p.id === 'book', tag: 'h2' })).join('\n        ')}
       </div>
       ${plansClosedNote()}
       <p class="fine plan-fine">Your usage allowance and extra-usage rate are shown before you sign up. Month to month. Cancel any time online.</p>

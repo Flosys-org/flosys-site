@@ -5,11 +5,13 @@
    shows at once (swap). */
 @font-face{font-family:"Syne";font-style:normal;font-weight:500 800;font-display:block;src:url("/assets/fonts/syne-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/manrope-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Syne Fallback";font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:162%}
-@font-face{font-family:"Syne Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:112.5%}
-@font-face{font-family:"Syne Fallback";font-weight:500 600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:104%}
-@font-face{font-family:"Manrope Fallback";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto"),local("Liberation Sans"),local("LiberationSans");size-adjust:102.5%}
-@font-face{font-family:"Manrope Fallback";font-weight:600 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:98%}
+@font-face{font-family:"Syne Fallback";font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:165.7%;ascent-override:55.8%;descent-override:16.6%;line-gap-override:0%}
+@font-face{font-family:"Syne Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:113.2%;ascent-override:81.7%;descent-override:24.3%;line-gap-override:0%}
+@font-face{font-family:"Syne Fallback";font-weight:500 600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:104%;ascent-override:88.9%;descent-override:26.4%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";font-weight:400;src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto"),local("Liberation Sans"),local("LiberationSans");size-adjust:101.9%;ascent-override:104.6%;descent-override:29.4%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";font-weight:500;src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto"),local("Liberation Sans"),local("LiberationSans");size-adjust:103.8%;ascent-override:102.7%;descent-override:28.9%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:98.4%;ascent-override:108.3%;descent-override:30.5%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:99.9%;ascent-override:106.7%;descent-override:30.0%;line-gap-override:0%}
 :root{
   color-scheme:dark;
   --bg:#050308;
@@ -172,7 +174,7 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .price-card.featured{box-shadow:var(--shadow),var(--glow-strong)}
 .price-card.featured::after{opacity:1}
 .price-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.price-top h3{margin:0;font-size:1.05rem}
+.price-top h2,.price-top h3{margin:0;font-size:1.05rem;letter-spacing:-.015em}
 .pill{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:6px 10px;border-radius:999px;background:linear-gradient(135deg,#9333ea,#6d28d9);color:#fff;white-space:nowrap}
 .pill.dim{background:var(--glass-2);color:var(--muted);border:1px solid var(--edge)}
 .price{display:flex;align-items:baseline;gap:6px;font-family:var(--display);font-variant-numeric:tabular-nums}
