@@ -536,6 +536,30 @@ section('Stand-in fonts');
     const off = a.findIndex((x, i) => !b[i] || x[0] !== b[i][0] || Math.abs(x[1] - b[i][1]) > 1 || Math.abs(x[2] - b[i][2]) > 1);
     ok(a.length > 2 && a.length === b.length && off === -1, `${file} at ${size.width}: the first screen is laid out the same with the stand-in fonts`, off === -1 ? `${a.length} / ${b.length}` : `${JSON.stringify(a[off])} became ${JSON.stringify(b[off])}`);
   }
+  // THE CITY PAGES' HEADLINE (28 Dec 2026). The large headline is Syne, which the comparison above leaves out. On a
+  // laptop the four city headlines took one line more in the 165.7% stand-in than in Syne, and pushed the page down
+  // when the font arrived. They have a stand-in of their own from 1024 px ("Syne Fallback City"): same words on each
+  // line, same height.
+  const citySize = (css.match(/@font-face\{font-family:"Syne Fallback City";font-weight:800;[^}]*size-adjust:([\d.]+)%;ascent-override:([\d.]+)%;descent-override:([\d.]+)%/) || []).slice(1).join(' ');
+  ok(citySize === '159.2 58.1 17.3' && /@media\(min-width:1024px\)\{\.kind-city h1\{font-family:"Syne","Syne Fallback City",/.test(css), 'the city headline has its own measured stand-in on a laptop (re-measure with SITE_FONT_LAYOUT=1 before changing it)', citySize);
+  ok(/@font-face\{font-family:"Syne Fallback";font-weight:800;[^}]*size-adjust:165\.7%/.test(css) && /--display:"Syne","Syne Fallback",/.test(css), 'every other headline keeps the stand-in it had');
+  const CITY = ['ai-receptionist-katy-tx.html', 'ai-receptionist-sugar-land-tx.html', 'ai-receptionist-the-woodlands-tx.html', 'ai-receptionist-houston.html'];
+  for (const file of CITY) ok(/<article class="article kind-city">/.test(readFileSync(join(ROOT, file), 'utf8')), `${file} is marked as a city page`);
+  const headline = async (file, size, real) => {
+    const ctx = await browser.newContext({ viewport: size, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.route('**/*', (rt) => { const u = rt.request().url(); if (!u.startsWith(BASE)) return rt.abort(); if (!real && /\.woff2/.test(u)) return rt.abort(); return rt.continue(); });
+    await page.goto(`${BASE}/${file}`, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200);
+    const out = await page.evaluate(() => { const h = document.querySelector('h1'), r = h.getBoundingClientRect(), lines = []; let top = null;
+      for (const w of h.querySelectorAll('.hw')) { const t = Math.round(w.getBoundingClientRect().top); if (top === null || Math.abs(t - top) > 4) { lines.push([]); top = t; } lines[lines.length - 1].push(w.textContent); }
+      return { family: getComputedStyle(h).fontFamily, top: Math.round(r.top), height: Math.round(r.height), lines: lines.map((l) => l.join(' ')) }; });
+    await ctx.close(); return out;
+  };
+  for (const file of layout ? CITY : []) {
+    const a = await headline(file, SIZES[1], true), b = await headline(file, SIZES[1], false);
+    ok(a.lines.length > 1 && a.lines.join('|') === b.lines.join('|') && Math.abs(a.top - b.top) <= 1 && Math.abs(a.height - b.height) <= 1, `${file} at ${SIZES[1].width}: the headline wraps the same in its stand-in font`, `${a.lines.join(' / ')} (${a.height}) became ${b.lines.join(' / ')} (${b.height})`);
+    ok(/Syne Fallback City/.test(b.family) && a.family === b.family, `${file} at ${SIZES[1].width}: the headline asks for Syne first, then the city stand-in`, b.family);
+  }
 }
 
 await browser.close();
