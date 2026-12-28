@@ -494,6 +494,50 @@ section('The motion system');
   await calmCtx.close();
 }
 
+// THE STAND-IN FONTS TAKE THE SAME ROOM (28 Dec 2026). What is on screen when a page opens is laid out twice: with the
+// real fonts, and with the font files refused (the stand-ins). Every block of text in the first screen must sit at the
+// same place and be the same height, so nothing shifts when the real font arrives. These pages and widths match
+// today; a change to a stand-in's size, or to an opening paragraph, that breaks one fails here.
+section('Stand-in fonts');
+{
+  const css = readFileSync(join(ROOT, 'assets/site.css'), 'utf8');
+  ok(/@font-face\{font-family:"Manrope Fallback Lede";[^}]*size-adjust:[\d.]+%;ascent-override:[\d.]+%;descent-override:[\d.]+%/.test(css) && /@media\(max-width:600px\)\{\.lede\{font-family:"Manrope","Manrope Fallback Lede"/.test(css), 'the opening paragraph has its own stand-in on a phone');
+  const firstScreen = async (file, size, real) => {
+    const ctx = await browser.newContext({ viewport: size, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.route('**/*', (rt) => { const u = rt.request().url(); if (!u.startsWith(BASE)) return rt.abort(); if (!real && /\.woff2/.test(u)) return rt.abort(); return rt.continue(); });
+    await page.goto(`${BASE}/${file}`, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200);
+    const out = await page.evaluate(() => Array.from(document.querySelectorAll('h1,h2,h3,p,li,a.btn,summary')).map((e) => ({ e, r: e.getBoundingClientRect() })).filter(({ e, r }) => r.height > 0 && r.width > 0 && r.top < innerHeight && r.bottom > 0 && getComputedStyle(e).visibility !== 'hidden' && !/Syne/.test(getComputedStyle(e).fontFamily.split(',')[0])).map(({ e, r }) => [e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40), Math.round(r.top), Math.round(r.height)]));
+    await ctx.close(); return out;
+  };
+  // The stand-ins are sized against Arial (or a font with Arial's widths: Helvetica, Liberation Sans, Roboto is close).
+  // A machine with none of them draws the stand-in in some other font, and the comparison would measure that font,
+  // not ours: say so and skip the layout half there.
+  const hasLocal = await (async () => {
+    const ctx = await browser.newContext({ viewport: SIZES[1] }); const page = await ctx.newPage();
+    await page.route('**/*', (rt) => (rt.request().url().startsWith(BASE) ? rt.continue() : rt.abort()));
+    await page.goto(`${BASE}/about.html`, { waitUntil: 'load' });
+    const got = await page.evaluate(() => { const w = (fam) => { const e = document.createElement('span'); e.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:400 40px ${fam}`; e.textContent = 'Flosys answers the phone 0123456789 mmmm iiii'; document.body.appendChild(e); const x = e.getBoundingClientRect().width; e.remove(); return x; };
+      const local = ['Arial', 'Helvetica', 'Liberation Sans'].some((f) => Math.abs(w(`"${f}",monospace`) - w('monospace')) > 1);
+      return local && Math.abs(w('"Manrope Fallback",monospace') - w('monospace')) > 1; });
+    await ctx.close(); return got;
+  })();
+  // Text is also laid out a little differently from one machine to the next (GitHub's runner wraps a line our own
+  // machines do not), so the layout half runs where it is asked for: SITE_FONT_LAYOUT=1 node tests/site.test.mjs.
+  // Run it after any change to a stand-in's size or to an opening paragraph. The sizes themselves are pinned below, so
+  // a change to one fails here until this list is updated by whoever measured it.
+  const sizes = Object.fromEntries(Array.from(css.matchAll(/@font-face\{font-family:"(Manrope Fallback[^"]*)";font-weight:([\d ]+);[^}]*size-adjust:([\d.]+)%/g)).map((m) => [`${m[1]} ${m[2]}`, m[3]]));
+  const want = { 'Manrope Fallback 400': '102.7', 'Manrope Fallback Lede 400': '102.9', 'Manrope Fallback Lede Wide 400': '101.9', 'Manrope Fallback 500': '103.8', 'Manrope Fallback 600': '98.4', 'Manrope Fallback 700': '98.5' };
+  ok(JSON.stringify(sizes) === JSON.stringify(want), 'the stand-in sizes are the measured ones (re-measure with SITE_FONT_LAYOUT=1 before changing one)', JSON.stringify(sizes));
+  const layout = hasLocal && process.env.SITE_FONT_LAYOUT === '1';
+  if (!layout) console.log(`  note: the stand-in layout comparison did not run (${hasLocal ? 'set SITE_FONT_LAYOUT=1 to run it' : 'this machine has no Arial-width font'})`);
+  for (const [file, size] of layout ? [['about.html', SIZES[0]], ['client-agreement.html', SIZES[0]], ['client-agreement.html', SIZES[1]], ['policies.html', SIZES[1]], ['refund.html', SIZES[1]], ['demo.html', SIZES[1]], ['guides.html', SIZES[1]], ['index.html', SIZES[0]], ['pricing.html', SIZES[0]]] : []) {
+    const a = await firstScreen(file, size, true), b = await firstScreen(file, size, false);
+    const off = a.findIndex((x, i) => !b[i] || x[0] !== b[i][0] || Math.abs(x[1] - b[i][1]) > 1 || Math.abs(x[2] - b[i][2]) > 1);
+    ok(a.length > 2 && a.length === b.length && off === -1, `${file} at ${size.width}: the first screen is laid out the same with the stand-in fonts`, off === -1 ? `${a.length} / ${b.length}` : `${JSON.stringify(a[off])} became ${JSON.stringify(b[off])}`);
+  }
+}
+
 await browser.close();
 server.close();
 console.log(`\n${passed} passed, ${failures.length} failed`);
