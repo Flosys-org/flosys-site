@@ -312,7 +312,7 @@ export function splitHeadline(main) {
     }
     if (cur) words.push(cur);
     if (!words.length) return all;
-    const label = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().replace(/"/g, '&quot;');
+    const label = inner.replace(/<[^>]+>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().replace(/"/g, '&quot;');
     const cls = /class="/.test(attrs) ? attrs.replace(/class="([^"]*)"/, (m, c) => `class="${c.split(/\s+/).filter((x) => x && x !== 'reveal').concat('hx').join(' ')}"`) : `${attrs} class="hx"`;
     const out = words.map((w, i) => `<span class="hw"><span style="--i:${Math.min(i, 9)}">${w}</span></span>`).join(' ');
     return `<h1${cls} aria-label="${label}"><span aria-hidden="true">${out}</span></h1>`;
