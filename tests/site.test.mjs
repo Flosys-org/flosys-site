@@ -494,6 +494,29 @@ section('The motion system');
   await calmCtx.close();
 }
 
+// THE STAND-IN FONTS TAKE THE SAME ROOM (28 Dec 2026). What is on screen when a page opens is laid out twice: with the
+// real fonts, and with the font files refused (the stand-ins). Every block of text in the first screen must sit at the
+// same place and be the same height, so nothing shifts when the real font arrives. These pages and widths match
+// today; a change to a stand-in's size, or to an opening paragraph, that breaks one fails here.
+section('Stand-in fonts');
+{
+  const css = readFileSync(join(ROOT, 'assets/site.css'), 'utf8');
+  ok(/@font-face\{font-family:"Manrope Fallback Lede";[^}]*size-adjust:[\d.]+%;ascent-override:[\d.]+%;descent-override:[\d.]+%/.test(css) && /@media\(max-width:600px\)\{\.lede\{font-family:"Manrope","Manrope Fallback Lede"/.test(css), 'the opening paragraph has its own stand-in on a phone');
+  const firstScreen = async (file, size, real) => {
+    const ctx = await browser.newContext({ viewport: size, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.route('**/*', (rt) => { const u = rt.request().url(); if (!u.startsWith(BASE)) return rt.abort(); if (!real && /\.woff2/.test(u)) return rt.abort(); return rt.continue(); });
+    await page.goto(`${BASE}/${file}`, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200);
+    const out = await page.evaluate(() => Array.from(document.querySelectorAll('h1,h2,h3,p,li,a.btn,summary')).map((e) => ({ e, r: e.getBoundingClientRect() })).filter(({ e, r }) => r.height > 0 && r.width > 0 && r.top < innerHeight && r.bottom > 0 && getComputedStyle(e).visibility !== 'hidden' && !/Syne/.test(getComputedStyle(e).fontFamily.split(',')[0])).map(({ e, r }) => [e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40), Math.round(r.top), Math.round(r.height)]));
+    await ctx.close(); return out;
+  };
+  for (const [file, size] of [['about.html', SIZES[0]], ['client-agreement.html', SIZES[0]], ['client-agreement.html', SIZES[1]], ['policies.html', SIZES[1]], ['refund.html', SIZES[1]], ['demo.html', SIZES[1]], ['guides.html', SIZES[1]], ['index.html', SIZES[0]], ['pricing.html', SIZES[0]]]) {
+    const a = await firstScreen(file, size, true), b = await firstScreen(file, size, false);
+    const off = a.findIndex((x, i) => !b[i] || x[0] !== b[i][0] || Math.abs(x[1] - b[i][1]) > 1 || Math.abs(x[2] - b[i][2]) > 1);
+    ok(a.length > 2 && a.length === b.length && off === -1, `${file} at ${size.width}: the first screen is laid out the same with the stand-in fonts`, off === -1 ? `${a.length} / ${b.length}` : `${JSON.stringify(a[off])} became ${JSON.stringify(b[off])}`);
+  }
+}
+
 await browser.close();
 server.close();
 console.log(`\n${passed} passed, ${failures.length} failed`);

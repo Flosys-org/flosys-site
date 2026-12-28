@@ -8,10 +8,12 @@
 @font-face{font-family:"Syne Fallback";font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:165.7%;ascent-override:55.8%;descent-override:16.6%;line-gap-override:0%}
 @font-face{font-family:"Syne Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:113.2%;ascent-override:81.7%;descent-override:24.3%;line-gap-override:0%}
 @font-face{font-family:"Syne Fallback";font-weight:500 600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:104%;ascent-override:88.9%;descent-override:26.4%;line-gap-override:0%}
-@font-face{font-family:"Manrope Fallback";font-weight:400;src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto"),local("Liberation Sans"),local("LiberationSans");size-adjust:101.9%;ascent-override:104.6%;descent-override:29.4%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";font-weight:400;src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto"),local("Liberation Sans"),local("LiberationSans");size-adjust:102.7%;ascent-override:103.8%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback Lede";font-weight:400;src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto"),local("Liberation Sans"),local("LiberationSans");size-adjust:102.9%;ascent-override:103.6%;descent-override:29.3%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback Lede Wide";font-weight:400;src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto"),local("Liberation Sans"),local("LiberationSans");size-adjust:101.9%;ascent-override:104.6%;descent-override:29.4%;line-gap-override:0%}
 @font-face{font-family:"Manrope Fallback";font-weight:500;src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto"),local("Liberation Sans"),local("LiberationSans");size-adjust:103.8%;ascent-override:102.7%;descent-override:28.9%;line-gap-override:0%}
 @font-face{font-family:"Manrope Fallback";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:98.4%;ascent-override:108.3%;descent-override:30.5%;line-gap-override:0%}
-@font-face{font-family:"Manrope Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:99.9%;ascent-override:106.7%;descent-override:30.0%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:98.5%;ascent-override:108.2%;descent-override:30.4%;line-gap-override:0%}
 :root{
   color-scheme:dark;
   --bg:#050308;
@@ -137,6 +139,9 @@ main,footer,.nav-wrap{position:relative;z-index:2}
 .hero-copy{max-width:44rem}
 .flow-word{background:linear-gradient(90deg,#e9d5ff,#a855f7 55%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--muted);max-width:38rem;margin-bottom:24px}
+/* On a phone the opening paragraph wraps over many lines, so its stand-in font is sized on its own (same real font). */
+@media(max-width:600px){.lede{font-family:"Manrope","Manrope Fallback Lede",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}}
+@media(min-width:601px){.lede{font-family:"Manrope","Manrope Fallback Lede Wide",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .hero-note{font-size:.88rem;color:var(--dim);margin-top:18px}
 .hero-orb-space{min-height:320px}
