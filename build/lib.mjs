@@ -299,6 +299,8 @@ export function contactSection({ h2 = 'Questions? Ask Flo, or ask us.', sub = 'C
    words are in the page from the first paint, so it never waits for a script and never holds back the largest paint.
    The words a visitor or a screen reader reads are unchanged: the heading carries them whole in aria-label.
    An element inside the heading (the gradient "Flo") travels with the word it belongs to. */
+// the words of a piece of HTML: everything outside the angle brackets, read one character at a time
+export const textOf = (html) => { let out = '', tag = false; for (const ch of String(html)) { if (ch === '<') tag = true; else if (ch === '>') tag = false; else if (!tag) out += ch; } return out; };
 export function splitHeadline(main) {
   return main.replace(/<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/, (all, attrs = '', inner) => {
     if (/class="[^"]*\bhx\b/.test(attrs)) return all;
@@ -312,7 +314,7 @@ export function splitHeadline(main) {
     }
     if (cur) words.push(cur);
     if (!words.length) return all;
-    const label = inner.replace(/<[^>]+>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().replace(/"/g, '&quot;');
+    const label = textOf(inner).replace(/\s+/g, ' ').trim().replace(/"/g, '&quot;');
     const cls = /class="/.test(attrs) ? attrs.replace(/class="([^"]*)"/, (m, c) => `class="${c.split(/\s+/).filter((x) => x && x !== 'reveal').concat('hx').join(' ')}"`) : `${attrs} class="hx"`;
     const out = words.map((w, i) => `<span class="hw"><span style="--i:${Math.min(i, 9)}">${w}</span></span>`).join(' ');
     return `<h1${cls} aria-label="${label}"><span aria-hidden="true">${out}</span></h1>`;

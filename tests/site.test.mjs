@@ -433,7 +433,9 @@ section('The motion system');
   for (const f of readdirSync(ROOT).filter((n) => n.endsWith('.html'))) {
     const text = src(f), h = text.match(/<h1 class="[^"]*\bhx\b[^"]*" aria-label="([^"]*)">([\s\S]*?)<\/h1>/);
     if (!h) continue;
-    const words = h[2].replace(/<[^>]+>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    let words = '', tag = false;
+    for (const ch of h[2]) { if (ch === '<') tag = true; else if (ch === '>') tag = false; else if (!tag) words += ch; }
+    words = words.replace(/\s+/g, ' ').trim();
     ok(words === h[1], `${f}: the split headline says exactly what its label says`, `${words} / ${h[1]}`);
     ok(!/fonts\.googleapis\.com/.test(text), `${f}: the fonts come from this site`);
   }
