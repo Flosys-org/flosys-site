@@ -410,6 +410,83 @@ section('Without scripts');
   await broken.ctx.close();
 }
 
+/* ---------- 7. the motion system (28 Dec 2026) ---------- */
+section('The motion system');
+{
+  const src = (f) => readFileSync(join(ROOT, f), 'utf8');
+  const css = src('assets/site.css'), js = src('assets/site.js');
+  for (const t of ['--dur-1', '--dur-2', '--dur-reveal', '--stagger', '--ease-out', '--ease-hover']) ok(css.includes(t + ':'), `the motion token ${t} is defined`);
+  ok(!/transition:\s*all/.test(css), 'no "transition: all" in the stylesheet');
+  // only transform and opacity are animated: every keyframe sets nothing else
+  const ALLOWED = new Set(['transform', 'opacity', 'translate', 'scale', 'rotate']);
+  const badFrames = [];
+  for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)) {
+    for (const d of m[2].matchAll(/([\w-]+)\s*:/g)) if (!ALLOWED.has(d[1])) badFrames.push(`${m[1]}: ${d[1]}`);
+  }
+  ok(badFrames.length === 0, 'every keyframe animates only transform and opacity', badFrames.join(', '));
+  const badTrans = [];
+  for (const m of css.matchAll(/transition:([^;}]+)/g)) for (const part of m[1].split(',')) { const prop = part.trim().split(/\s+/)[0]; if (/^(width|height|top|left|right|bottom|margin|padding|font-size)/.test(prop)) badTrans.push(prop); }
+  ok(badTrans.length === 0, 'no transition moves the layout (width, height, margins, position)', badTrans.join(', '));
+  ok(/prefers-reduced-motion:\s*reduce/.test(css) && /@view-transition\{navigation:none\}/.test(css), 'reduced motion has its own block, and switches page transitions off');
+  ok(!/gsap|ScrollTrigger|lenis|locomotive/i.test(js + css), 'no animation or smooth-scroll library is loaded');
+  ok(existsSync(join(ROOT, 'assets/fonts/syne-latin.woff2')) && existsSync(join(ROOT, 'assets/fonts/manrope-latin.woff2')) && existsSync(join(ROOT, 'assets/fonts/OFL-Syne.txt')) && existsSync(join(ROOT, 'assets/fonts/OFL-Manrope.txt')), 'the two typefaces and their licences are in assets/fonts');
+  for (const f of readdirSync(ROOT).filter((n) => n.endsWith('.html'))) {
+    const text = src(f), h = text.match(/<h1 class="[^"]*\bhx\b[^"]*" aria-label="([^"]*)">([\s\S]*?)<\/h1>/);
+    if (!h) continue;
+    let words = '', tag = false;
+    for (const ch of h[2]) { if (ch === '<') tag = true; else if (ch === '>') tag = false; else if (!tag) words += ch; }
+    words = words.replace(/\s+/g, ' ').trim();
+    ok(words === h[1], `${f}: the split headline says exactly what its label says`, `${words} / ${h[1]}`);
+    ok(!/fonts\.googleapis\.com/.test(text), `${f}: the fonts come from this site`);
+  }
+
+  // a phone: no cursor follower, nothing hidden that a script must show, the demo box is never animated, no layout shift
+  const phone = await newContext(browser, SIZES[0]);
+  let page = await phone.ctx.newPage();
+  await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) { /* not supported */ } });
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.waitForTimeout(900);
+  ok((await page.evaluate(() => window.__cls)) < 0.01, 'phone: the home page does not shift while it loads', String(await page.evaluate(() => window.__cls)));
+  await page.locator('.hero-copy').tap();
+  ok((await page.locator('.cur').count()) === 0 && !(await page.evaluate(() => document.body.classList.contains('cursor-on'))), 'phone: no cursor follower on a touch device');
+  ok(await page.evaluate(() => { const b = document.querySelector('.hero-demo-box'); const s = getComputedStyle(b); return s.animationName === 'none' && s.opacity === '1' && !document.querySelector('.demo-mount.rv, .demo-mount .rv'); }), 'phone: the demo box is never animated or hidden');
+  ok(await page.evaluate(() => Array.from(document.querySelectorAll('.hx .hw > span')).every((w) => getComputedStyle(w).transform === 'none' || getComputedStyle(w).transform === 'matrix(1, 0, 0, 1, 0, 0)')), 'phone: the headline has finished arriving within a second');
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < h; y += 600) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(60); }
+  await page.waitForTimeout(1300);
+  ok(await page.evaluate(() => document.querySelectorAll('.rv').length === 0 && Array.from(document.querySelectorAll('main .panel, main .sec-head')).every((e) => Number(getComputedStyle(e).opacity) > 0.99 || e.closest('[hidden]'))), 'phone: after scrolling the page, every card has arrived and the reveal classes are gone');
+  await phone.ctx.close();
+
+  // a mouse: the follower appears, closes to a point on a link, and steps aside inside the demo's fields
+  const desk = await newContext(browser, SIZES[1]);
+  page = await desk.ctx.newPage();
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.waitForTimeout(400);
+  await page.mouse.move(640, 320, { steps: 4 });
+  ok((await page.locator('.cur').count()) === 2 && await page.evaluate(() => document.body.classList.contains('cur-live')), 'mouse: the cursor follower appears on the first movement');
+  let box = await page.locator('.nav-links a').first().boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
+  ok(await page.evaluate(() => document.body.classList.contains('cur-hover') && !document.body.classList.contains('cur-native')), 'mouse: over a link the follower closes to a point');
+  box = await page.locator('.db-in').first().boundingBox();
+  await page.mouse.move(box.x + 40, box.y + box.height / 2, { steps: 4 });
+  await page.waitForTimeout(400);
+  ok(await page.evaluate(() => document.body.classList.contains('cur-native') && getComputedStyle(document.querySelector('.db-in')).cursor === 'text' && getComputedStyle(document.querySelector('.cur')).opacity !== '1'), 'mouse: inside the demo box the system cursor is back');
+  ok(await page.evaluate(() => !document.querySelector('.demo-mount .shine') && !!document.querySelector('.price-card .edge') && !document.querySelector('.demo-mount .btn[style*="--bx"]')), 'mouse: the demo box gets no hover effects; the plan cards get their moving border');
+  await desk.ctx.close();
+
+  // reduced motion: no follower, nothing running, everything in place without waiting
+  const calmCtx = await browser.newContext({ viewport: SIZES[1], reducedMotion: 'reduce' });
+  await calmCtx.route('**/*', (route) => (new URL(route.request().url()).origin === BASE ? route.continue() : route.fulfill({ status: 204, body: '' })));
+  page = await calmCtx.newPage();
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.mouse.move(640, 320, { steps: 3 });
+  await page.waitForTimeout(150);
+  ok((await page.locator('.cur').count()) === 0, 'reduced motion: no cursor follower');
+  ok(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length === 0), 'reduced motion: nothing is animating');
+  ok(await page.evaluate(() => document.querySelectorAll('.rv').length === 0 && Array.from(document.querySelectorAll('main .panel, main .sec-head, .reveal, .hx .hw > span')).every((e) => (Number(getComputedStyle(e).opacity) > 0.99 && ['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(getComputedStyle(e).transform)) || e.closest('[hidden]'))), 'reduced motion: everything is in place, nothing hidden or offset');
+  await calmCtx.close();
+}
+
 await browser.close();
 server.close();
 console.log(`\n${passed} passed, ${failures.length} failed`);

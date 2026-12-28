@@ -1,4 +1,5 @@
-/* FLOSYS site — nav, reveals, the 3D sound bars (desktop only, loaded after the page), Talk-to-Flo.
+/* FLOSYS site — nav, the motion system's script half (scroll reveals, the cursor follower, hovers), the 3D sound
+ * bars (desktop only, loaded after the page), Talk-to-Flo. The timings live in site.css (--dur-*, --ease-*, --stagger).
  * No library is needed for the page to work: three.js is fetched late and only on a wide screen without
  * reduced motion; reveals use IntersectionObserver. Hidden-initial styles are gated by the `js` class on <html>,
  * and the classes that hide an element before it scrolls in are added HERE, so a failed script hides nothing. */
@@ -166,11 +167,22 @@
     var onScroll = function () { var max = document.documentElement.scrollHeight - window.innerHeight; drift = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0; };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     if (reduce || !('IntersectionObserver' in window)) return;
+    // Things below the fold fade up once as they arrive. Members of a group that arrive together are staggered.
+    // Only what is still below the fold is ever hidden, and the classes come off again once it has arrived.
+    var STAGGER = 70, REVEAL = 600;
+    var done = function (el) { el.classList.remove('rv', 'in'); el.style.removeProperty('--rv-d'); };
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      var n = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, d = Math.min(n++, 5) * STAGGER;
+        el.style.setProperty('--rv-d', d + 'ms'); el.classList.add('in'); io.unobserve(el);
+        setTimeout(function () { done(el); }, d + REVEAL + 80);
+      });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    var sel = '.sec-head, .price-card, .svc-card, .steps li, .teaser-grid > *, .contact-card, .transcript, .cap, .link-card, .faq-item, .person, .values .panel, .alt-card, .compare-wrap, .calc';
+    var sel = '.sec-head, .price-card, .svc-card, .steps li, .teaser-grid > *, .contact-card, .transcript, .cap, .link-card, .faq-item, .person, .values .panel, .alt-card, .compare-wrap, .calc, .prose > h2, .flowlist li, .mini-steps li, .plan-more, .story-card';
     document.querySelectorAll(sel).forEach(function (el) {
+      if (el.closest('.demo-mount')) return;                  // the demo box is never hidden
       var r = el.getBoundingClientRect();
       if (r.top < window.innerHeight * 0.92) return;          // already on screen: leave it alone
       el.classList.add('rv'); io.observe(el);
@@ -263,60 +275,91 @@
   (function () {
     var detail = document.getElementById('capDetail'); if (!detail) return;
     var caps = document.querySelectorAll('.cap'), bodies = detail.querySelectorAll('.cap-body');
-    function closeAll() { caps.forEach(function (c) { c.setAttribute('aria-expanded', 'false'); }); bodies.forEach(function (b) { b.hidden = true; }); detail.hidden = true; }
+    var closing = null;
+    function hideAll() { if (closing) { clearTimeout(closing); closing = null; } detail.classList.remove('out'); bodies.forEach(function (b) { b.hidden = true; }); detail.hidden = true; }
+    // close: the icon turns back at once, the panel fades away and is then taken out
+    function closeAll(now) {
+      caps.forEach(function (c) { c.setAttribute('aria-expanded', 'false'); });
+      if (now || reduce || detail.hidden) { hideAll(); return; }
+      detail.classList.remove('pop'); detail.classList.add('out'); closing = setTimeout(hideAll, 170);
+    }
     caps.forEach(function (c) {
       c.addEventListener('click', function () {
         var open = c.getAttribute('aria-expanded') === 'true';
-        closeAll(); if (open) return;
+        if (open) { closeAll(); return; }
+        closeAll(true);
         var body = detail.querySelector('[data-for="' + c.dataset.cap + '"]'); if (!body) return;
         c.setAttribute('aria-expanded', 'true'); detail.hidden = false; body.hidden = false;
         detail.classList.remove('pop'); void detail.offsetWidth; detail.classList.add('pop');
         var r = detail.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) detail.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
       });
     });
-    var x = detail.querySelector('[data-cap-close]'); if (x) x.addEventListener('click', closeAll);
+    var x = detail.querySelector('[data-cap-close]'); if (x) x.addEventListener('click', function () { closeAll(); });
   })();
 
-  /* ---------- hover & cursor ---------- */
+  /* ---------- hover & cursor (a real mouse only: never on touch, never with reduced motion) ---------- */
   function initHover() {
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!fine || reduce) return;
-    // shine layer + 3D tilt on glass panels
+    var el = function (cls, inner) { var e = document.createElement('i'); e.className = cls; e.setAttribute('aria-hidden', 'true'); if (inner) e.appendChild(document.createElement('i')); return e; };
+    // a soft light that follows the pointer across a card (moved by transform), and the plan cards' moving border
     document.querySelectorAll('.panel').forEach(function (p) {
       if (p.closest('.demo-mount') || p.classList.contains('calc')) return;      // forms stay still
-      var sh = document.createElement('i'); sh.className = 'shine'; p.appendChild(sh);
+      var sh = el('shine', true), light = sh.firstChild, box = null; p.appendChild(sh);
+      if (p.classList.contains('price-card')) p.appendChild(el('edge', true));
+      p.addEventListener('pointerenter', function () { box = p.getBoundingClientRect(); });
       p.addEventListener('pointermove', function (e) {
-        var r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        p.style.setProperty('--mx', (x * 100) + '%'); p.style.setProperty('--my', (y * 100) + '%');
-        p.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 5) + 'deg) rotateY(' + ((x - 0.5) * 6) + 'deg) translateY(-3px)';
+        if (!box) box = p.getBoundingClientRect();
+        light.style.transform = 'translate3d(' + (e.clientX - box.left) + 'px,' + (e.clientY - box.top) + 'px,0)';
       });
-      p.addEventListener('pointerleave', function () { p.style.transform = ''; });
+      p.addEventListener('pointerleave', function () { box = null; });
     });
-    // magnetic buttons
-    document.querySelectorAll('.btn').forEach(function (b) {
+    // magnetic pull: the main call-to-action buttons only. The button leans a few pixels toward the pointer.
+    document.querySelectorAll('.btn-primary').forEach(function (b) {
       if (b.closest('.demo-mount')) return;
+      var box = null;
+      b.addEventListener('pointerenter', function () { box = b.getBoundingClientRect(); });
       b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.18) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.28 - 2) + 'px)';
+        if (b.disabled) return; if (!box) box = b.getBoundingClientRect();
+        var x = (e.clientX - box.left - box.width / 2) * 0.16, y = (e.clientY - box.top - box.height / 2) * 0.24;
+        b.style.setProperty('--bx', Math.max(-7, Math.min(7, x)) + 'px'); b.style.setProperty('--by', Math.max(-5, Math.min(5, y)) + 'px');
       });
-      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+      b.addEventListener('pointerleave', function () { box = null; b.style.removeProperty('--bx'); b.style.removeProperty('--by'); });
     });
-    // custom cursor
-    var dot = document.createElement('div'), ring = document.createElement('div');
-    dot.className = 'cur-dot'; ring.className = 'cur-ring';
-    document.body.appendChild(dot); document.body.appendChild(ring); document.body.classList.add('cursor-on');
-    var cx = innerWidth / 2, cy = innerHeight / 2, rx = cx, ry = cy;
-    window.addEventListener('pointermove', function (e) { cx = e.clientX; cy = e.clientY; dot.style.transform = 'translate(' + (cx - 5.5) + 'px,' + (cy - 5.5) + 'px)'; }, { passive: true });
-    (function loop() { rx += (cx - rx) * 0.18; ry += (cy - ry) * 0.18; ring.style.transform = 'translate(' + (rx - ring.offsetWidth / 2) + 'px,' + (ry - ring.offsetHeight / 2) + 'px)'; requestAnimationFrame(loop); })();
-    document.addEventListener('pointerover', function (e) {
-      var t = e.target.closest('a, button, .panel, .avatar, .contact-item, summary, label');
-      document.body.classList.toggle('cur-hover', !!t);
-    });
-    document.addEventListener('pointerdown', function () { document.body.classList.add('cur-down'); });
-    document.addEventListener('pointerup', function () { document.body.classList.remove('cur-down'); });
-    document.addEventListener('mouseleave', function () { dot.style.opacity = 0; ring.style.opacity = 0; });
-    document.addEventListener('mouseenter', function () { dot.style.opacity = 1; ring.style.opacity = 1; });
+    // The cursor: a small exact dot, and a larger follower that trails it with a little inertia. Over anything
+    // clickable the follower closes down to a precise point. Inside form fields and the demo box both step aside
+    // for the system cursor. It appears on the first real mouse movement, so a touch never shows it.
+    var follow = el('cur cur-follow', true), dot = el('cur cur-dot', true), body = document.body;
+    var CLICK = 'a, button, summary, label, [role="button"], input[type="checkbox"], input[type="submit"]';
+    var NATIVE = 'input, textarea, select, [contenteditable], .demo-mount, .calc, .flow-chat, iframe';
+    var cx = 0, cy = 0, fx = 0, fy = 0, live = false, running = false, hover = false;
+    function frame() {
+      var k = hover ? 0.42 : 0.2;                               // tighter on a target, so the point is exact
+      fx += (cx - fx) * k; fy += (cy - fy) * k;
+      follow.style.transform = 'translate3d(' + fx + 'px,' + fy + 'px,0)';
+      if (Math.abs(cx - fx) + Math.abs(cy - fy) > 0.2) requestAnimationFrame(frame); else running = false;   // rests when it has caught up
+    }
+    function classify(t) {
+      var native = !!(t && t.closest && t.closest(NATIVE));
+      hover = !native && !!(t && t.closest && t.closest(CLICK));
+      body.classList.toggle('cur-native', native); body.classList.toggle('cur-hover', hover);
+    }
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      cx = e.clientX; cy = e.clientY;
+      if (!live) { live = true; fx = cx; fy = cy; body.appendChild(follow); body.appendChild(dot); body.classList.add('cursor-on', 'cur-live'); classify(e.target); }
+      dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    }, { passive: true });
+    document.addEventListener('pointerover', function (e) { if (live && (!e.pointerType || e.pointerType === 'mouse')) classify(e.target); });
+    document.addEventListener('pointerdown', function (e) { if (!e.pointerType || e.pointerType === 'mouse') body.classList.add('cur-down'); });
+    document.addEventListener('pointerup', function () { body.classList.remove('cur-down'); });
+    document.documentElement.addEventListener('mouseleave', function () { body.classList.remove('cur-live'); });
+    document.documentElement.addEventListener('mouseenter', function () { if (live) body.classList.add('cur-live'); });
   }
+
+  // iOS only shows a pressed (:active) state on elements when the page listens for touches
+  document.addEventListener('touchstart', function () {}, { passive: true });
 
   /* ---------- boot ---------- */
   loadScene();

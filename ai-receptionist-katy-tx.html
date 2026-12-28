@@ -20,16 +20,16 @@
 <meta name="twitter:image" content="https://flosys.org/assets/og.png">
 <meta name="theme-color" content="#050308">
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2026-12-26-legal">
+<link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-28-motion">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"An AI receptionist for small businesses in Katy, TX","description":"For Katy businesses with customers along I-10 and the Grand Parkway: Flo answers the phone, texts back missed callers and books around the drive.","dateModified":"2026-12-25","datePublished":"2026-12-25","mainEntityOfPage":"https://flosys.org/ai-receptionist-katy-tx","author":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"},"publisher":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://flosys.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://flosys.org/guides"},{"@type":"ListItem","position":3,"name":"An AI receptionist for small businesses in Katy, TX","item":"https://flosys.org/ai-receptionist-katy-tx"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I am outside the Katy city limits. Does that matter?","acceptedAnswer":{"@type":"Answer","text":"No. Flo works on your phone number, not your address. You describe the area you serve in your own words, such as the neighborhoods or towns you cover, and she works from that."}},{"@type":"Question","name":"Can Flo tell a caller that the Inner Loop is too far for us?","acceptedAnswer":{"@type":"Answer","text":"Yes. On Booked you set your service area. A caller outside it is told you do not serve that address, and you still receive the message in case you want to make an exception."}},{"@type":"Question","name":"What happens to calls while I am driving on I-10?","acceptedAnswer":{"@type":"Answer","text":"If you forward missed calls to Flo, a call you do not pick up goes to her. Depending on your plan she texts the caller back, takes a message by voice, or books the appointment. You get a text with what happened."}},{"@type":"Question","name":"How long does it take to set up?","acceptedAnswer":{"@type":"Answer","text":"You sign up online and your Flo is built the same day from your website and your answers. Forwarding your number takes a few minutes with the steps she texts you."}}]}</script>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
@@ -69,7 +69,7 @@
     <div class="wrap narrow">
       <p class="crumbs reveal"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a></p>
       <p class="eyebrow reveal">Katy, Texas</p>
-      <h1 class="reveal">An AI receptionist for small businesses in Katy, TX</h1>
+      <h1 class="hx" aria-label="An AI receptionist for small businesses in Katy, TX"><span aria-hidden="true"><span class="hw"><span style="--i:0">An</span></span> <span class="hw"><span style="--i:1">AI</span></span> <span class="hw"><span style="--i:2">receptionist</span></span> <span class="hw"><span style="--i:3">for</span></span> <span class="hw"><span style="--i:4">small</span></span> <span class="hw"><span style="--i:5">businesses</span></span> <span class="hw"><span style="--i:6">in</span></span> <span class="hw"><span style="--i:7">Katy,</span></span> <span class="hw"><span style="--i:8">TX</span></span></span></h1>
       <p class="lede reveal">A Katy business serves a city, three counties and a long stretch of freeway. Flo picks up while you are on it.</p>
       <p class="reviewed reveal">Last reviewed <time datetime="2026-12-25">December 25, 2026</time></p>
     </div>
@@ -226,7 +226,7 @@
       <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>12828 Willow Centre Dr, Ste D<br>Houston, TX 77066</p>
     </div>
     <div>
-      <h4>Flo</h4>
+      <h2 class="foot-h">Flo</h2>
       <ul class="foot-list">
         <li><a href="/demo">Test Flo for your business</a></li>
         <li><a href="/pricing">Pricing</a></li>
@@ -239,14 +239,14 @@
       </ul>
     </div>
     <div>
-      <h4>Contact</h4>
+      <h2 class="foot-h">Contact</h2>
       <ul class="foot-list">
         <li><a href="tel:+13465906353">346-590-6353</a></li>
         <li><a href="mailto:josh@flosys.org">josh@flosys.org</a></li>
       </ul>
     </div>
     <div>
-      <h4>Legal</h4>
+      <h2 class="foot-h">Legal</h2>
       <ul class="foot-list">
         <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/privacy">Privacy Policy</a></li>
@@ -287,8 +287,8 @@
   </div>
 </div>
 
-<script src="/assets/site.js?v=2026-12-26-legal" defer></script>
-<script src="/assets/demo.js?v=2026-12-26-legal" defer></script>
-<script src="/assets/flow-orb.js?v=2026-12-26-legal" defer></script>
+<script src="/assets/site.js?v=2026-12-28-motion" defer></script>
+<script src="/assets/demo.js?v=2026-12-28-motion" defer></script>
+<script src="/assets/flow-orb.js?v=2026-12-28-motion" defer></script>
 </body>
 </html>

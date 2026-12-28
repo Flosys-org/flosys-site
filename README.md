@@ -21,8 +21,16 @@ The source of every number is HQ's price sheet, through its public price list (`
 
 ## Scripts
 - `assets/demo.js` — on every page: keeps `?ref=` and `?s=`, writes every sign-up link (`a[data-signup]`), applies the price list, runs the "Test Flo for your business" demo box (`<div data-demo-box>`, HQ `/api/public/demo`), first-party counting.
-- `assets/site.js` — nav, reveals, the 3D sound bars (three.js, fetched late on wide screens only), Talk-to-Flo (HQ `/api/public/website-flo/webcall`).
+- `assets/site.js` — nav, the motion system's script half (scroll reveals, cursor follower, hovers), the 3D sound bars (three.js, fetched late on wide screens only), Talk-to-Flo (HQ `/api/public/website-flo/webcall`).
 - `assets/flow-orb.js` — the floating sound-bars launcher and "type instead" chat.
+
+## Motion (28 Dec 2026)
+One motion system for every page, in `assets/site.css` (the tokens at the top, the rules in the last section) and `assets/site.js`.
+- **Tokens:** `--dur-1` 160 ms and `--dur-2` 240 ms (hovers, presses, open and close), `--dur-head` 520 ms (headline words), `--dur-reveal` 600 ms (scroll reveals), `--stagger` 70 ms, `--ease-out` (entrances) and `--ease-hover`. Use these; do not type a new duration or curve.
+- **Rules:** animate only `transform` and `opacity` (the test reads every `@keyframes`); the resting state of anything is visible, and the animation supplies only the starting pose, so a failed script hides nothing; the demo box is never animated or hidden; hovers sit inside `@media (hover:hover)`, and everything tappable has an `:active` state; `prefers-reduced-motion` switches all of it off (the last block of the stylesheet).
+- **What there is:** the headline's words rise into a mask (`splitHeadline()` in `build/lib.mjs`, done at build time, plain CSS); scroll reveals with a stagger inside groups (`.rv`, added by `site.js` only to things still below the fold, and taken off again once they have arrived); the aurora behind the top of the page (`.aurora`, drifting, with scroll parallax where the browser supports scroll-driven animation); the cursor follower (`.cur`, a real mouse only, the system cursor inside form fields and the demo box); magnetic pull on `.btn-primary` only; the plan cards' lift, glow and moving border (`.edge`); a cross-fade between pages (`@view-transition`).
+- **No animation library.** Everything asked for was within reach of CSS and about 2 KB of script, so GSAP was not added: it would have cost every phone about 30 KB for no visible difference. If a later effect truly needs it, load it deferred and on a mouse device only.
+- **Fonts** are served from `assets/fonts` (Syne and Manrope, latin, SIL Open Font License: the licence files sit beside them) and preloaded. Each has a stand-in sized to take the same room (`"Syne Fallback"`, `"Manrope Fallback"` in the stylesheet), so the page does not shift when the real font arrives. The three hand-kept legal pages still link Google Fonts in their own head.
 
 ## Tests
 `node tests/site.test.mjs` (see `tests/README.md`).

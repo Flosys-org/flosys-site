@@ -3,7 +3,7 @@
 import { PLANS, plan, money, signupUrl } from './prices.mjs';
 
 export const SITE = 'https://flosys.org';
-export const ASSET_V = '2026-12-26-legal';
+export const ASSET_V = '2026-12-28-motion';
 export const PHONE = '346-590-6353';
 export const PHONE_TEL = '+13465906353';
 export const EMAIL = 'josh@flosys.org';
@@ -72,9 +72,8 @@ ${page.headExtra || ''}<meta property="og:site_name" content="Flosys">
 <meta name="twitter:image" content="${SITE}/assets/og.png">
 <meta name="theme-color" content="#050308">
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${ASSET_V}">
 <script>document.documentElement.classList.add('js')</script>
 ${ld}
@@ -130,7 +129,7 @@ export function footer() {
       <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>${ADDRESS.street}<br>${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.zip}</p>
     </div>
     <div>
-      <h4>Flo</h4>
+      <h2 class="foot-h">Flo</h2>
       <ul class="foot-list">
         <li><a href="/demo">Test Flo for your business</a></li>
         <li><a href="/pricing">Pricing</a></li>
@@ -143,14 +142,14 @@ export function footer() {
       </ul>
     </div>
     <div>
-      <h4>Contact</h4>
+      <h2 class="foot-h">Contact</h2>
       <ul class="foot-list">
         <li><a href="tel:${PHONE_TEL}">${PHONE}</a></li>
         <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
       </ul>
     </div>
     <div>
-      <h4>Legal</h4>
+      <h2 class="foot-h">Legal</h2>
       <ul class="foot-list">
         <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/privacy">Privacy Policy</a></li>
@@ -294,17 +293,46 @@ export function contactSection({ h2 = 'Questions? Ask Flo, or ask us.', sub = 'C
   </section>`;
 }
 
+/* ---------- the headline reveal ----------
+   The page's first <h1> is cut into words at build time: each word sits in a mask (.hw) and rises into it (.hw > span),
+   one after the other (--i is the word's place in the line-up). It is plain CSS, gated by the `js` class, and the
+   words are in the page from the first paint, so it never waits for a script and never holds back the largest paint.
+   The words a visitor or a screen reader reads are unchanged: the heading carries them whole in aria-label.
+   An element inside the heading (the gradient "Flo") travels with the word it belongs to. */
+// the words of a piece of HTML: everything outside the angle brackets, read one character at a time
+export const textOf = (html) => { let out = '', tag = false; for (const ch of String(html)) { if (ch === '<') tag = true; else if (ch === '>') tag = false; else if (!tag) out += ch; } return out; };
+export function splitHeadline(main) {
+  return main.replace(/<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/, (all, attrs = '', inner) => {
+    if (/class="[^"]*\bhx\b/.test(attrs)) return all;
+    const words = []; let cur = '', depth = 0;
+    for (const part of inner.trim().split(/(<[^>]+>)/)) {
+      if (!part) continue;
+      if (part[0] === '<') { depth += part[1] === '/' ? -1 : (/\/>$/.test(part) ? 0 : 1); cur += part; continue; }
+      if (depth > 0) { cur += part; continue; }
+      const bits = part.split(/(\s+)/);
+      for (const b of bits) { if (/^\s+$/.test(b)) { if (cur) words.push(cur); cur = ''; } else cur += b; }
+    }
+    if (cur) words.push(cur);
+    if (!words.length) return all;
+    const label = textOf(inner).replace(/\s+/g, ' ').trim().replace(/"/g, '&quot;');
+    const cls = /class="/.test(attrs) ? attrs.replace(/class="([^"]*)"/, (m, c) => `class="${c.split(/\s+/).filter((x) => x && x !== 'reveal').concat('hx').join(' ')}"`) : `${attrs} class="hx"`;
+    const out = words.map((w, i) => `<span class="hw"><span style="--i:${Math.min(i, 9)}">${w}</span></span>`).join(' ');
+    return `<h1${cls} aria-label="${label}"><span aria-hidden="true">${out}</span></h1>`;
+  });
+}
+
 /* ---------- a whole page ---------- */
 export function shell(page, main) {
   return `${head(page)}
 <body${page.bodyClass ? ` class="${page.bodyClass}"` : ''}>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
 ${nav(page)}
 
 <main id="top">
-${main}
+${page.splitHeadline === false ? main : splitHeadline(main)}
 </main>
 
 ${footer()}
@@ -329,7 +357,7 @@ export const LEGAL_PAGES = {
 export function legalPage(slug, body) {
   const meta = LEGAL_PAGES[slug];
   if (!meta) throw new Error(`"${slug}" is not one of the app-written legal pages`);
-  return shell({ slug, ...meta }, `<div class="wrap legal">\n${LEGAL_BODY[0]}\n${body}\n${LEGAL_BODY[1]}\n</div>`);
+  return shell({ slug, ...meta, splitHeadline: false }, `<div class="wrap legal">\n${LEGAL_BODY[0]}\n${body}\n${LEGAL_BODY[1]}\n</div>`);
 }
 export function legalBodyOf(html) {
   const a = html.indexOf(LEGAL_BODY[0]), b = html.indexOf(LEGAL_BODY[1]);

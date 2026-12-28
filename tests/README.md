@@ -14,5 +14,6 @@ What it checks, at 390x844 and 1366x900:
 - Sign-up links get `?plan`, `&ref` and `&demo`; `/start` and `/signup` redirect keeping them.
 - A plan the price list omits leaves the page; prices, labels and free-trial lines are corrected from the list.
 - With JavaScript off, and with the scripts failing to load, nothing stays invisible.
+- The motion system: the tokens exist; every keyframe animates only transform and opacity; no transition moves the layout; no animation library; a split headline says exactly what its label says; on a phone there is no cursor follower, the demo box is never animated, the home page does not shift while loading, and after scrolling every card has arrived; with a mouse the follower appears, closes to a point on a link and steps aside inside the demo box; with reduced motion nothing animates and everything is in place.
 
 `policies.html` and `client-agreement.html` take their legal text from the app repo, so the word, phone and email checks only note what they find in them. They wear this site's shell, so `build --check`, the page-load, horizontal-scroll and footer checks cover them like any other page.
