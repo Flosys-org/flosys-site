@@ -3,7 +3,7 @@
 import { PLANS, plan, money, signupUrl } from './prices.mjs';
 
 export const SITE = 'https://flosys.org';
-export const ASSET_V = '2026-12-28-motion';
+export const ASSET_V = '2026-12-28-fonts';
 export const PHONE = '346-590-6353';
 export const PHONE_TEL = '+13465906353';
 export const EMAIL = 'josh@flosys.org';
@@ -222,10 +222,12 @@ export function priceBlock(p) {
           <p class="price-note">${pf(p, 'free', p.free_line, 'span', 'free-line')} ${pf(p, 'setup', setupWords(p))}.</p>`;
 }
 
-export function planCard(p, { does = false, more = true, featured = false } = {}) {
+// `tag`: the plan name's heading tag. A page whose cards sit straight under its h1 (pricing) passes 'h2', so no
+// heading level is skipped; everywhere else the cards sit under an h2 and stay h3. Both look the same (.price-top).
+export function planCard(p, { does = false, more = true, featured = false, tag = 'h3' } = {}) {
   return `<article class="panel glass price-card plan-card${featured ? ' featured' : ''}" data-plan="${p.id}">
           <div class="price-top">
-            ${pf(p, 'label', p.label, 'h3')}
+            ${pf(p, 'label', p.label, tag)}
             <span class="pill${featured ? '' : ' dim'}">${esc(p.pill)}</span>
           </div>
           ${priceBlock(p)}

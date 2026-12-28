@@ -146,6 +146,13 @@ try { execFileSync('node', [join(ROOT, 'build/build.mjs'), '--check'], { stdio: 
 catch (e) { ok(false, 'build --check: committed pages match build/', String(e.stderr || e.message).trim().split('\n').slice(0, 4).join(' | ')); }
 
 const FORBIDDEN = ['683-4178', 'Magnolia', 'cal.com', 'unlimited', 'sales call'];
+// no page skips a heading level (h1 straight to h3): screen readers move by level. The CodeQL rule bars stripping tags with
+// one regex, so the levels alone are read.
+for (const f of htmlFiles) {
+  const levels = [...readFileSync(join(ROOT, f), 'utf8').matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+  const skips = levels.filter((l, i) => i > 0 && l > levels[i - 1] + 1).length;
+  ok(skips === 0, `${f}: no heading level is skipped`, levels.join(' '));
+}
 const sources = [...htmlFiles, ...readdirSync(join(ROOT, 'assets')).filter((f) => /\.(js|css)$/.test(f)).map((f) => 'assets/' + f)];
 for (const f of sources) {
   const text = readFileSync(join(ROOT, f), 'utf8');
@@ -359,7 +366,7 @@ section('Price list');
     ok(await page.locator('.plan-card[data-plan="book"]').isVisible(), `${path}: an open plan stays`);
     ok((await page.locator('a[data-signup="never_miss"]:visible').count()) === 0, `${path}: its sign-up buttons leave too`);
     ok((await page.locator('.plan-card[data-plan="answer"] .amt').innerText()) === '$159', `${path}: the price is corrected from the list`);
-    ok((await page.locator('.plan-card[data-plan="answer"] h3').innerText()) === 'Flo Answer Plus', `${path}: the label is corrected from the list`);
+    ok((await page.locator('.plan-card[data-plan="answer"] .price-top [data-pf="answer.label"]').innerText()) === 'Flo Answer Plus', `${path}: the label is corrected from the list`);
     ok((await page.locator('.plan-card[data-plan="answer"] .free-line').innerText()).startsWith('Free trial: 5 days'), `${path}: the free-trial line is corrected from the list`);
   }
   await page.goto(BASE + '/never-miss', { waitUntil: 'load' });
