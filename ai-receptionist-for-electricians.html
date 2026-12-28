@@ -20,16 +20,16 @@
 <meta name="twitter:image" content="https://flosys.org/assets/og.png">
 <meta name="theme-color" content="#050308">
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2026-12-26-legal">
+<link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-28-motion">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"An AI receptionist for electricians","description":"Flo answers your electrical calls while you are in a panel, tells the service call from the remodel quote, and texts you each message with the recording.","dateModified":"2026-12-25","datePublished":"2026-12-25","mainEntityOfPage":"https://flosys.org/ai-receptionist-for-electricians","author":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"},"publisher":{"@type":"Organization","name":"FLOSYS","url":"https://flosys.org/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://flosys.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://flosys.org/guides"},{"@type":"ListItem","position":3,"name":"An AI receptionist for electricians","item":"https://flosys.org/ai-receptionist-for-electricians"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Flo tell an emergency from a routine electrical call?","acceptedAnswer":{"@type":"Answer","text":"She goes by what you told her counts as urgent, such as no power, a burning smell or sparking. Those messages are marked urgent. Everything else is taken as a normal message."}},{"@type":"Question","name":"Will she give callers advice about a tripped breaker?","acceptedAnswer":{"@type":"Answer","text":"No, unless you gave her a specific line to say. She does not walk callers through anything in a panel. She takes the details and gets them to you."}},{"@type":"Question","name":"How much detail is in the message I get?","acceptedAnswer":{"@type":"Answer","text":"Who called, the address, what they need in their own words, how to reach them, and the recording of the call. If you want her to always ask something, like the age of the home, tell her and she will."}},{"@type":"Question","name":"Can I have Flo answer only when I am on a job?","acceptedAnswer":{"@type":"Answer","text":"Yes. You choose whether she takes every call or only the calls you do not pick up. Your phone rings first and she answers the ones you miss."}}]}</script>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
@@ -69,7 +69,7 @@
     <div class="wrap narrow">
       <p class="crumbs reveal"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a></p>
       <p class="eyebrow reveal">For electricians</p>
-      <h1 class="reveal">An AI receptionist for electricians</h1>
+      <h1 class="hx" aria-label="An AI receptionist for electricians"><span aria-hidden="true"><span class="hw"><span style="--i:0">An</span></span> <span class="hw"><span style="--i:1">AI</span></span> <span class="hw"><span style="--i:2">receptionist</span></span> <span class="hw"><span style="--i:3">for</span></span> <span class="hw"><span style="--i:4">electricians</span></span></span></h1>
       <p class="lede reveal">You do not take a call with your hands in a live panel. Flo picks up as your business, finds out what the caller needs, and sends you a clear message you can act on when the cover is back on.</p>
       <p class="reviewed reveal">Last reviewed <time datetime="2026-12-25">December 25, 2026</time></p>
     </div>
@@ -229,7 +229,7 @@
       <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>12828 Willow Centre Dr, Ste D<br>Houston, TX 77066</p>
     </div>
     <div>
-      <h4>Flo</h4>
+      <h2 class="foot-h">Flo</h2>
       <ul class="foot-list">
         <li><a href="/demo">Test Flo for your business</a></li>
         <li><a href="/pricing">Pricing</a></li>
@@ -242,14 +242,14 @@
       </ul>
     </div>
     <div>
-      <h4>Contact</h4>
+      <h2 class="foot-h">Contact</h2>
       <ul class="foot-list">
         <li><a href="tel:+13465906353">346-590-6353</a></li>
         <li><a href="mailto:josh@flosys.org">josh@flosys.org</a></li>
       </ul>
     </div>
     <div>
-      <h4>Legal</h4>
+      <h2 class="foot-h">Legal</h2>
       <ul class="foot-list">
         <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/privacy">Privacy Policy</a></li>
@@ -290,8 +290,8 @@
   </div>
 </div>
 
-<script src="/assets/site.js?v=2026-12-26-legal" defer></script>
-<script src="/assets/demo.js?v=2026-12-26-legal" defer></script>
-<script src="/assets/flow-orb.js?v=2026-12-26-legal" defer></script>
+<script src="/assets/site.js?v=2026-12-28-motion" defer></script>
+<script src="/assets/demo.js?v=2026-12-28-motion" defer></script>
+<script src="/assets/flow-orb.js?v=2026-12-28-motion" defer></script>
 </body>
 </html>

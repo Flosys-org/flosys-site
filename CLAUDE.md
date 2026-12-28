@@ -14,3 +14,6 @@ Never type a price, a setup fee or a free-trial length in a page, in `build/cont
 
 ## Do not change
 The SMS sections of `terms.html` and `privacy.html`, and the three SMS footer links (the carrier registration was approved against them). `policies.html` and `client-agreement.html` are written by the app repo's `hq-app/scripts/site-legal-pages.mjs`.
+
+## Motion (standing rule, Kirby, 28 Dec 2026)
+The site moves one way everywhere: read "Motion" in `README.md` before adding or changing an effect. Use the tokens in `assets/site.css`; animate only transform and opacity; never hide content that only a script can show again; never animate, cover or move a button, a price, a form field or the demo box; keep every effect off under reduced motion; no smooth-scroll library, no pinned sections. Speed wins over any effect: check mobile Lighthouse for home and pricing before and after.

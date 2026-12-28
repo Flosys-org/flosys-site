@@ -20,14 +20,14 @@
 <meta name="twitter:image" content="https://flosys.org/assets/og.png">
 <meta name="theme-color" content="#050308">
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2026-12-26-legal">
+<link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-28-motion">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://flosys.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://flosys.org/guides"}]}</script>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
@@ -65,7 +65,7 @@
   <section class="page-head" id="hero">
     <div class="wrap">
       <p class="eyebrow reveal">Guides</p>
-      <h1 class="reveal">Guides for owners who miss calls.</h1>
+      <h1 class="hx" aria-label="Guides for owners who miss calls."><span aria-hidden="true"><span class="hw"><span style="--i:0">Guides</span></span> <span class="hw"><span style="--i:1">for</span></span> <span class="hw"><span style="--i:2">owners</span></span> <span class="hw"><span style="--i:3">who</span></span> <span class="hw"><span style="--i:4">miss</span></span> <span class="hw"><span style="--i:5">calls.</span></span></span></h1>
       <p class="lede reveal">Short, plain reads. Each one ends with a way to test Flo on your own business.</p>
     </div>
   </section>
@@ -142,7 +142,7 @@
       <p class="muted foot-addr"><span class="foot-label">Mailing address</span><br>12828 Willow Centre Dr, Ste D<br>Houston, TX 77066</p>
     </div>
     <div>
-      <h4>Flo</h4>
+      <h2 class="foot-h">Flo</h2>
       <ul class="foot-list">
         <li><a href="/demo">Test Flo for your business</a></li>
         <li><a href="/pricing">Pricing</a></li>
@@ -155,14 +155,14 @@
       </ul>
     </div>
     <div>
-      <h4>Contact</h4>
+      <h2 class="foot-h">Contact</h2>
       <ul class="foot-list">
         <li><a href="tel:+13465906353">346-590-6353</a></li>
         <li><a href="mailto:josh@flosys.org">josh@flosys.org</a></li>
       </ul>
     </div>
     <div>
-      <h4>Legal</h4>
+      <h2 class="foot-h">Legal</h2>
       <ul class="foot-list">
         <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/privacy">Privacy Policy</a></li>
@@ -203,8 +203,8 @@
   </div>
 </div>
 
-<script src="/assets/site.js?v=2026-12-26-legal" defer></script>
-<script src="/assets/demo.js?v=2026-12-26-legal" defer></script>
-<script src="/assets/flow-orb.js?v=2026-12-26-legal" defer></script>
+<script src="/assets/site.js?v=2026-12-28-motion" defer></script>
+<script src="/assets/demo.js?v=2026-12-28-motion" defer></script>
+<script src="/assets/flow-orb.js?v=2026-12-28-motion" defer></script>
 </body>
 </html>
