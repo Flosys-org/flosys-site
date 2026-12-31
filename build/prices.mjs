@@ -31,6 +31,7 @@ const WORDS = [
       'Flo answers by voice, every call or only the ones you miss. You choose.',
       'Answers questions from your own business facts: hours, services, prices, service area',
       'Takes the message: who called, what they need, how to reach them',
+      'Texts back a caller who hangs up and carries on by text',
       'Texts you a recap of every call, with the recording',
     ],
   },

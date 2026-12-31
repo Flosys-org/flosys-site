@@ -49,6 +49,7 @@ const PAGES = {
       'She answers questions from your own business facts: hours, services, prices, service area.',
       'She takes the message: who is calling, what they need, and how to reach them.',
       'Right after the call you get a text recap with the recording.',
+      'If the caller hangs up instead, Flo texts them and carries on by text.',
     ],
     sample: { kind: 'voice', business: BIZ, lines: [
       { who: 'Flo', text: `Thanks for calling ${BIZ}, this is Flo. How can I help you today?` },
@@ -86,6 +87,7 @@ const PAGES = {
       'The caller picks one. Flo books it and texts them the confirmation.',
       'Before the appointment, Flo texts the customer a reminder.',
       'If a call needs you, Flo can transfer the caller to you.',
+      'If the caller hangs up instead, Flo texts them and carries on by text.',
     ],
     sample: { kind: 'voice', business: BIZ, lines: [
       { who: 'Flo', text: `Thanks for calling ${BIZ}, this is Flo. How can I help you today?` },

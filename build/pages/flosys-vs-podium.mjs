@@ -62,7 +62,7 @@ export default {
           <tbody>
             <tr><th scope="row">What it is</th><td>An AI receptionist for your phone</td><td>A customer-messaging platform with AI <sup>1</sup></td></tr>
             <tr><th scope="row">Answers calls by voice</th><td>Yes, on Flo Answer and Booked</td><td>Podium describes its AI Employee as handling calls <sup>2</sup></td></tr>
-            <tr><th scope="row">Texts back missed callers</th><td>Yes, on Never-Miss</td><td>Text messaging through its Inbox <sup>1</sup></td></tr>
+            <tr><th scope="row">Texts back missed callers</th><td>Yes, on every plan</td><td>Text messaging through its Inbox <sup>1</sup></td></tr>
             <tr><th scope="row">Review requests</th><td>No</td><td>Yes <sup>1</sup></td></tr>
             <tr><th scope="row">Website chat</th><td>No</td><td>Yes <sup>3</sup></td></tr>
             <tr><th scope="row">Customer payments</th><td>No</td><td>Yes <sup>1</sup></td></tr>

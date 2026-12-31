@@ -4,14 +4,14 @@ const FAQ = [
   { q: 'How does the free trial work?', a: 'Flo Answer and Booked start with a free trial. You put a card on file when you sign up, and the trial starts the moment the card is saved. Before you save it, we show you the exact date and amount of the first charge. Cancel before that date and you won\'t be charged. The trial ends after its days or its minutes of calls, whichever comes first. The length for each plan is shown on its card above. Setting up call forwarding is the next step after the card. If it is never set up by the end of the trial, we close the sign-up and charge nothing.' },
   { q: 'Is there a setup fee?', a: 'No. There is no setup fee on any plan.' },
   { q: 'Is there a contract?', a: 'No long contract. It is month to month. You can cancel any time online in your dashboard, and your service runs to the end of the month you paid for. All sales are final: see the <a href="/refund">Refund &amp; Cancellation Policy</a>.' },
-  { q: 'What if I use it a lot?', a: 'Your plan includes a monthly usage allowance that covers a normal small business. If you go over, extra usage is billed at a small rate per minute, or per text on Never-Miss, that you\'ll see before you sign up. Flo never stops answering.' },
+  { q: 'What if I use it a lot?', a: 'Your plan includes a monthly usage allowance that covers a normal small business. If you go over, extra usage is billed at a small rate, per minute for calls and per text for texts, that you\'ll see before you sign up. Flo never stops answering.' },
   { q: 'Can I change plans?', a: 'Yes. You can move between plans any time in your dashboard.' },
   { q: 'Do I keep my number?', a: 'Yes. You keep the number your customers already call and forward it to Flo. She texts you the steps for your phone company, runs a test call and tells you the result.' },
   { q: 'Do I have to talk to anyone to sign up?', a: `No. You sign up online and your Flo is built the same day. If you have a question, email <a href="mailto:${EMAIL}">${EMAIL}</a>.` },
 ];
 
 const ROWS = [
-  ['Texts back the calls you miss', true, false, false],
+  ['Texts back a caller who hangs up', true, true, true],
   ['Answers by voice', false, true, true],
   ['Takes messages and texts you a recap', false, true, true],
   ['Books on your calendar', false, false, true],

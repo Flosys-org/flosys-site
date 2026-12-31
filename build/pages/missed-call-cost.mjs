@@ -93,7 +93,7 @@ export default {
   faq: [
     { q: 'How do I count my missed calls?', a: 'Open the recent calls list on the phone your business line rings, and count the missed calls for one ordinary week, including the ones that came in while you were closed. Your phone company\'s online account usually shows the same log.' },
     { q: 'Is there an average cost of a missed call?', a: 'Not one that would mean anything for your business. The cost depends on how many of your missed callers were new customers, how many you would have won and what a job is worth to you. That is why this page gives you the sum rather than a figure.' },
-    { q: 'Is a text back as good as answering the call?', a: 'Answering is better when you can. A text within seconds is the next best thing, because the caller has a reason to wait for you instead of trying the next business. That is the difference between Never-Miss, which texts back, and Flo Answer and Booked, which answer by voice.' },
+    { q: 'Is a text back as good as answering the call?', a: 'Answering is better when you can. A text within seconds is the next best thing, because the caller has a reason to wait for you instead of trying the next business. Never-Miss texts back. Flo Answer and Booked answer by voice, and text back a caller who hangs up.' },
     { q: 'Do I have to change my phone number to use Flo?', a: 'No. You keep the number your customers already call and forward it to Flo. She texts you the steps for your phone company and runs a test call.' },
   ],
 };
